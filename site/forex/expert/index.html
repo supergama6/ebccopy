@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+<link rel="stylesheet" href="/preview/site.css">
+<script src="/preview/site.js"></script>
+
+    <title>
+      How Top Traders Think: Learn Strategies from the World's Best | EBC
+      Financial Group
+    </title>
+    <meta charset="utf-8" />
+    <meta
+      name="description"
+      content="Discover strategies from trading legends like Buffett, Soros & DiNapoli. Master top-tier trading mindsets and build a resilient, profitable system through risk control and capital management."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta property="og:image" content="https://www.ebc.com/ebc-static/image/common/logo.jpg?t=20260626">
+    <meta name="format-detection" content="telephone=no" />
+    
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://www.ebc.com/forex/expert/"
+    />
+    <link rel="alternate" hreflang="x-default" href="https://www.ebc.com/forex/expert/" />
+    <link
+      rel="alternate"
+      hreflang="zh-Hans"
+      href="https://www.ebc.com/zh-cn/jinrong/dashi/"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh-Hant"
+      href="https://www.ebc.com/zh/jinrong/dashi/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://www.ebc.com/jp/forex/expert/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ko"
+      href="https://www.ebc.com/kr/forex/expert/"
+    />
+    <link
+      rel="alternate"
+      hreflang="th"
+      href="https://www.ebc.com/th/forex/expert/"
+    />
+    <link
+      rel="alternate"
+      hreflang="id"
+      href="https://www.ebc.com/id/forex/expert/"
+    />
+    <link
+      rel="alternate"
+      hreflang="vi"
+      href="https://www.ebc.com/vi/forex/expert/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pt"
+      href="https://www.ebc.com/pt/forex/expert/"
+    />
+    <link
+      rel="alternate"
+      hreflang="es"
+      href="https://www.ebc.com/es/forex/expert/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ru"
+      href="https://www.ebc.com/ru/forex/expert/"
+    />
+    <link
+      rel="alternate"
+      hreflang="hi"
+      href="https://www.ebc.com/hi/forex/expert/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ar"
+      href="https://www.ebc.com/ar/forex/expert/"
+    />
+    <link
+      rel="alternate"
+      hreflang="mn"
+      href="https://www.ebc.com/mn/forex/expert/"
+    />
+    <link
+      rel="alternate"
+      hreflang="uz"
+      href="https://www.ebc.com/uz/forex/expert/"
+    />
+    <link
+      rel="alternate"
+      hreflang="kk"
+      href="https://www.ebc.com/kk/forex/expert/"
+    />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+        <link rel="stylesheet" href="/ebc-static/css/bootstrap.css" />
+
+
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+  gtag("js", new Date());
+
+  gtag("config", "G-MP0ZDY4KMN");
+</script>
+<link
+  rel="canonical"
+  href="https://www.ebc.com/forex/expert/"
+/>
+
+
+
+
+    <script src="/ebc-static/js/vue.js"></script>
+    
+    <link
+      rel="stylesheet"
+      href="/vendor-assets/unpkg.com/element-ui@2.15.14/lib/theme-chalk/index.css"
+    />
+        
+    <script src="/vendor-assets/unpkg.com/element-ui@2.15.14/lib/index.js"></script>
+
+    <link rel="stylesheet" href="/static/dist/forex-expert_5b04b5d3.min.css">
+
+<script data-ebc-attr>(function () {
+  'use strict';
+
+  var COOKIE = 'ebc_attr';
+  var TTL = 86400; // 秒
+  var BID_RE = /^[\w-]{1,64}$/;
+  var UTM_KEY_RE = /^utm_[a-z0-9_]{1,30}$/i;
+  var UTM_MAX_KEYS = 10;
+  var UTM_MAX_LEN = 200;
+  var HOST_HINT = 'client.'; // 快速过滤
+  var TARGET_HOST = /^client\.(?!.*ebccrm\.)[a-z0-9.-]+$/i; // CRM 域名（含镜像站），排除合作方 ebccrm
+  var TARGET_PATH = /^\/(signup|signin)\/?$/;
+  var LANDING_PATH = /^\/signup-c\/?$/;
+
+  function now() {
+    return Math.floor(Date.now() / 1000);
+  }
+
+  function hasKeys(o) {
+    for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) return true;
+    return false;
+  }
+
+  // 从查询串中取 utm_* 参数（带数量、长度限制）
+  function pickUtm(search) {
+    var out = {};
+    var n = 0;
+    try {
+      new URLSearchParams(search).forEach(function (v, k) {
+        if (n >= UTM_MAX_KEYS || !UTM_KEY_RE.test(k) || v === '' || v.length > UTM_MAX_LEN) return;
+        if (!Object.prototype.hasOwnProperty.call(out, k)) n++;
+        out[k] = v;
+      });
+    } catch (e) {}
+    return out;
+  }
+
+  function utmToQuery(utm) {
+    var p = new URLSearchParams();
+    for (var k in utm) if (Object.prototype.hasOwnProperty.call(utm, k)) p.set(k, utm[k]);
+    return p.toString();
+  }
+
+  function readRecord() {
+    var m = document.cookie.match(new RegExp('(?:^|;\\s*)' + COOKIE + '=([^;]*)'));
+    if (!m) return null;
+    // 格式：ad.<bid>.<ts>[.<utm 查询串>] 或 o..<ts>
+    var raw;
+    try {
+      raw = decodeURIComponent(m[1]);
+    } catch (e) {
+      return null;
+    }
+    var p = raw.match(/^(ad|o)\.([\w-]*)\.(\d+)(?:\.(.*))?$/);
+    if (!p) return null;
+    var ts = parseInt(p[3], 10);
+    if (!ts || now() - ts >= TTL || ts > now() + 60) return null;
+    if (p[1] === 'ad' && BID_RE.test(p[2])) return { type: 'ad', bid: p[2], ts: ts, utm: pickUtm(p[4] || '') };
+    if (p[1] === 'o') return { type: 'o', bid: '', ts: ts, utm: {} };
+    return null;
+  }
+
+  function writeRecord(rec) {
+    // 写到主域（www.ebc.com → .ebc.com，www.ebc.site → .ebc.site），本地/IP 不设 domain
+    var host = location.hostname;
+    var labels = host.split('.');
+    var isIp = /^[\d.]+$/.test(host) || host.indexOf(':') !== -1;
+    var domain = !isIp && labels.length >= 2 ? '; domain=.' + labels.slice(-2).join('.') : '';
+    var secure = location.protocol === 'https:' ? '; secure' : '';
+    var value = rec.type + '.' + rec.bid + '.' + rec.ts;
+    var q = utmToQuery(rec.utm);
+    if (q) value += '.' + q;
+    document.cookie =
+      COOKIE + '=' + encodeURIComponent(value) + '; max-age=' + TTL + '; path=/' + domain + '; samesite=lax' + secure;
+  }
+
+  function urlBid() {
+    var m = location.search.match(/[?&]bid=([^&#]*)/);
+    if (!m) return '';
+    var v;
+    try {
+      v = decodeURIComponent(m[1].replace(/\+/g, ' '));
+    } catch (e) {
+      return '';
+    }
+    return BID_RE.test(v) ? v : '';
+  }
+
+  var pageUtm = pickUtm(location.search);
+  var rec = readRecord();
+  if (!rec) {
+    var b = urlBid();
+    rec = b ? { type: 'ad', bid: b, ts: now(), utm: pageUtm } : { type: 'o', bid: '', ts: now(), utm: {} };
+    try {
+      writeRecord(rec);
+    } catch (e) {}
+  }
+
+  // /signup、/signin：投放用户用记录的 bid + utm
+  var adParams = null;
+  if (rec.type === 'ad') {
+    adParams = { bid: rec.bid };
+    for (var k in rec.utm) if (Object.prototype.hasOwnProperty.call(rec.utm, k)) adParams[k] = rec.utm[k];
+  }
+  // /signup-c（落地页自己的注册链接）：只补当前 URL 的 utm
+  var landingParams = hasKeys(pageUtm) ? pageUtm : null;
+
+  // 自然流量且当前 URL 无 utm：什么都不做
+  if (!adParams && !landingParams) return;
+
+  function rewrite(url) {
+    if (!url || typeof url !== 'string' || url.indexOf(HOST_HINT) === -1) return url;
+    var u;
+    try {
+      u = new URL(url, location.href);
+    } catch (e) {
+      return url;
+    }
+    if (!TARGET_HOST.test(u.hostname)) return url;
+    var params = TARGET_PATH.test(u.pathname) ? adParams : LANDING_PATH.test(u.pathname) ? landingParams : null;
+    if (!params) return url;
+    var changed = false;
+    for (var key in params) {
+      if (Object.prototype.hasOwnProperty.call(params, key) && u.searchParams.get(key) !== params[key]) {
+        u.searchParams.set(key, params[key]);
+        changed = true;
+      }
+    }
+    return changed ? u.toString() : url;
+  }
+
+  function fixAnchor(a) {
+    var href = a.getAttribute('href');
+    var next = rewrite(href);
+    if (next !== href) a.setAttribute('href', next);
+  }
+
+  function fixAll() {
+    var list = document.querySelectorAll('a[href*="' + HOST_HINT + '"]');
+    for (var i = 0; i < list.length; i++) fixAnchor(list[i]);
+  }
+
+  function onPointer(e) {
+    var el = e.target;
+    while (el && el.nodeType === 1 && el.tagName !== 'A') el = el.parentNode;
+    if (el && el.tagName === 'A' && el.hasAttribute('href')) fixAnchor(el);
+  }
+
+  // 动态渲染（Vue 等）的链接：点击/中键/右键复制前兜底改写
+  ['mousedown', 'touchstart', 'click', 'auxclick', 'contextmenu', 'keydown'].forEach(function (type) {
+    document.addEventListener(type, onPointer, { capture: true, passive: true });
+  });
+
+  // 通过 JS 打开注册页的情况（仅投放用户，避免无谓改动原生 window.open）
+  var rawOpen = window.open;
+  if (adParams && typeof rawOpen === 'function') {
+    window.open = function (url) {
+      var args = Array.prototype.slice.call(arguments);
+      args[0] = rewrite(url);
+      return rawOpen.apply(window, args);
+    };
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', fixAll);
+  } else {
+    fixAll();
+  }
+  window.addEventListener('load', fixAll);
+})();</script></head>
+
+  <body>
+    
+
+<link
+  rel="preload"
+  as="style"
+  href="/vendor-assets/google-fonts/0ab488107835e.css"
+  
+/>
+<link
+  href="/vendor-assets/google-fonts/0ab488107835e.css"
+  rel="stylesheet"
+  media="print"
+  onload="this.media='all'"
+/>
+<style>
+  body {
+    font-family: "Inter", "Noto Sans SC", "Noto Sans", sans-serif;
+  }
+</style>
+<link rel="stylesheet" href="/ebc-static/css/headerFooter.css" />
+<div id="navigateHoverBg" class="pc"></div>
+<div class="mobileLangList langList mobile">
+  
+  <a href="https://www.ebc.com/th/forex/expert/" class="lang body-14_regular">ภาษาไทย</a>
+  <a href="https://www.ebc.com/es/forex/expert/" class="lang body-14_regular">Español</a>
+  <a href="https://www.ebc.com/pt/forex/expert/" class="lang body-14_regular">Português</a>
+  <a href="https://www.ebc.com/kr/forex/expert/" class="lang body-14_regular">한국어</a>
+  <a href="https://www.ebc.com/zh-cn/jinrong/dashi/" class="lang body-14_regular">简体中文</a>
+  <a href="https://www.ebc.com/zh/jinrong/dashi/" class="lang body-14_regular">繁體中文</a>
+  <a href="https://www.ebc.com/jp/forex/expert/" class="lang body-14_regular">日本語</a>
+  <a href="https://www.ebc.com/vi/forex/expert/" class="lang body-14_regular">Tiếng Việt</a>
+  <a href="https://www.ebc.com/id/forex/expert/" class="lang body-14_regular">Bahasa Indonesia</a>
+  <a href="https://www.ebc.com/mn/forex/expert/" class="lang body-14_regular">Монгол</a>
+  <a href="https://www.ebc.com/ug/" class="lang body-14_regular">ئۇيغۇر تىلى</a>
+  <a href="https://www.ebc.com/ar/forex/expert/" class="lang body-14_regular">العربية</a>
+  <a href="https://www.ebc.com/ru/forex/expert/" class="lang body-14_regular">Русский</a>
+  <a href="https://www.ebc.com/hi/forex/expert/" class="lang body-14_regular">हिन्दी</a>
+    <a href="https://www.ebc.com/uz/forex/expert/" class="lang body-14_regular">O‘zbekcha</a>
+  <a href="https://www.ebc.com/kk/forex/expert/" class="lang body-14_regular">Қазақша</a>
+  </div>
+<div id="page-navigate" class="en navigate-wrapper cn-font-family">
+  <div class="navigate-box box-border flex justify-between items-center">
+    <div class="navigate-logo">
+      <a href="/">
+        <img
+          class="navigate-logo-img"
+          src="/ebc-static/image/navigate/ebcEn.svg"
+          alt=""
+        />
+        <img
+          class="navigate-logo-img navigate-logo-img-w"
+          src="/ebc-static/image/navigate/ebcEnW.svg"
+          alt=""
+        />
+      </a>
+      <div class="language showLanguage mobile" id="langSelectorM">
+        <div class="flex items-center langWord">
+          <span class="md-footnote-regular_12">English</span>
+        </div>
+      </div>
+      <a id="menu" href="javascript:;"
+        ><span class="iconfont icon-navigate-menu mobile"></span
+      ></a>
+    </div>
+    <div id="linkBox" class="navigate-links navigate-link-box-close">
+      <div id="linkList" class="navigate-menu-list">
+        <div class="navigate-menu-item">
+          <div class="navigate-menu-item-top">
+            <a
+              class="navigate-menu-item-top-link body-14_medium word1"
+              href="javascript:;"
+              >Trading<span class="iconfont icon-a-down"></span
+            ></a>
+          </div>
+          <div class="navigate-menu-item-content">
+            <div class="navigate-menu-item-content-box">
+              <div
+                class="navigate-menu-item-content-label cn-font-family-title word1"
+              >
+                Trading
+              </div>
+              <div class="navigate-menu-item-content-value">
+                <div
+                  class="navigate-menu-item-content-value-label body-14_regular md-footnote-regular_12 word2"
+                >
+                  Trading Products
+                </div>
+                <a
+                  class="body-16_regular word4"
+                  href="/trading-product/commodity/"
+                  >Commodities</a
+                >
+                <a class="body-16_regular word3" href="/trading-product/forex/"
+                  >Forex</a
+                >
+                <a
+                  class="body-16_regular word5"
+                  href="/trading-product/index-cfds/"
+                  >Indices</a
+                >
+                <a
+                  class="body-16_regular word6"
+                  href="/trading-product/share-cfds/"
+                  >Stocks  <svg style="display:inline-block; transform: translateY(1.3px);" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13.1047 9.45026C11.3673 5.64572 12.4881 4.42487 12.4994 4.41256C12.519 4.39286 12.5216 4.36162 12.5066 4.33687C12.4906 4.31354 12.4611 4.30489 12.4346 4.31576C12.4095 4.32524 9.99138 5.34385 10.2957 7.60173C9.63182 6.99964 6.53377 3.90628 8.42908 0.270506C8.44074 0.247225 8.43712 0.219564 8.4196 0.201384C8.40283 0.182501 8.37555 0.176713 8.35339 0.186163C8.31231 0.202871 7.34554 0.621084 6.57547 1.6768C5.86476 2.64829 5.2034 4.36733 6.09372 7.02783C6.41769 8.28011 5.80688 9.29439 5.47972 9.72491C5.56008 9.42823 5.66149 8.92509 5.64471 8.34765C5.61854 7.50264 5.31671 6.33494 4.02821 5.58015C4.00856 5.56858 3.9828 5.56917 3.96349 5.58305C3.94395 5.5991 3.93515 5.62228 3.94094 5.64635C3.94535 5.66888 4.42741 7.89185 3.58179 8.92003C2.85169 9.80783 2.13687 11.3522 2.52374 12.7826C2.84842 13.9788 3.8617 14.8927 5.53634 15.4963C5.96614 15.6294 6.37662 15.7313 6.831 15.817C6.86007 15.8236 6.88952 15.8055 6.89825 15.777C6.90698 15.7465 6.89316 15.7152 6.86589 15.7022C6.00565 15.3255 5.11854 14.5401 5.77773 12.9455C6.40561 11.5704 6.29325 10.8622 6.16708 10.5583C6.49174 10.7429 7.13633 11.2229 6.97525 12.0656C6.97124 12.0897 6.98176 12.1158 7.00355 12.1281C7.02538 12.142 7.05194 12.1405 7.07154 12.1237C7.09197 12.1078 9.02986 10.4966 8.1489 8.52222C8.58293 8.7753 9.73372 9.65952 9.05528 11.6911C8.82905 12.5637 9.44457 13.192 9.47034 13.2189C9.49078 13.2385 9.52167 13.2422 9.5453 13.2262C9.56817 13.2116 9.57763 13.1811 9.56786 13.1542C9.54791 13.0996 9.08865 11.8496 10.0849 11.1589C10.0318 11.4803 9.94853 12.2736 10.3052 12.7063C10.6247 13.0968 10.9346 13.7352 10.84 14.3592C10.7735 14.7976 10.5172 15.1685 10.0744 15.4579C10.0489 15.4761 10.0398 15.5074 10.0529 15.535C10.0653 15.5626 10.0969 15.575 10.1252 15.5662C11.2188 15.2004 12.6528 14.474 13.2774 13.0888C13.7395 12.0687 13.6814 10.8449 13.1047 9.45026Z" fill="#A52933"></path></svg></a
+                >
+                <a class="body-16_regular word7" href="/trading-product/etf/"
+                  >ETFs <svg style="display:inline-block; transform: translateY(1.3px);" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13.1047 9.45026C11.3673 5.64572 12.4881 4.42487 12.4994 4.41256C12.519 4.39286 12.5216 4.36162 12.5066 4.33687C12.4906 4.31354 12.4611 4.30489 12.4346 4.31576C12.4095 4.32524 9.99138 5.34385 10.2957 7.60173C9.63182 6.99964 6.53377 3.90628 8.42908 0.270506C8.44074 0.247225 8.43712 0.219564 8.4196 0.201384C8.40283 0.182501 8.37555 0.176713 8.35339 0.186163C8.31231 0.202871 7.34554 0.621084 6.57547 1.6768C5.86476 2.64829 5.2034 4.36733 6.09372 7.02783C6.41769 8.28011 5.80688 9.29439 5.47972 9.72491C5.56008 9.42823 5.66149 8.92509 5.64471 8.34765C5.61854 7.50264 5.31671 6.33494 4.02821 5.58015C4.00856 5.56858 3.9828 5.56917 3.96349 5.58305C3.94395 5.5991 3.93515 5.62228 3.94094 5.64635C3.94535 5.66888 4.42741 7.89185 3.58179 8.92003C2.85169 9.80783 2.13687 11.3522 2.52374 12.7826C2.84842 13.9788 3.8617 14.8927 5.53634 15.4963C5.96614 15.6294 6.37662 15.7313 6.831 15.817C6.86007 15.8236 6.88952 15.8055 6.89825 15.777C6.90698 15.7465 6.89316 15.7152 6.86589 15.7022C6.00565 15.3255 5.11854 14.5401 5.77773 12.9455C6.40561 11.5704 6.29325 10.8622 6.16708 10.5583C6.49174 10.7429 7.13633 11.2229 6.97525 12.0656C6.97124 12.0897 6.98176 12.1158 7.00355 12.1281C7.02538 12.142 7.05194 12.1405 7.07154 12.1237C7.09197 12.1078 9.02986 10.4966 8.1489 8.52222C8.58293 8.7753 9.73372 9.65952 9.05528 11.6911C8.82905 12.5637 9.44457 13.192 9.47034 13.2189C9.49078 13.2385 9.52167 13.2422 9.5453 13.2262C9.56817 13.2116 9.57763 13.1811 9.56786 13.1542C9.54791 13.0996 9.08865 11.8496 10.0849 11.1589C10.0318 11.4803 9.94853 12.2736 10.3052 12.7063C10.6247 13.0968 10.9346 13.7352 10.84 14.3592C10.7735 14.7976 10.5172 15.1685 10.0744 15.4579C10.0489 15.4761 10.0398 15.5074 10.0529 15.535C10.0653 15.5626 10.0969 15.575 10.1252 15.5662C11.2188 15.2004 12.6528 14.474 13.2774 13.0888C13.7395 12.0687 13.6814 10.8449 13.1047 9.45026Z" fill="#A52933"></path></svg></a
+                >
+                
+                
+              </div>
+              <div class="navigate-menu-item-content-value">
+                <div
+                  class="navigate-menu-item-content-value-label body-14_regular md-footnote-regular_12 word8"
+                >
+                  Accounts & Conditions
+                </div>
+                <a class="body-16_regular word9" href="/trading-account/"
+                  >Trading Accounts</a
+                >
+                <a class="body-16_regular word10" href="/leverage-margin/"
+                  >Leverage & Margin</a
+                >
+                <a class="body-16_regular word11" href="/funding/"
+                  >Deposits & Withdrawals</a
+                >
+                <a class="body-16_regular word12" href="/cfd-dividend/"
+                  >Dividends</a
+                >
+                <a class="body-16_regular word13" href="/service/"
+                  >Institutional Services</a
+                >
+                <a class="body-16_regular word14" href="/technology/"
+                  >Financial Technology
+                </a>
+              </div>
+
+              <div class="navigate-menu-item-content-value">
+                <div
+                  class="navigate-menu-item-content-value-label body-14_regular md-footnote-regular_12 word15"
+                >
+                  Trading Tools
+                </div>
+                <a class="body-16_regular word16" href="/mobile/">EBC App</a>
+
+                <a class="body-16_regular word16" href="/mt4-forex-trading-app/">MT4 Download</a>
+                <a class="body-16_regular word17" href="/MT5/">MT5 Download</a>
+                <a class="body-16_regular word19" href="/PAMM/">PAMM</a>
+                <a class="body-16_regular word18" href="/tools/"
+                  >Analytical Tools & Indicators
+                </a>
+                <a class="body-16_regular word18" href="/orderflow/"
+                  >Order Flow Tools</a
+                >
+                <a class="body-16_regular word20" href="/market-analysis"
+                  >Market Analysis</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="navigate-menu-item">
+          <div class="navigate-menu-item-top">
+            <a
+              class="navigate-menu-item-top-link body-14_medium word21"
+              href="/forex/"
+              >Academy</a
+            >
+          </div>
+        </div>
+        <div class="navigate-menu-item">
+          <div class="navigate-menu-item-top">
+            <a
+              class="navigate-menu-item-top-link body-14_medium word29"
+              href="javascript:;"
+              >About EBC<span class="iconfont icon-a-down"></span
+            ></a>
+          </div>
+          <div class="navigate-menu-item-content">
+            <div class="navigate-menu-item-content-box">
+              <div
+                class="navigate-menu-item-content-label cn-font-family-title word29"
+              >
+                About EBC
+              </div>
+              <div class="navigate-menu-item-content-value">
+                <div
+                  class="navigate-menu-item-content-value-label body-14_regular md-footnote-regular_12 word29"
+                >
+                  About EBC
+                </div>
+                <a class="body-16_regular word30" href="/about-us/">WHY EBC</a>
+                <a class="body-16_regular" href="/careers">Join Us</a>
+                <a class="body-16_regular word30" href="/about-us/awards/">Awards and Honours</a>
+                <a class="body-16_regular word31" href="/ESG"
+                  >Sustainability & Impact</a
+                >
+                <a class="body-16_regular word32" href="/forex/ebc-official/"
+                  >EBC News</a
+                >
+                <a
+                  class="body-16_regular word32 ebcNoticeA"
+                  href="/forex/ebc-notice/"
+                  >Announcements</a
+                >
+              </div>
+
+              <div class="navigate-menu-item-content-value">
+                <div
+                  class="navigate-menu-item-content-value-label body-14_regular md-footnote-regular_12 word35"
+                >
+                  Partners
+                </div>
+                <a class="body-16_regular word36" href="/FCB">FC Barcelona</a>
+                <a class="body-16_regular word37" href="/partners/oxford/"
+                  >University of Oxford</a
+                >
+                <a class="body-16_regular word38" href="/partners"
+                  >Partner Programme</a
+                >
+              </div>
+              <div class="navigate-menu-item-content-value pc">
+                <div
+                  class="navigate-menu-item-content-value-label body-14_regular md-footnote-regular_12 word35 ebchelpafter"
+                >
+                  Customer Service
+                </div>
+                
+                <a class="body-16_regular word34" href="/official-verification"
+                  >Official Channel Verification</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="navigate-menu-item">
+          <div class="navigate-menu-item-top">
+            <a
+              class="navigate-menu-item-top-link body-14_medium word22"
+              href="/activityList"
+              >Activities</a
+            >
+          </div>
+        </div>
+
+        <div class="navigate-menu-item">
+          <div class="navigate-menu-item-top">
+            <a
+              class="navigate-menu-item-top-link body-14_medium word39"
+              href="/copytrading/"
+              >Copy Trading</a
+            >
+          </div>
+        </div>
+        <div class="navigate-menu-item mobile">
+          <div class="navigate-menu-item-top ebchelpinner">
+            
+          </div>
+        </div>
+        <div class="navigate-menu-item mobile">
+          <div class="navigate-menu-item-top">
+            <a
+              class="navigate-menu-item-top-link body-14_medium word39"
+              href="/official-verification"
+              >Official Channel Verification</a
+            >
+          </div>
+        </div>
+      </div>
+      <div class="navigate-entry">
+        <div class="navigate-entry-link flex items-center">
+          <a href="/FCA/" class="secondary-default_medium word40">FCA Intro</a>
+          <a
+            href="https://client.ebc.com/signup?bid=4m3l31"
+            rel="nofollow"
+            target="_blank"
+            class="primary-default_medium box-border word41"
+          >
+            Register
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g clip-path="url(#clip0_27318_6070)">
+                <path
+                  d="M11.8333 9.66666C11.8333 9.94281 11.6094 10.1667 11.3333 10.1667C11.0571 10.1667 10.8333 9.94281 10.8333 9.66666V5.8737L3.68679 13.0202C3.49153 13.2154 3.17502 13.2154 2.97976 13.0202C2.7845 12.8249 2.7845 12.5084 2.97976 12.3131L10.1262 5.16666H6.33328C6.05713 5.16666 5.83328 4.94281 5.83328 4.66666C5.83328 4.39052 6.05713 4.16666 6.33328 4.16666H11.3333C11.6094 4.16666 11.8333 4.39052 11.8333 4.66666V9.66666Z"
+                  fill="#A52933"
+                />
+              </g>
+              <defs>
+                <clipPath id="clip0_27318_6070">
+                  <rect width="16" height="16" fill="white" />
+                </clipPath>
+              </defs>
+            </svg>
+          </a>
+          <a
+            href="https://client.ebc.com/signin?bid=4m3l31"
+            rel="nofollow"
+            target="_blank"
+            class="nav-link body-14_medium box-border word42"
+            >Login</a
+          >
+        </div>
+        <div
+          class="language cursor-pointer flex flex-col justify-start pc"
+          id="langSelector"
+        >
+          <div class="flex items-center">
+            <span class="body-14_regular">English</span>
+            <img src="/ebc-static/image/navigate/openListIcon.svg" alt="" />
+          </div>
+           <div class="langList">
+            
+            <a href="https://www.ebc.com/th/forex/expert/" class="lang body-14_medium">ภาษาไทย</a>
+             <a href="https://www.ebc.com/es/forex/expert/" class="lang body-14_medium">Español</a>
+            <a href="https://www.ebc.com/pt/forex/expert/" class="lang body-14_medium">Português</a>
+            <a href="https://www.ebc.com/kr/forex/expert/" class="lang body-14_medium">한국어</a>
+            <a href="https://www.ebc.com/zh-cn/jinrong/dashi/" class="lang body-14_regular">简体中文</a>
+            <a href="https://www.ebc.com/zh/jinrong/dashi/" class="lang body-14_medium">繁體中文</a>
+            <a href="https://www.ebc.com/jp/forex/expert/" class="lang body-14_medium">日本語</a>
+            <a href="https://www.ebc.com/vi/forex/expert/" class="lang body-14_medium">Tiếng Việt</a>
+            <a href="https://www.ebc.com/id/forex/expert/" class="lang body-14_medium">Bahasa Indonesia</a>
+            <a href="https://www.ebc.com/mn/forex/expert/" class="lang body-14_medium">Монгол</a>
+            <a href="https://www.ebc.com/ug/" class="lang body-14_medium">ئۇيغۇر تىلى</a>
+            <a href="https://www.ebc.com/ar/forex/expert/" class="lang body-14_medium">العربية</a>
+            <a href="https://www.ebc.com/ru/forex/expert/" class="lang body-14_medium">Русский</a>
+            <a href="https://www.ebc.com/hi/forex/expert/" class="lang body-14_medium">हिन्दी</a>
+                        <a href="https://www.ebc.com/uz/forex/expert/" class="lang body-14_medium">O‘zbekcha</a>
+            <a href="https://www.ebc.com/kk/forex/expert/" class="lang body-14_medium">Қазақша</a>
+                       </div>
+        </div>
+        <span class="iconfont sm-navigate-menu icon-navigate-menu"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/ebc-static/js/headerFooter.js" defer ></script>
+<script>
+  document.body.classList.add("en");
+</script>
+
+    <div class="forex-wrapper en">
+      
+
+<style>
+  body {
+    font-family: "Inter", "Noto Sans SC", "Noto Sans", sans-serif; /* 自动匹配用户系统默认字体 */
+  }
+</style>
+<div class="forex-menu pc">
+  <div class="forex-menu-pc-box no-scrollbar">
+    <div class="forex-menu-group">
+      <div class="forex-menu-title menu-icon1">Skill Hub</div>
+      <a
+        href="/forex/dictionary/"
+        data-link="/forex/dictionary/"
+        class="forex-menu-link"
+        >Trading Dictionary</a
+      >
+      <a
+        href="/forex/forex-trading-learning/"
+        data-link="/forex/forex-trading-learning/ /forex/forex-trading-for-beginners/ /forex/how-to-invest-in-precious-metals/ /forex/energy-investment/ /forex/stock-investment/ /forex/index-investment/ /forex/fund-investment/ /forex/regulation/ /forex/virtual-currency/ /forex/important-data/ /forex/other-investments/"
+        class="forex-menu-link"
+        >Learning Centre</a
+      >
+      <a
+        href="/forex/expert/"
+        data-link="/forex/expert/ /forex/book/"
+        class="forex-menu-link"
+        >Market Legends</a
+      >
+      <a
+        href="https://www.ebc.com/webinars"
+        class="forex-menu-link"
+        data-link="/webinars /ug/webinars"
+        
+        >Online Webinars</a
+      >
+      <a
+        href="https://www.ebc.com/pulse-360"
+        data-link="/pulse-360"
+        class="forex-menu-link"
+        >Podcast</a
+      >
+    </div>
+    <div class="forex-menu-group">
+      <div class="forex-menu-title menu-icon2">Market Research</div>
+      <a
+        href="/forex/forex-news-today/"
+        data-link="/forex/forex-news-today/ /forex/forex-news/ /forex/precious-metals-news/ /forex/energy-investment-news/ /forex/stock-investment-news/ /forex/index-investment-news/ /forex/fund-investment-news/ /forex/other-investment-news/"
+        class="forex-menu-link"
+        >Trading News</a
+      >
+      <a
+        href="https://www.ebc.com/forex/technical-analysis/"
+        data-link="/forex/technical-analysis/ /forex/other-technical-analysis/ /forex/forex-technical-analysis/ /forex/commodity-technical-analysis/ /forex/stock-technical-analysis/ /forex/etf-technical-analysis/ /forex/indices-technical-analysis/"
+        class="forex-menu-link"
+        >Technical Analysis</a
+      >
+      <a
+        href="/forex/forex-research-reports/"
+        data-link="/forex/forex-research-reports/ /forex/institutional-data/ /forex/nfp/ /forex/central-bank-interest-rate/ /forex/gdp/ /forex/us-cpi/ /forex/us-pce/ /forex/retail-data/ /forex/eia/ /forex/initial-jobless-claims/ /forex/other-datas/"
+        class="forex-menu-link"
+        >Market Analysis</a
+      >
+      <a
+        href="/forex/forex-market-bulletin/"
+        data-link="/forex/forex-market-bulletin/"
+        class="forex-menu-link"
+        >Market Journal</a
+      >
+    </div>
+    <div class="forex-menu-group">
+      <div class="forex-menu-title menu-icon3">Trading Tools</div>
+      <a
+        href="https://www.ebc.com/forex/mt4/"
+        data-link="/forex/mt4/ /forex/mt5/ /forex/trading-central/ /forex/trading-view/"
+        class="forex-menu-link"
+        >Trading Software</a
+      >
+      <a
+        href="https://www.ebc.com/forex/order-flow/"
+        data-link="/forex/order-flow/"
+        class="forex-menu-link"
+        >Order Flow</a
+      >
+      <a
+        href="https://www.ebc.com/forex/ebc-ea-turbo/"
+        data-link="/forex/ebc-ea-turbo/ /forex/ea/"
+        class="forex-menu-link"
+        >Investment Toolkit</a
+      >
+      <a href="https://www.ebc.com/forex-tools/" data-link="/forex-tools/" class="forex-menu-link"
+        >Trading Calculators</a
+      >
+      <a
+        href="https://www.ebc.com/econ-calendar/"
+        data-link="/econ-calendar/"
+        class="forex-menu-link"
+        >Economic Calendar</a
+      >
+    </div>
+  </div>
+</div>
+<div class="forex-menu-mobile">
+  <nav class="forex-menu-mobile-link-box no-scrollbar">
+    <a
+      href="/forex/dictionary/"
+      data-link="/forex/dictionary/"
+      class="forex-menu-mobile-link"
+      >Trading Dictionary</a
+    >
+    <a
+      href="/forex/forex-trading-learning/"
+      data-link="/forex/forex-trading-learning/ /forex/forex-trading-for-beginners/ /forex/how-to-invest-in-precious-metals/ /forex/energy-investment/ /forex/stock-investment/ /forex/index-investment/ /forex/fund-investment/ /forex/regulation/ /forex/virtual-currency/ /forex/important-data/ /forex/other-investments/"
+      class="forex-menu-mobile-link"
+      >Learning Centre</a
+    >
+    <a
+      href="/forex/expert/"
+      data-link="/forex/expert/ /forex/book/"
+      class="forex-menu-mobile-link"
+      >Market Legends</a
+    >
+    <a
+      href="https://www.ebc.com/webinars"
+      class="forex-menu-mobile-link"
+      data-link="/webinars /ug/webinars"
+      >Online Webinars</a
+    >
+    <a
+      href="/forex/forex-news-today/"
+      data-link="/forex/forex-news-today/ /forex/forex-news/ /forex/precious-metals-news/ /forex/energy-investment-news/ /forex/stock-investment-news/ /forex/index-investment-news/ /forex/fund-investment-news/ /forex/other-investment-news/"
+      class="forex-menu-mobile-link"
+      >Trading News</a
+    >
+    <a
+        href="https://www.ebc.com/forex/technical-analysis/"
+        data-link="/forex/technical-analysis/ /forex/other-technical-analysis/ /forex/forex-technical-analysis/ /forex/commodity-technical-analysis/ /forex/stock-technical-analysis/ /forex/etf-technical-analysis/ /forex/indices-technical-analysis/"
+        class="forex-menu-mobile-link"
+        >Technical Analysis</a
+      >
+    <a
+      href="/forex/forex-research-reports/"
+      data-link="/forex/forex-research-reports/ /forex/institutional-data/ /forex/nfp/ /forex/central-bank-interest-rate/ /forex/gdp/ /forex/us-cpi/ /forex/us-pce/ /forex/retail-data/ /forex/eia/ /forex/initial-jobless-claims/ /forex/other-datas/"
+      class="forex-menu-mobile-link"
+      >Market Analysis</a
+    >
+    <a
+      href="/forex/forex-market-bulletin/"
+      data-link="/forex/forex-market-bulletin/"
+      class="forex-menu-mobile-link"
+      >Market Journal</a
+    >
+    <a
+      href="https://www.ebc.com/forex/mt4/"
+      data-link="/forex/mt4/ /forex/mt5/ /forex/trading-central/ /forex/trading-view/"
+      class="forex-menu-mobile-link"
+      >Trading Software</a
+    >
+    <a
+      href="https://www.ebc.com/forex/order-flow/"
+      data-link="/forex/order-flow/"
+      class="forex-menu-mobile-link"
+      >Order Flow</a
+    >
+    <a
+      href="https://www.ebc.com/forex/ebc-ea-turbo/"
+      data-link="/forex/ebc-ea-turbo/ /forex/ea/"
+      class="forex-menu-mobile-link"
+      >Investment Toolkit</a
+    >
+    <a
+      href="https://www.ebc.com/forex-tools/"
+      data-link="/forex-tools/"
+      class="forex-menu-mobile-link"
+      >Trading Calculators</a
+    >
+    <a
+      href="https://www.ebc.com/econ-calendar/"
+      data-link="/econ-calendar/"
+      class="forex-menu-mobile-link"
+      >Economic Calendar</a
+    >
+  </nav>
+  <div class="more-btn-box">
+    <div class="more-btn">
+      <div id="menuShowBtn" class="menu-show-btn">
+        <span class="iconfont icon-navigate-down"></span>
+      </div>
+      <div class="all-menu-box">
+        <div class="forex-link-group">
+          <div class="forex-link-title menu-icon1">Skill Hub</div>
+          <div class="forex-link-tag-box">
+            <a
+              href="/forex/dictionary/"
+              data-link="/forex/dictionary/"
+              class="forex-link-tag"
+              >Trading Dictionary</a
+            >
+            <a
+              href="/forex/forex-trading-learning/"
+              data-link="/forex/forex-trading-learning/ /forex/forex-trading-for-beginners/ /forex/how-to-invest-in-precious-metals/ /forex/energy-investment/ /forex/stock-investment/ /forex/index-investment/ /forex/fund-investment/ /forex/regulation/ /forex/virtual-currency/ /forex/important-data/ /forex/other-investments/"
+              class="forex-link-tag"
+              >Learning Centre</a
+            >
+            <a
+              href="/forex/expert/"
+              data-link="/forex/expert/ /forex/book/"
+              class="forex-link-tag"
+              >Market Legends</a
+            >
+            <a
+              href="https://www.ebc.com/webinars"
+              class="forex-link-tag"
+              data-link="/webinars /ug/webinars"
+              >Online Webinars</a
+            >
+          </div>
+        </div>
+        <div class="forex-link-group">
+          <div class="forex-link-title menu-icon2">Market Research</div>
+          <div class="forex-link-tag-box">
+            <a
+              href="/forex/forex-news-today/"
+              data-link="/forex/forex-news-today/ /forex/forex-news/ /forex/precious-metals-news/ /forex/energy-investment-news/ /forex/stock-investment-news/ /forex/index-investment-news/ /forex/fund-investment-news/ /forex/other-investment-news/"
+              class="forex-link-tag"
+              >Trading News</a
+            >
+            <a
+              href="https://www.ebc.com/forex/technical-analysis/"
+              data-link="/forex/technical-analysis/ /forex/other-technical-analysis/ /forex/forex-technical-analysis/ /forex/commodity-technical-analysis/ /forex/stock-technical-analysis/ /forex/etf-technical-analysis/ /forex/indices-technical-analysis/"
+              class="forex-link-tag"
+              >Technical Analysis</a
+            >
+            <a
+              href="/forex/forex-research-reports/"
+              data-link="/forex/forex-research-reports/ /forex/institutional-data/ /forex/nfp/ /forex/central-bank-interest-rate/ /forex/gdp/ /forex/us-cpi/ /forex/us-pce/ /forex/retail-data/ /forex/eia/ /forex/initial-jobless-claims/ /forex/other-datas/"
+              class="forex-link-tag"
+              >Market Analysis</a
+            >
+            <a
+              href="/forex/forex-market-bulletin/"
+              data-link="/forex/forex-market-bulletin/"
+              class="forex-link-tag"
+              >Market Journal</a
+            >
+          </div>
+        </div>
+        <div class="forex-link-group">
+          <div class="forex-link-title menu-icon3">Trading Tools</div>
+          <div class="forex-link-tag-box">
+            <a
+              href="https://www.ebc.com/forex/mt4/"
+              data-link="/forex/mt4/ /forex/mt5/ /forex/trading-central/ /forex/trading-view/"
+              class="forex-link-tag"
+              >Trading Software</a
+            >
+            <a
+              href="https://www.ebc.com/forex/order-flow/"
+              data-link="/forex/order-flow/"
+              class="forex-link-tag"
+              >Order Flow</a
+            >
+            <a
+              href="https://www.ebc.com/forex/ebc-ea-turbo/"
+              data-link="/forex/ebc-ea-turbo/ /forex/ea/"
+              class="forex-link-tag"
+              >Investment Toolkit</a
+            >
+            <a
+              href="https://www.ebc.com/forex-tools/"
+              data-link="/forex-tools/"
+              class="forex-link-tag"
+              >Trading Calculators</a
+            >
+            <a
+              href="https://www.ebc.com/econ-calendar/"
+              data-link="/econ-calendar/"
+              class="forex-link-tag"
+              >Economic Calendar</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  let langPath = "/zh-cn";
+</script>
+
+      <div class="forex-wrapper-body">
+        <div class="ebc-tabs no-scrollbar">
+          <a
+            href="javascript:;"
+            class="ebc-tab-line-item ebc-tab-line-item-selected"
+          >
+            Trading Masters
+          </a>
+          <a href="https://www.ebc.com/forex/book/" class="ebc-tab-line-item">
+            Recommended Books
+          </a>
+        </div>
+        <section class="section1">
+          <h1 class="">EBC's Trading Masters</h1>
+
+          <div class="swiper expert-list-wrapper">
+            <div class="swiper-wrapper expert-list">
+                              <div class="swiper-slide">
+                  <div class="expert-item">
+                    <a href="https://www.ebc.com/forex/joe-dinapoli" class="img-box">
+                      <img
+                        class="expert-item-img"
+                        src="/upload/portal/20250829/094188afb3242c7725e3dc4a77404780.png"
+                        alt="Joe DiNapoli"
+                      />
+                    </a>
+                    <div class="expert-item-content">
+                      <a href="https://www.ebc.com/forex/joe-dinapoli" class="expert-item-name"
+                        >Joe DiNapoli</a
+                      >
+                      <div class="expert-item-intro">A deep dive into Joe DiNapoli's 55-year trading legacy, predictive tools, and disciplined philosophy that continues to shape modern technical analysis.</div>
+                    </div>
+                  </div>
+                </div>
+                          </div>
+          </div>
+        </section>
+        <section class="section2">
+          <h2 class="">Global Trading Masters</h2>
+          <div class="swiper expert-global-list-wrapper">
+            <div class="swiper-wrapper expert-list">
+                              <div class="swiper-slide">
+                  <div class="expert-item">
+                    <a href="https://www.ebc.com/forex/edwin-lef-vre" class="img-box">
+                      <img
+                        class="expert-item-img"
+                        src="/upload/portal/20251114/6801ef539e620c2aaac09373aa9868de.png"
+                        alt="Edwin Lefèvre"
+                      />
+                    </a>
+                    <div class="expert-item-content">
+                      <a href="https://www.ebc.com/forex/edwin-lef-vre" class="expert-item-name"
+                        >Edwin Lefèvre</a
+                      >
+                      <div class="expert-item-intro">Discover Edwin Lefèvre, the writer who transformed Wall Street experiences into compelling stories, revealing timeless lessons in trading psychology.</div>
+                    </div>
+                  </div>
+                </div>
+                              <div class="swiper-slide">
+                  <div class="expert-item">
+                    <a href="https://www.ebc.com/forex/john-c-bogle" class="img-box">
+                      <img
+                        class="expert-item-img"
+                        src="/upload/portal/20251112/36efd14cbd55940df554f20febeb934e.png"
+                        alt="John C. Bogle"
+                      />
+                    </a>
+                    <div class="expert-item-content">
+                      <a href="https://www.ebc.com/forex/john-c-bogle" class="expert-item-name"
+                        >John C. Bogle</a
+                      >
+                      <div class="expert-item-intro">Discover how John C. Bogle's low-cost, long-term philosophy transformed global investing, empowering millions through the creation of Vanguard.</div>
+                    </div>
+                  </div>
+                </div>
+                              <div class="swiper-slide">
+                  <div class="expert-item">
+                    <a href="https://www.ebc.com/forex/brett-n-steenbarger" class="img-box">
+                      <img
+                        class="expert-item-img"
+                        src="/upload/portal/20251110/e01cbfc6155f3fb9f676eeebe7384840.png"
+                        alt="Brett N. Steenbarger"
+                      />
+                    </a>
+                    <div class="expert-item-content">
+                      <a href="https://www.ebc.com/forex/brett-n-steenbarger" class="expert-item-name"
+                        >Brett N. Steenbarger</a
+                      >
+                      <div class="expert-item-intro">Discover how Brett N. Steenbarger blends psychology and market experience to help traders cultivate strengths, adapt, and achieve lasting performance.</div>
+                    </div>
+                  </div>
+                </div>
+                              <div class="swiper-slide">
+                  <div class="expert-item">
+                    <a href="https://www.ebc.com/forex/richard-dennis" class="img-box">
+                      <img
+                        class="expert-item-img"
+                        src="/upload/portal/20251106/5f29de72a906cb15d48ff37d19acd20b.png"
+                        alt="Richard Dennis"
+                      />
+                    </a>
+                    <div class="expert-item-content">
+                      <a href="https://www.ebc.com/forex/richard-dennis" class="expert-item-name"
+                        >Richard Dennis</a
+                      >
+                      <div class="expert-item-intro">Discover how Richard Dennis built a trading empire, trained the Turtle Traders, and shaped modern trend-following with timeless rules.</div>
+                    </div>
+                  </div>
+                </div>
+                              <div class="swiper-slide">
+                  <div class="expert-item">
+                    <a href="https://www.ebc.com/forex/steven-drobny" class="img-box">
+                      <img
+                        class="expert-item-img"
+                        src="/upload/portal/20251104/f77591d22ff6a858e075d78fef125120.png"
+                        alt="Steven Drobny"
+                      />
+                    </a>
+                    <div class="expert-item-content">
+                      <a href="https://www.ebc.com/forex/steven-drobny" class="expert-item-name"
+                        >Steven Drobny</a
+                      >
+                      <div class="expert-item-intro">Discover Steven Drobny's journey from trader to author, his macro investing philosophy, notable achievements, and influential market insights.</div>
+                    </div>
+                  </div>
+                </div>
+                              <div class="swiper-slide">
+                  <div class="expert-item">
+                    <a href="https://www.ebc.com/forex/bill-lipschutz" class="img-box">
+                      <img
+                        class="expert-item-img"
+                        src="/upload/portal/20251103/a0e98e7b6fb1c86b5646de030242e73e.png"
+                        alt="Bill Lipschutz"
+                      />
+                    </a>
+                    <div class="expert-item-content">
+                      <a href="https://www.ebc.com/forex/bill-lipschutz" class="expert-item-name"
+                        >Bill Lipschutz</a
+                      >
+                      <div class="expert-item-intro">Discover how Bill Lipschutz mastered forex trading through risk control, strategic position sizing, and disciplined market psychology.</div>
+                    </div>
+                  </div>
+                </div>
+                              <div class="swiper-slide">
+                  <div class="expert-item">
+                    <a href="https://www.ebc.com/forex/jim-rogers" class="img-box">
+                      <img
+                        class="expert-item-img"
+                        src="/upload/portal/20251029/21b9cfc9b28bd4d5ce7ae4071d0f5238.png"
+                        alt="Jim Rogers"
+                      />
+                    </a>
+                    <div class="expert-item-content">
+                      <a href="https://www.ebc.com/forex/jim-rogers" class="expert-item-name"
+                        >Jim Rogers</a
+                      >
+                      <div class="expert-item-intro">Learn how Jim Rogers' contrarian, trend-focused strategies and global macro insights guide retail investors to long-term growth and commodity exposure.</div>
+                    </div>
+                  </div>
+                </div>
+                              <div class="swiper-slide">
+                  <div class="expert-item">
+                    <a href="https://www.ebc.com/forex/george-soros" class="img-box">
+                      <img
+                        class="expert-item-img"
+                        src="/upload/portal/20251027/a6ad7fa9ed851ffbb1681b39ebc0b6f0.png"
+                        alt="George Soros"
+                      />
+                    </a>
+                    <div class="expert-item-content">
+                      <a href="https://www.ebc.com/forex/george-soros" class="expert-item-name"
+                        >George Soros</a
+                      >
+                      <div class="expert-item-intro">Explore George Soros's journey as a master investor, market theorist, and philanthropist shaping finance, democracy, and global society.</div>
+                    </div>
+                  </div>
+                </div>
+                              <div class="swiper-slide">
+                  <div class="expert-item">
+                    <a href="https://www.ebc.com/forex/ray-dalio" class="img-box">
+                      <img
+                        class="expert-item-img"
+                        src="/upload/portal/20251022/f66b4345a0a9795d7a03b9aa077e0a07.png"
+                        alt="Ray Dalio"
+                      />
+                    </a>
+                    <div class="expert-item-content">
+                      <a href="https://www.ebc.com/forex/ray-dalio" class="expert-item-name"
+                        >Ray Dalio</a
+                      >
+                      <div class="expert-item-intro">Explore Ray Dalio's life, investment strategies, and leadership principles, revealing how he built Bridgewater Associates and global influence.</div>
+                    </div>
+                  </div>
+                </div>
+                              <div class="swiper-slide">
+                  <div class="expert-item">
+                    <a href="https://www.ebc.com/forex/john-bollinger" class="img-box">
+                      <img
+                        class="expert-item-img"
+                        src="/upload/portal/20251016/9da467c6817087211d0cc6bd6e0f0681.png"
+                        alt="John Bollinger"
+                      />
+                    </a>
+                    <div class="expert-item-content">
+                      <a href="https://www.ebc.com/forex/john-bollinger" class="expert-item-name"
+                        >John Bollinger</a
+                      >
+                      <div class="expert-item-intro">Explore John Bollinger's legacy, learn how Bollinger Bands work, and discover practical trading strategies for modern markets.</div>
+                    </div>
+                  </div>
+                </div>
+                              <div class="swiper-slide">
+                  <div class="expert-item">
+                    <a href="https://www.ebc.com/forex/howard-marks" class="img-box">
+                      <img
+                        class="expert-item-img"
+                        src="/upload/portal/20251013/82bd5c14d2623f0c898673886e19b9e0.png"
+                        alt="Howard Marks"
+                      />
+                    </a>
+                    <div class="expert-item-content">
+                      <a href="https://www.ebc.com/forex/howard-marks" class="expert-item-name"
+                        >Howard Marks</a
+                      >
+                      <div class="expert-item-intro">Discover Howard Marks' investment philosophy, memos, and market insights for risk control, cycles, and long-term success in finance.</div>
+                    </div>
+                  </div>
+                </div>
+                              <div class="swiper-slide">
+                  <div class="expert-item">
+                    <a href="https://www.ebc.com/forex/philip-fisher" class="img-box">
+                      <img
+                        class="expert-item-img"
+                        src="/upload/portal/20251009/cf7479ff1e545f4ddc7f454e79f13432.png"
+                        alt="Philip Fisher"
+                      />
+                    </a>
+                    <div class="expert-item-content">
+                      <a href="https://www.ebc.com/forex/philip-fisher" class="expert-item-name"
+                        >Philip Fisher</a
+                      >
+                      <div class="expert-item-intro">Explore Philip Fisher's method for picking exceptional companies, from his 15-point checklist to the scuttlebutt research approach.</div>
+                    </div>
+                  </div>
+                </div>
+                              <div class="swiper-slide">
+                  <div class="expert-item">
+                    <a href="https://www.ebc.com/forex/j-welles-wilder-jr" class="img-box">
+                      <img
+                        class="expert-item-img"
+                        src="/upload/portal/20251007/acf21599312ead4b1e3f0cc49c4b3e6b.png"
+                        alt="J. Welles Wilder Jr."
+                      />
+                    </a>
+                    <div class="expert-item-content">
+                      <a href="https://www.ebc.com/forex/j-welles-wilder-jr" class="expert-item-name"
+                        >J. Welles Wilder Jr.</a
+                      >
+                      <div class="expert-item-intro">Learn how Wilder's core indicators work together to measure trend, strength, and volatility effectively.</div>
+                    </div>
+                  </div>
+                </div>
+                              <div class="swiper-slide">
+                  <div class="expert-item">
+                    <a href="https://www.ebc.com/forex/john-j-murphy" class="img-box">
+                      <img
+                        class="expert-item-img"
+                        src="/upload/portal/20250929/12f85985703b81e8479c066b082c447c.png"
+                        alt="John J. Murphy"
+                      />
+                    </a>
+                    <div class="expert-item-content">
+                      <a href="https://www.ebc.com/forex/john-j-murphy" class="expert-item-name"
+                        >John J. Murphy</a
+                      >
+                      <div class="expert-item-intro">Discover how John J. Murphy shaped technical and intermarket analysis, influencing traders with timeless insights and practical methods.</div>
+                    </div>
+                  </div>
+                </div>
+                              <div class="swiper-slide">
+                  <div class="expert-item">
+                    <a href="https://www.ebc.com/forex/andr-kostolany" class="img-box">
+                      <img
+                        class="expert-item-img"
+                        src="/upload/portal/20250925/a0227e073c51a6bcafd8d29af92f9cef.png"
+                        alt="André Kostolany"
+                      />
+                    </a>
+                    <div class="expert-item-content">
+                      <a href="https://www.ebc.com/forex/andr-kostolany" class="expert-item-name"
+                        >André Kostolany</a
+                      >
+                      <div class="expert-item-intro">Discover the life, lessons, and wit of André Kostolany, the legendary speculator who turned markets into philosophy.</div>
+                    </div>
+                  </div>
+                </div>
+                              <div class="swiper-slide">
+                  <div class="expert-item">
+                    <a href="https://www.ebc.com/forex/benjamin-graham" class="img-box">
+                      <img
+                        class="expert-item-img"
+                        src="/upload/portal/20250923/7e37ad9e2793e4c53c954e42927d3252.png"
+                        alt="Benjamin Graham"
+                      />
+                    </a>
+                    <div class="expert-item-content">
+                      <a href="https://www.ebc.com/forex/benjamin-graham" class="expert-item-name"
+                        >Benjamin Graham</a
+                      >
+                      <div class="expert-item-intro">Discover the timeless wisdom of Benjamin Graham, whose insights shaped Warren Buffett and many other investors.</div>
+                    </div>
+                  </div>
+                </div>
+                              <div class="swiper-slide">
+                  <div class="expert-item">
+                    <a href="https://www.ebc.com/forex/cathie-wood" class="img-box">
+                      <img
+                        class="expert-item-img"
+                        src="/upload/portal/20250919/5fb476503e5f356abdbc696f9e1c2f8f.png"
+                        alt="Cathie Wood"
+                      />
+                    </a>
+                    <div class="expert-item-content">
+                      <a href="https://www.ebc.com/forex/cathie-wood" class="expert-item-name"
+                        >Cathie Wood</a
+                      >
+                      <div class="expert-item-intro">Redefine investing with Cathie Wood as she leads ARK Invest to back disruptive technologies shaping the future of markets.</div>
+                    </div>
+                  </div>
+                </div>
+                              <div class="swiper-slide">
+                  <div class="expert-item">
+                    <a href="https://www.ebc.com/forex/boris-schlossberg" class="img-box">
+                      <img
+                        class="expert-item-img"
+                        src="/upload/portal/20250912/3a6a334bbeb5a3df1ff5642a253fd2c7.png"
+                        alt="Boris Schlossberg"
+                      />
+                    </a>
+                    <div class="expert-item-content">
+                      <a href="https://www.ebc.com/forex/boris-schlossberg" class="expert-item-name"
+                        >Boris Schlossberg</a
+                      >
+                      <div class="expert-item-intro">A look at Boris Schlossberg's journey from Wall Street to becoming one of forex's most trusted strategists.</div>
+                    </div>
+                  </div>
+                </div>
+                              <div class="swiper-slide">
+                  <div class="expert-item">
+                    <a href="https://www.ebc.com/forex/kathy-lien" class="img-box">
+                      <img
+                        class="expert-item-img"
+                        src="/upload/portal/20250909/f6543f1e1c99c8e7b218d880719fb25f.png"
+                        alt="Kathy Lien"
+                      />
+                    </a>
+                    <div class="expert-item-content">
+                      <a href="https://www.ebc.com/forex/kathy-lien" class="expert-item-name"
+                        >Kathy Lien</a
+                      >
+                      <div class="expert-item-intro">Discover Kathy Lien's disciplined approach to trading, blending market seasonality, strategy, and structure for lasting success.</div>
+                    </div>
+                  </div>
+                </div>
+                              <div class="swiper-slide">
+                  <div class="expert-item">
+                    <a href="https://www.ebc.com/forex/thomas-bulkowski" class="img-box">
+                      <img
+                        class="expert-item-img"
+                        src="/upload/portal/20250905/0b5cdbc9038a052240320b20df4603aa.png"
+                        alt="Thomas Bulkowski"
+                      />
+                    </a>
+                    <div class="expert-item-content">
+                      <a href="https://www.ebc.com/forex/thomas-bulkowski" class="expert-item-name"
+                        >Thomas Bulkowski</a
+                      >
+                      <div class="expert-item-intro">Explore Thomas Bulkowski's data-driven approach to chart patterns and discover practical insights for profitable, evidence-based trading strategies.</div>
+                    </div>
+                  </div>
+                </div>
+                              <div class="swiper-slide">
+                  <div class="expert-item">
+                    <a href="https://www.ebc.com/forex/steve-nison-s-lessons-on-japanese-candlesticks" class="img-box">
+                      <img
+                        class="expert-item-img"
+                        src="/upload/portal/20250902/cc41b163c1507c08f64d069f49a47b5e.png"
+                        alt="Steve Nison"
+                      />
+                    </a>
+                    <div class="expert-item-content">
+                      <a href="https://www.ebc.com/forex/steve-nison-s-lessons-on-japanese-candlesticks" class="expert-item-name"
+                        >Steve Nison</a
+                      >
+                      <div class="expert-item-intro">Learn how Steve Nison teaches traders to use Japanese Candlesticks to identify trends, reversals, and profitable trading opportunities.</div>
+                    </div>
+                  </div>
+                </div>
+                              <div class="swiper-slide">
+                  <div class="expert-item">
+                    <a href="https://www.ebc.com/forex/warren-buffett" class="img-box">
+                      <img
+                        class="expert-item-img"
+                        src="/upload/portal/20250829/332226491aaaf66adf81deaebe34aa07.png"
+                        alt="Warren Buffett"
+                      />
+                    </a>
+                    <div class="expert-item-content">
+                      <a href="https://www.ebc.com/forex/warren-buffett" class="expert-item-name"
+                        >Warren Buffett</a
+                      >
+                      <div class="expert-item-intro">Discover how Warren Buffett built his fortune through patience, discipline, and timeless investment principles that defy market trends.</div>
+                    </div>
+                  </div>
+                </div>
+                              <div class="swiper-slide">
+                  <div class="expert-item">
+                    <a href="https://www.ebc.com/forex/nicolas-darvas" class="img-box">
+                      <img
+                        class="expert-item-img"
+                        src="/upload/portal/20250829/ba3f4bd9866413465f5892240e8a7690.png"
+                        alt="Nicolas Darvas"
+                      />
+                    </a>
+                    <div class="expert-item-content">
+                      <a href="https://www.ebc.com/forex/nicolas-darvas" class="expert-item-name"
+                        >Nicolas Darvas</a
+                      >
+                      <div class="expert-item-intro">Discover Nicolas Darvas's journey from dancer to trading legend, his Box Theory strategy, achievements, and timeless quotes.</div>
+                    </div>
+                  </div>
+                </div>
+                              <div class="swiper-slide">
+                  <div class="expert-item">
+                    <a href="https://www.ebc.com/forex/peter-lynch" class="img-box">
+                      <img
+                        class="expert-item-img"
+                        src="/upload/portal/20250829/3f5574fb5dcb26df4d05fcdbb210420c.png"
+                        alt="Peter Lynch"
+                      />
+                    </a>
+                    <div class="expert-item-content">
+                      <a href="https://www.ebc.com/forex/peter-lynch" class="expert-item-name"
+                        >Peter Lynch</a
+                      >
+                      <div class="expert-item-intro">Discover Peter Lynch, the Magellan Fund legend, his investing philosophy, iconic stock picks, and enduring financial wisdom.</div>
+                    </div>
+                  </div>
+                </div>
+                              <div class="swiper-slide">
+                  <div class="expert-item">
+                    <a href="https://www.ebc.com/forex/bill-williams" class="img-box">
+                      <img
+                        class="expert-item-img"
+                        src="/upload/portal/20250829/ae2c65cf2436ba9fc6b169521003ab54.png"
+                        alt="Bill Williams"
+                      />
+                    </a>
+                    <div class="expert-item-content">
+                      <a href="https://www.ebc.com/forex/bill-williams" class="expert-item-name"
+                        >Bill Williams</a
+                      >
+                      <div class="expert-item-intro">Explore Bill Williams' philosophy, achievements, and tools that shaped technical trading and market psychology.</div>
+                    </div>
+                  </div>
+                </div>
+                              <div class="swiper-slide">
+                  <div class="expert-item">
+                    <a href="https://www.ebc.com/forex/mark-douglas" class="img-box">
+                      <img
+                        class="expert-item-img"
+                        src="/upload/portal/20250829/1e08522a6993ba190ccd7c159fffc75e.png"
+                        alt="Mark Douglas"
+                      />
+                    </a>
+                    <div class="expert-item-content">
+                      <a href="https://www.ebc.com/forex/mark-douglas" class="expert-item-name"
+                        >Mark Douglas</a
+                      >
+                      <div class="expert-item-intro">Discover how Mark Douglas revolutionised trading by teaching discipline, risk acceptance, and the power of probabilities.</div>
+                    </div>
+                  </div>
+                </div>
+                              <div class="swiper-slide">
+                  <div class="expert-item">
+                    <a href="https://www.ebc.com/forex/tom-basso" class="img-box">
+                      <img
+                        class="expert-item-img"
+                        src="/upload/portal/20250829/499164e05f55b250696d2ec1a1036d20.png"
+                        alt="Tom Basso"
+                      />
+                    </a>
+                    <div class="expert-item-content">
+                      <a href="https://www.ebc.com/forex/tom-basso" class="expert-item-name"
+                        >Tom Basso</a
+                      >
+                      <div class="expert-item-intro">Explore Tom Basso's trading journey, philosophy, and strategies, where calm discipline meets consistent market success.</div>
+                    </div>
+                  </div>
+                </div>
+                              <div class="swiper-slide">
+                  <div class="expert-item">
+                    <a href="https://www.ebc.com/forex/curtis-faith" class="img-box">
+                      <img
+                        class="expert-item-img"
+                        src="/upload/portal/20250829/4b674d6173af1abca38d6d7ee7ad9eb8.png"
+                        alt="Curtis Faith"
+                      />
+                    </a>
+                    <div class="expert-item-content">
+                      <a href="https://www.ebc.com/forex/curtis-faith" class="expert-item-name"
+                        >Curtis Faith</a
+                      >
+                      <div class="expert-item-intro">Unlock Curtis Faith's secrets to disciplined trading and risk management that shaped the Turtle Trading legacy.</div>
+                    </div>
+                  </div>
+                </div>
+                              <div class="swiper-slide">
+                  <div class="expert-item">
+                    <a href="https://www.ebc.com/forex/jesse-livermore" class="img-box">
+                      <img
+                        class="expert-item-img"
+                        src="/upload/portal/20250829/f87249fa0340d10986688e928d3cf62e.png"
+                        alt="Jesse Livermore"
+                      />
+                    </a>
+                    <div class="expert-item-content">
+                      <a href="https://www.ebc.com/forex/jesse-livermore" class="expert-item-name"
+                        >Jesse Livermore</a
+                      >
+                      <div class="expert-item-intro">Discover Jesse Livermore's life, philosophy, and legendary trades, whose market mastery and timeless lessons still guide traders today.</div>
+                    </div>
+                  </div>
+                </div>
+                              <div class="swiper-slide">
+                  <div class="expert-item">
+                    <a href="https://www.ebc.com/forex/van-tharp" class="img-box">
+                      <img
+                        class="expert-item-img"
+                        src="/upload/portal/20250829/da821a983dea54436efa8b64db86f8b0.png"
+                        alt="Van Tharp"
+                      />
+                    </a>
+                    <div class="expert-item-content">
+                      <a href="https://www.ebc.com/forex/van-tharp" class="expert-item-name"
+                        >Van Tharp</a
+                      >
+                      <div class="expert-item-intro">Explore Van Tharp's revolutionary trading psychology techniques that help traders master mindset, risk, and consistent profits.</div>
+                    </div>
+                  </div>
+                </div>
+                              <div class="swiper-slide">
+                  <div class="expert-item">
+                    <a href="https://www.ebc.com/forex/jack-schwager" class="img-box">
+                      <img
+                        class="expert-item-img"
+                        src="/upload/portal/20250829/b635e30150af29e459304e1d580fc80c.png"
+                        alt="Jack Schwager"
+                      />
+                    </a>
+                    <div class="expert-item-content">
+                      <a href="https://www.ebc.com/forex/jack-schwager" class="expert-item-name"
+                        >Jack Schwager</a
+                      >
+                      <div class="expert-item-intro">Explore the life, trading philosophy, and timeless lessons of Jack Schwager—the man behind the legendary Market Wizards series.</div>
+                    </div>
+                  </div>
+                </div>
+                              <div class="swiper-slide">
+                  <div class="expert-item">
+                    <a href="https://www.ebc.com/forex/charles-munger" class="img-box">
+                      <img
+                        class="expert-item-img"
+                        src="/upload/portal/20250829/bc28f3cb1acbf2b5e4ebca3be81284df.png"
+                        alt="Charles Munger"
+                      />
+                    </a>
+                    <div class="expert-item-content">
+                      <a href="https://www.ebc.com/forex/charles-munger" class="expert-item-name"
+                        >Charles Munger</a
+                      >
+                      <div class="expert-item-intro">Explore the life, ideas, and timeless investment lessons of Charles Munger—Berkshire Hathaway's wise partner and a true icon of rational thinking.</div>
+                    </div>
+                  </div>
+                </div>
+                          </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    
+
+<link rel="stylesheet" href="/ebc-static/css/whatsApp.css" media="print" onload="this.media='all'" />
+<div class="page-footer-wrapper ">
+  <div class="page-footer-navigate-box-bg">
+    <div class="page-footer-navigate-box">
+      <div class="page-footer-logo-box">
+        <div class="page-footer-logo">
+          <a href="/">
+              <img src="/ebc-static/image/navigate/ebcEn.svg" alt="" loading="lazy" decoding="async" width="435" height="72">
+          </a>
+        </div>
+        <div class="page-footer-entry">
+          <a
+            class="page-footer-entry-link"
+            href="https://www.instagram.com/ebcfinancialgroup/"
+            target="_blank"
+            rel="nofollow"
+          >
+            <img src="/ebc-static/image/navigate/ins.svg" alt="" loading="lazy" decoding="async" width="24" height="24">
+          </a>
+
+          <a
+            class="page-footer-entry-link"
+            href="https://www.linkedin.com/company/ebcgroup/"
+            target="_blank"
+            rel="nofollow"
+          >
+            <img src="/ebc-static/image/navigate/link.svg" alt="" loading="lazy" decoding="async" width="24" height="24">
+          </a>
+
+          <a
+            class="page-footer-entry-link"
+            href="https://www.facebook.com/ebc.group/"
+            target="_blank"
+            rel="nofollow"
+          >
+            <img src="/ebc-static/image/navigate/facebook.svg" alt="" loading="lazy" decoding="async" width="24" height="24">
+          </a>
+
+          <a
+            class="page-footer-entry-link"
+            href="https://x.com/EBCGROUP_Global"
+            target="_blank"
+            rel="nofollow"
+          >
+            <img src="/ebc-static/image/navigate/x.svg" alt="" loading="lazy" decoding="async" width="24" height="24">
+          </a>
+          <a
+            class="page-footer-entry-link"
+            href="https://www.youtube.com/channel/UCsW_7BTWzZxGvn99mlfAHXg"
+            target="_blank"
+            rel="nofollow"
+          >
+            <img src="/ebc-static/image/navigate/youtube.svg" alt="" loading="lazy" decoding="async" width="24" height="24">
+          </a>
+        </div>
+      </div>
+      <div class="page-footer-links pc">
+        <div class="page-footer-menu-list">
+          <div class="page-footer-menu-item-top-link">Trading Products</div>
+          <a href="/trading-product/commodity/"> Commodities </a>
+          <a href="/trading-product/forex/"> Forex </a>
+          <a href="/trading-product/index-cfds/"> Indices </a>
+          <a href="/trading-product/share-cfds/"> Stocks </a>
+          <a href="/trading-product/etf/"> ETFs </a>
+          
+
+          
+
+          <div class="page-footer-menu-item-top-link">Trading Tools</div>
+          <a href="/mobile/">EBC App</a>
+          <a href="/mt4-forex-trading-app/">MT4 Download</a>
+          <a href="/MT5/">MT5 Download</a>
+          <a href="/PAMM/">PAMM</a>
+          <a href="/tools/">Analytical Tools & Indicators </a>
+          <a href="/orderflow/">Order Flow Tools</a>
+
+          <a href="/market-analysis">Market Analysis</a>
+        </div>
+        <div class="page-footer-menu-list">
+          <div class="page-footer-menu-item-top-link">Accounts & Conditions</div>
+          <a href="/trading-account/">Trading Accounts</a>
+          <a href="/leverage-margin/">Leverage & Margin</a>
+          <a href="/funding/">Deposits & Withdrawals</a>
+          <a href="/cfd-dividend/">Dividends</a>
+          <a href="/service/">Institutional Services</a>
+          <a href="/technology/">Financial Technology </a>
+        </div>
+        <div class="page-footer-menu-list">
+          <div class="page-footer-menu-item-top-link">EBC Institute</div>
+          
+          <a href="/forex/dictionary/">Trading Dictionary</a>
+          <a href="/forex/forex-trading-learning/">Learning Centre</a>
+          <a href="/forex/expert/">Market Legends</a>
+          <div class="page-footer-menu-item-top-link">Market Research</div>
+          <a href="/forex/forex-news-today/">Global Focus</a>
+          <a href="/forex/forex-research-reports/">Research Reports</a>
+          <a href="/forex/forex-market-bulletin/">Market Journal</a>
+        </div>
+        <div class="page-footer-menu-list">
+          <div class="page-footer-menu-item-top-link">About EBC</div>
+          <a href="/about-us/">WHY EBC</a>
+          <a href="/about-us/awards/">Awards and Honours</a>
+          <a href="/LegalDocumen/">Legal Documents</a>
+          <a href="/ESG">Sustainability & Impact</a>
+          <a href="/forex/ebc-official/">EBC News</a>
+          <a class="footerEbcNoticeA" href="/forex/ebc-notice/">Announcements</a>
+          
+          <a href="/official-verification">Official Channel Verification</a>
+          
+          <div class="page-footer-menu-item-top-link">Partners</div>
+          <a href="/FCB">FC Barcelona </a>
+          <a href="/partners/oxford/">University of Oxford</a>
+          <a href="/partners">Partner Programme</a>
+        </div>
+        <div class="page-footer-menu-list">
+          <div class="page-footer-menu-item-top-link">EBC Activities</div>
+          
+          <a href="/activityList/creator-incentives">Creator Incentive Programme</a>
+          <a href="https://www.ebc.com/pay">Enjoy Monthly Payouts</a>
+          <a href="/no1">Best Trading</a>
+          
+          <a href="/activityList">More Activities</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer-intro-bg">
+    <div class="page-footer-intro-bg">
+    <div class="page-footer-intro">
+      <p>
+        <span class="page-footer-intro-blod">
+          EBC Financial Group is a co-brand shared by a group of entities
+          including:<br />
+        </span>
+
+        EBC Financial Group (SVG) LLC is authorised by the St. Vincent and the
+        Grenadines Financial Services Authority (SVGFSA), and the company
+        registration number is 353 LLC 2020, with registered address at Euro
+        House, Richmond Hill Road, Kingstown, VC0100, St. Vincent and the
+        Grenadines.
+      </p>
+      <p>
+        <span class="page-footer-intro-blod"
+          >Other Relevant Entities<br
+        /></span>
+        EBC Financial Group (UK) Limited is authorised and regulated by the Financial Conduct Authority. Reference No.: 927552. Website: <a
+          target="_blank"
+          href="https://www.ebcfin.co.uk/"
+          rel="nofollow"
+          >www.ebcfin.co.uk</a
+        >
+        <br />
+        <p style="margin-top: 0;margin-bottom: 11px;">
+          <span> Business Address: </span>
+          The Leadenhall Building, 122 Leadenhall Street, London, United Kingdom, EC3V 4AB. Email Address: <a href="https://www.ebc.com/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="82e1f1c2e7e0e1ace1edef">[email&#160;protected]</a>. Telephone: +44 207 786 3550
+        </p>
+        EBC Financial Group (Cayman) Limited is licensed and regulated by the Cayman Islands Monetary Authority (Reference No.: 2038223). Website: 
+        <a target="_blank" href="https://www.ebcgroup.ky/" rel="nofollow">
+          www.ebcgroup.ky</a
+        >
+        <br>
+        EBC Financial Group SA (Pty) Ltd is authorised by the Financial Sector Conduct Authority (FSCA) in South Africa as a Financial Service Provider (FSP) with authorisation number 51541. EBC Financial Group SA (Pty) Ltd, Company Reg. No. 2020/665886/07 with registered address EBC FINANCIAL GROUP SA Pty LTD 18 CAVENDISH ROAD, CLAREMONT CAPE TOWN Western Cape 7708.
+        <br />
+        EBC Financial (MU) Limited is licensed and regulated by the Financial Services Commission, Mauritius (Reference No.: GB24203273) with registered address at 3rd Floor, Standard Chartered Tower, Cybercity, Ebene, 72201, Republic of Mauritius. Website for this entity is maintained separately.
+        <br />
+        EBC Financial Group (Comoros) Limited is authorised by The Autonomous Island of Anjouan, Union of Comoros Offshore Finance Authority with Reference No. L 15637/EFGC, with registered office address at Hamchako, Mutsamudu, Autonomous Island of Anjouan, Union of Comoros.
+        <br />
+        EBC Financial Group (Australia) Pty Ltd (ACN: 619 073 237) is authorised and regulated by the Australian Securities and Investments Commission (Reference No.: 500991). EBC Financial Group (Australia) Pty Ltd is a related entity of EBC Financial Group (SVG) LLC. The two entities are managed separately. The financial products and services offered on this website are NOT provided by the Australian entity and no recourse against the Australian entity is available.
+        <br />
+        EBC Group (Cyprus) Ltd facilitates payment services to the licensed and regulated entities within the EBC Financial Group structure, registered under the Companies Law of Republic of Cyprus with number HE 449205, registered office address at 101 Gladstonos, Agathangelou Business Centre, 3032 Limassol, Cyprus.
+      </p>
+      
+      <p>
+        <span class="page-footer-intro-blod">Regional Restrictions:</span>
+        EBC does not provide services to residents of the following regions: Afghanistan, Belarus, Myanmar, Canada, Central African Republic, Republic of the Congo, Cuba, Democratic Republic of the Congo, Eritrea, Haiti, Iran, Iraq, Lebanon, Libya, Malaysia, Mali, North Korea (Democratic People's Republic of Korea), Russia, Somalia, Sudan, South Sudan, Syria, Ukraine (including the Crimea, Donetsk and Luhansk regions), Spain, the United States and Yemen. To learn more, please refer to our FAQs.
+        <br />
+        Any Spanish or Portuguese content on this website is for general informational purposes only and is not directed at, or intended for distribution to, any country or region where such distribution or use would contravene local laws or regulatory requirements. For more information, please refer to our <a target="_blank" href="https://support.ebchelp.com/hc/en-001" rel="nofollow">FAQs</a>.
+      </p>
+      <p>
+        <span class="page-footer-intro-blod">EBC does not provide services to the residents of Spain. The content on this website does not constitute an offer or solicitation to any person residing in Spain.</span>
+      </p>
+      <p>
+        <span class="page-footer-intro-blod">Compliance Disclosure:</span> The
+        website can be accessed globally and is not specific to any entity. Your
+        actual rights and obligations will be determined based on the entity and
+        jurisdiction under which you choose to be regulated. There may be local laws and
+        regulations which prohibit or limit your rights to access, download,
+        distribute, disseminate, share or otherwise use any or all of the
+        documents and information published on this website.
+      </p>
+      <p>
+        <span class="page-footer-intro-blod">Risk Warning: </span>
+        Contracts for Difference (CFDs) are complex financial instruments and
+        come with a high risk of losing money rapidly due to leverage. Trade on
+        margin carries a high level of risk and may not be suitable for all
+        investors. Before deciding to trade Forex and CFDs, you should carefully
+        consider your trading objectives, level of experience and risk appetite.
+        The possibility exists that you could sustain a loss of some or all of
+        your initial trading capital. We recommend that you seek independent
+        advice and ensure you fully understand the risks involved before making
+        any investment decision. Please read the relevant risk disclosure
+        statements carefully before trading.
+      </p>
+    </div>
+  </div>
+  </div>
+  <div class="page-footer-bottom-box-bg">
+    <div class="page-footer-bottom-box">
+      <div class="page-footer-bottom">
+        <div>© 2026, <a href="/">EBC</a> Financial Group (SVG) LLC. All Rights Reserved.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script src="/ebc-static/js/whatsApp.js" defer></script>
+
+<style>
+    @media (max-width: 996px) {
+        .navigate-wrapper{
+            z-index: 999 !important;
+        }
+        #embeddedMessagingFrame{
+            font-size: 16px !important;
+        }
+    }
+</style>
+
+
+    <script src="/static/dist/forex-expert_1222ce0a.min.js" defer></script>
+
+</body>
+  </html>

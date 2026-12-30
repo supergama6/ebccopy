@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="en" data-fitter>
+  <head>
+<link rel="stylesheet" href="/preview/site.css">
+<script src="/preview/site.js"></script>
+
+    <title>Official Channel Verification | EBC Financial Group</title>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1,user-scalable=no"
+    />
+    <meta property="og:image" content="https://www.ebc.com/ebc-static/image/common/logo.jpg?t=20260626">
+    <meta name="format-detection" content="telephone=no" />
+        <link rel="alternate" hreflang="en" href="https://www.ebc.com/official-verification" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://www.ebc.com/zh-cn/official-verification" />
+    <link rel="alternate" hreflang="zh-Hant" href="https://www.ebc.com/zh/official-verification" />
+    <link rel="alternate" hreflang="ja" href="https://www.ebc.com/jp/official-verification" />
+    <link rel="alternate" hreflang="ko" href="https://www.ebc.com/kr/official-verification" />
+    <link rel="alternate" hreflang="th" href="https://www.ebc.com/th/official-verification" />
+    <link rel="alternate" hreflang="ug" href="https://www.ebc.com/ug/official-verification" />
+    <link rel="alternate" hreflang="id" href="https://www.ebc.com/id/official-verification" />
+    <link rel="alternate" hreflang="vi" href="https://www.ebc.com/vi/official-verification" />
+    <link rel="alternate" hreflang="pt" href="https://www.ebc.com/pt/official-verification" />
+    <link rel="alternate" hreflang="es" href="https://www.ebc.com/es/official-verification" />
+    <link rel="alternate" hreflang="ru" href="https://www.ebc.com/ru/official-verification" />
+    <link rel="alternate" hreflang="hi" href="https://www.ebc.com/hi/official-verification" />
+    <link rel="alternate" hreflang="ar" href="https://www.ebc.com/ar/official-verification" />
+    <link rel="alternate" hreflang="mn" href="https://www.ebc.com/mn/official-verification" />
+    <link rel="alternate" hreflang="uz" href="https://www.ebc.com/uz/official-verification" />
+    <link rel="alternate" hreflang="kk" href="https://www.ebc.com/kk/official-verification" />
+    <link rel="alternate" hreflang="x-default" href="https://www.ebc.com/official-verification" />
+
+    <meta name="description" content="In order to prevent unauthorised parties from profiting by misusing the name of EBC, you may check the authenticity of the channel with this page.">
+    
+    <link rel="icon" type="image/png" href="/favicon.png">
+        
+    
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-MP0ZDY4KMN');
+    </script>
+    
+    <link rel="canonical" href="https://www.ebc.com/official-verification">
+    
+    <link rel="stylesheet" href="/static/dist/official_verification_132bd96b.min.css">
+
+<script data-ebc-attr>(function () {
+  'use strict';
+
+  var COOKIE = 'ebc_attr';
+  var TTL = 86400; // 秒
+  var BID_RE = /^[\w-]{1,64}$/;
+  var UTM_KEY_RE = /^utm_[a-z0-9_]{1,30}$/i;
+  var UTM_MAX_KEYS = 10;
+  var UTM_MAX_LEN = 200;
+  var HOST_HINT = 'client.'; // 快速过滤
+  var TARGET_HOST = /^client\.(?!.*ebccrm\.)[a-z0-9.-]+$/i; // CRM 域名（含镜像站），排除合作方 ebccrm
+  var TARGET_PATH = /^\/(signup|signin)\/?$/;
+  var LANDING_PATH = /^\/signup-c\/?$/;
+
+  function now() {
+    return Math.floor(Date.now() / 1000);
+  }
+
+  function hasKeys(o) {
+    for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) return true;
+    return false;
+  }
+
+  // 从查询串中取 utm_* 参数（带数量、长度限制）
+  function pickUtm(search) {
+    var out = {};
+    var n = 0;
+    try {
+      new URLSearchParams(search).forEach(function (v, k) {
+        if (n >= UTM_MAX_KEYS || !UTM_KEY_RE.test(k) || v === '' || v.length > UTM_MAX_LEN) return;
+        if (!Object.prototype.hasOwnProperty.call(out, k)) n++;
+        out[k] = v;
+      });
+    } catch (e) {}
+    return out;
+  }
+
+  function utmToQuery(utm) {
+    var p = new URLSearchParams();
+    for (var k in utm) if (Object.prototype.hasOwnProperty.call(utm, k)) p.set(k, utm[k]);
+    return p.toString();
+  }
+
+  function readRecord() {
+    var m = document.cookie.match(new RegExp('(?:^|;\\s*)' + COOKIE + '=([^;]*)'));
+    if (!m) return null;
+    // 格式：ad.<bid>.<ts>[.<utm 查询串>] 或 o..<ts>
+    var raw;
+    try {
+      raw = decodeURIComponent(m[1]);
+    } catch (e) {
+      return null;
+    }
+    var p = raw.match(/^(ad|o)\.([\w-]*)\.(\d+)(?:\.(.*))?$/);
+    if (!p) return null;
+    var ts = parseInt(p[3], 10);
+    if (!ts || now() - ts >= TTL || ts > now() + 60) return null;
+    if (p[1] === 'ad' && BID_RE.test(p[2])) return { type: 'ad', bid: p[2], ts: ts, utm: pickUtm(p[4] || '') };
+    if (p[1] === 'o') return { type: 'o', bid: '', ts: ts, utm: {} };
+    return null;
+  }
+
+  function writeRecord(rec) {
+    // 写到主域（www.ebc.com → .ebc.com，www.ebc.site → .ebc.site），本地/IP 不设 domain
+    var host = location.hostname;
+    var labels = host.split('.');
+    var isIp = /^[\d.]+$/.test(host) || host.indexOf(':') !== -1;
+    var domain = !isIp && labels.length >= 2 ? '; domain=.' + labels.slice(-2).join('.') : '';
+    var secure = location.protocol === 'https:' ? '; secure' : '';
+    var value = rec.type + '.' + rec.bid + '.' + rec.ts;
+    var q = utmToQuery(rec.utm);
+    if (q) value += '.' + q;
+    document.cookie =
+      COOKIE + '=' + encodeURIComponent(value) + '; max-age=' + TTL + '; path=/' + domain + '; samesite=lax' + secure;
+  }
+
+  function urlBid() {
+    var m = location.search.match(/[?&]bid=([^&#]*)/);
+    if (!m) return '';
+    var v;
+    try {
+      v = decodeURIComponent(m[1].replace(/\+/g, ' '));
+    } catch (e) {
+      return '';
+    }
+    return BID_RE.test(v) ? v : '';
+  }
+
+  var pageUtm = pickUtm(location.search);
+  var rec = readRecord();
+  if (!rec) {
+    var b = urlBid();
+    rec = b ? { type: 'ad', bid: b, ts: now(), utm: pageUtm } : { type: 'o', bid: '', ts: now(), utm: {} };
+    try {
+      writeRecord(rec);
+    } catch (e) {}
+  }
+
+  // /signup、/signin：投放用户用记录的 bid + utm
+  var adParams = null;
+  if (rec.type === 'ad') {
+    adParams = { bid: rec.bid };
+    for (var k in rec.utm) if (Object.prototype.hasOwnProperty.call(rec.utm, k)) adParams[k] = rec.utm[k];
+  }
+  // /signup-c（落地页自己的注册链接）：只补当前 URL 的 utm
+  var landingParams = hasKeys(pageUtm) ? pageUtm : null;
+
+  // 自然流量且当前 URL 无 utm：什么都不做
+  if (!adParams && !landingParams) return;
+
+  function rewrite(url) {
+    if (!url || typeof url !== 'string' || url.indexOf(HOST_HINT) === -1) return url;
+    var u;
+    try {
+      u = new URL(url, location.href);
+    } catch (e) {
+      return url;
+    }
+    if (!TARGET_HOST.test(u.hostname)) return url;
+    var params = TARGET_PATH.test(u.pathname) ? adParams : LANDING_PATH.test(u.pathname) ? landingParams : null;
+    if (!params) return url;
+    var changed = false;
+    for (var key in params) {
+      if (Object.prototype.hasOwnProperty.call(params, key) && u.searchParams.get(key) !== params[key]) {
+        u.searchParams.set(key, params[key]);
+        changed = true;
+      }
+    }
+    return changed ? u.toString() : url;
+  }
+
+  function fixAnchor(a) {
+    var href = a.getAttribute('href');
+    var next = rewrite(href);
+    if (next !== href) a.setAttribute('href', next);
+  }
+
+  function fixAll() {
+    var list = document.querySelectorAll('a[href*="' + HOST_HINT + '"]');
+    for (var i = 0; i < list.length; i++) fixAnchor(list[i]);
+  }
+
+  function onPointer(e) {
+    var el = e.target;
+    while (el && el.nodeType === 1 && el.tagName !== 'A') el = el.parentNode;
+    if (el && el.tagName === 'A' && el.hasAttribute('href')) fixAnchor(el);
+  }
+
+  // 动态渲染（Vue 等）的链接：点击/中键/右键复制前兜底改写
+  ['mousedown', 'touchstart', 'click', 'auxclick', 'contextmenu', 'keydown'].forEach(function (type) {
+    document.addEventListener(type, onPointer, { capture: true, passive: true });
+  });
+
+  // 通过 JS 打开注册页的情况（仅投放用户，避免无谓改动原生 window.open）
+  var rawOpen = window.open;
+  if (adParams && typeof rawOpen === 'function') {
+    window.open = function (url) {
+      var args = Array.prototype.slice.call(arguments);
+      args[0] = rewrite(url);
+      return rawOpen.apply(window, args);
+    };
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', fixAll);
+  } else {
+    fixAll();
+  }
+  window.addEventListener('load', fixAll);
+})();</script></head>
+  <body class="en">
+    <div class="official-cn-box">
+      
+
+<link
+  rel="preload"
+  as="style"
+  href="/vendor-assets/google-fonts/0ab488107835e.css"
+  
+/>
+<link
+  href="/vendor-assets/google-fonts/0ab488107835e.css"
+  rel="stylesheet"
+  media="print"
+  onload="this.media='all'"
+/>
+<style>
+  body {
+    font-family: "Inter", "Noto Sans SC", "Noto Sans", sans-serif;
+  }
+</style>
+<link rel="stylesheet" href="/ebc-static/css/headerFooter.css" />
+<div id="navigateHoverBg" class="pc"></div>
+<div class="mobileLangList langList mobile">
+  
+  <a href="https://www.ebc.com/th/official-verification" class="lang body-14_regular">ภาษาไทย</a>
+  <a href="https://www.ebc.com/es/official-verification" class="lang body-14_regular">Español</a>
+  <a href="https://www.ebc.com/pt/official-verification" class="lang body-14_regular">Português</a>
+  <a href="https://www.ebc.com/kr/official-verification" class="lang body-14_regular">한국어</a>
+  <a href="https://www.ebc.com/zh-cn/official-verification" class="lang body-14_regular">简体中文</a>
+  <a href="https://www.ebc.com/zh/official-verification" class="lang body-14_regular">繁體中文</a>
+  <a href="https://www.ebc.com/jp/official-verification" class="lang body-14_regular">日本語</a>
+  <a href="https://www.ebc.com/vi/official-verification" class="lang body-14_regular">Tiếng Việt</a>
+  <a href="https://www.ebc.com/id/official-verification" class="lang body-14_regular">Bahasa Indonesia</a>
+  <a href="https://www.ebc.com/mn/official-verification" class="lang body-14_regular">Монгол</a>
+  <a href="https://www.ebc.com/ug/official-verification" class="lang body-14_regular">ئۇيغۇر تىلى</a>
+  <a href="https://www.ebc.com/ar/official-verification" class="lang body-14_regular">العربية</a>
+  <a href="https://www.ebc.com/ru/official-verification" class="lang body-14_regular">Русский</a>
+  <a href="https://www.ebc.com/hi/official-verification" class="lang body-14_regular">हिन्दी</a>
+    <a href="https://www.ebc.com/uz/official-verification" class="lang body-14_regular">O‘zbekcha</a>
+  <a href="https://www.ebc.com/kk/official-verification" class="lang body-14_regular">Қазақша</a>
+  </div>
+<div id="page-navigate" class="en navigate-wrapper cn-font-family">
+  <div class="navigate-box box-border flex justify-between items-center">
+    <div class="navigate-logo">
+      <a href="/">
+        <img
+          class="navigate-logo-img"
+          src="/ebc-static/image/navigate/ebcEn.svg"
+          alt=""
+        />
+        <img
+          class="navigate-logo-img navigate-logo-img-w"
+          src="/ebc-static/image/navigate/ebcEnW.svg"
+          alt=""
+        />
+      </a>
+      <div class="language showLanguage mobile" id="langSelectorM">
+        <div class="flex items-center langWord">
+          <span class="md-footnote-regular_12">English</span>
+        </div>
+      </div>
+      <a id="menu" href="javascript:;"
+        ><span class="iconfont icon-navigate-menu mobile"></span
+      ></a>
+    </div>
+    <div id="linkBox" class="navigate-links navigate-link-box-close">
+      <div id="linkList" class="navigate-menu-list">
+        <div class="navigate-menu-item">
+          <div class="navigate-menu-item-top">
+            <a
+              class="navigate-menu-item-top-link body-14_medium word1"
+              href="javascript:;"
+              >Trading<span class="iconfont icon-a-down"></span
+            ></a>
+          </div>
+          <div class="navigate-menu-item-content">
+            <div class="navigate-menu-item-content-box">
+              <div
+                class="navigate-menu-item-content-label cn-font-family-title word1"
+              >
+                Trading
+              </div>
+              <div class="navigate-menu-item-content-value">
+                <div
+                  class="navigate-menu-item-content-value-label body-14_regular md-footnote-regular_12 word2"
+                >
+                  Trading Products
+                </div>
+                <a
+                  class="body-16_regular word4"
+                  href="/trading-product/commodity/"
+                  >Commodities</a
+                >
+                <a class="body-16_regular word3" href="/trading-product/forex/"
+                  >Forex</a
+                >
+                <a
+                  class="body-16_regular word5"
+                  href="/trading-product/index-cfds/"
+                  >Indices</a
+                >
+                <a
+                  class="body-16_regular word6"
+                  href="/trading-product/share-cfds/"
+                  >Stocks  <svg style="display:inline-block; transform: translateY(1.3px);" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13.1047 9.45026C11.3673 5.64572 12.4881 4.42487 12.4994 4.41256C12.519 4.39286 12.5216 4.36162 12.5066 4.33687C12.4906 4.31354 12.4611 4.30489 12.4346 4.31576C12.4095 4.32524 9.99138 5.34385 10.2957 7.60173C9.63182 6.99964 6.53377 3.90628 8.42908 0.270506C8.44074 0.247225 8.43712 0.219564 8.4196 0.201384C8.40283 0.182501 8.37555 0.176713 8.35339 0.186163C8.31231 0.202871 7.34554 0.621084 6.57547 1.6768C5.86476 2.64829 5.2034 4.36733 6.09372 7.02783C6.41769 8.28011 5.80688 9.29439 5.47972 9.72491C5.56008 9.42823 5.66149 8.92509 5.64471 8.34765C5.61854 7.50264 5.31671 6.33494 4.02821 5.58015C4.00856 5.56858 3.9828 5.56917 3.96349 5.58305C3.94395 5.5991 3.93515 5.62228 3.94094 5.64635C3.94535 5.66888 4.42741 7.89185 3.58179 8.92003C2.85169 9.80783 2.13687 11.3522 2.52374 12.7826C2.84842 13.9788 3.8617 14.8927 5.53634 15.4963C5.96614 15.6294 6.37662 15.7313 6.831 15.817C6.86007 15.8236 6.88952 15.8055 6.89825 15.777C6.90698 15.7465 6.89316 15.7152 6.86589 15.7022C6.00565 15.3255 5.11854 14.5401 5.77773 12.9455C6.40561 11.5704 6.29325 10.8622 6.16708 10.5583C6.49174 10.7429 7.13633 11.2229 6.97525 12.0656C6.97124 12.0897 6.98176 12.1158 7.00355 12.1281C7.02538 12.142 7.05194 12.1405 7.07154 12.1237C7.09197 12.1078 9.02986 10.4966 8.1489 8.52222C8.58293 8.7753 9.73372 9.65952 9.05528 11.6911C8.82905 12.5637 9.44457 13.192 9.47034 13.2189C9.49078 13.2385 9.52167 13.2422 9.5453 13.2262C9.56817 13.2116 9.57763 13.1811 9.56786 13.1542C9.54791 13.0996 9.08865 11.8496 10.0849 11.1589C10.0318 11.4803 9.94853 12.2736 10.3052 12.7063C10.6247 13.0968 10.9346 13.7352 10.84 14.3592C10.7735 14.7976 10.5172 15.1685 10.0744 15.4579C10.0489 15.4761 10.0398 15.5074 10.0529 15.535C10.0653 15.5626 10.0969 15.575 10.1252 15.5662C11.2188 15.2004 12.6528 14.474 13.2774 13.0888C13.7395 12.0687 13.6814 10.8449 13.1047 9.45026Z" fill="#A52933"></path></svg></a
+                >
+                <a class="body-16_regular word7" href="/trading-product/etf/"
+                  >ETFs <svg style="display:inline-block; transform: translateY(1.3px);" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13.1047 9.45026C11.3673 5.64572 12.4881 4.42487 12.4994 4.41256C12.519 4.39286 12.5216 4.36162 12.5066 4.33687C12.4906 4.31354 12.4611 4.30489 12.4346 4.31576C12.4095 4.32524 9.99138 5.34385 10.2957 7.60173C9.63182 6.99964 6.53377 3.90628 8.42908 0.270506C8.44074 0.247225 8.43712 0.219564 8.4196 0.201384C8.40283 0.182501 8.37555 0.176713 8.35339 0.186163C8.31231 0.202871 7.34554 0.621084 6.57547 1.6768C5.86476 2.64829 5.2034 4.36733 6.09372 7.02783C6.41769 8.28011 5.80688 9.29439 5.47972 9.72491C5.56008 9.42823 5.66149 8.92509 5.64471 8.34765C5.61854 7.50264 5.31671 6.33494 4.02821 5.58015C4.00856 5.56858 3.9828 5.56917 3.96349 5.58305C3.94395 5.5991 3.93515 5.62228 3.94094 5.64635C3.94535 5.66888 4.42741 7.89185 3.58179 8.92003C2.85169 9.80783 2.13687 11.3522 2.52374 12.7826C2.84842 13.9788 3.8617 14.8927 5.53634 15.4963C5.96614 15.6294 6.37662 15.7313 6.831 15.817C6.86007 15.8236 6.88952 15.8055 6.89825 15.777C6.90698 15.7465 6.89316 15.7152 6.86589 15.7022C6.00565 15.3255 5.11854 14.5401 5.77773 12.9455C6.40561 11.5704 6.29325 10.8622 6.16708 10.5583C6.49174 10.7429 7.13633 11.2229 6.97525 12.0656C6.97124 12.0897 6.98176 12.1158 7.00355 12.1281C7.02538 12.142 7.05194 12.1405 7.07154 12.1237C7.09197 12.1078 9.02986 10.4966 8.1489 8.52222C8.58293 8.7753 9.73372 9.65952 9.05528 11.6911C8.82905 12.5637 9.44457 13.192 9.47034 13.2189C9.49078 13.2385 9.52167 13.2422 9.5453 13.2262C9.56817 13.2116 9.57763 13.1811 9.56786 13.1542C9.54791 13.0996 9.08865 11.8496 10.0849 11.1589C10.0318 11.4803 9.94853 12.2736 10.3052 12.7063C10.6247 13.0968 10.9346 13.7352 10.84 14.3592C10.7735 14.7976 10.5172 15.1685 10.0744 15.4579C10.0489 15.4761 10.0398 15.5074 10.0529 15.535C10.0653 15.5626 10.0969 15.575 10.1252 15.5662C11.2188 15.2004 12.6528 14.474 13.2774 13.0888C13.7395 12.0687 13.6814 10.8449 13.1047 9.45026Z" fill="#A52933"></path></svg></a
+                >
+                
+                
+              </div>
+              <div class="navigate-menu-item-content-value">
+                <div
+                  class="navigate-menu-item-content-value-label body-14_regular md-footnote-regular_12 word8"
+                >
+                  Accounts & Conditions
+                </div>
+                <a class="body-16_regular word9" href="/trading-account/"
+                  >Trading Accounts</a
+                >
+                <a class="body-16_regular word10" href="/leverage-margin/"
+                  >Leverage & Margin</a
+                >
+                <a class="body-16_regular word11" href="/funding/"
+                  >Deposits & Withdrawals</a
+                >
+                <a class="body-16_regular word12" href="/cfd-dividend/"
+                  >Dividends</a
+                >
+                <a class="body-16_regular word13" href="/service/"
+                  >Institutional Services</a
+                >
+                <a class="body-16_regular word14" href="/technology/"
+                  >Financial Technology
+                </a>
+              </div>
+
+              <div class="navigate-menu-item-content-value">
+                <div
+                  class="navigate-menu-item-content-value-label body-14_regular md-footnote-regular_12 word15"
+                >
+                  Trading Tools
+                </div>
+                <a class="body-16_regular word16" href="/mobile/">EBC App</a>
+
+                <a class="body-16_regular word16" href="/mt4-forex-trading-app/">MT4 Download</a>
+                <a class="body-16_regular word17" href="/MT5/">MT5 Download</a>
+                <a class="body-16_regular word19" href="/PAMM/">PAMM</a>
+                <a class="body-16_regular word18" href="/tools/"
+                  >Analytical Tools & Indicators
+                </a>
+                <a class="body-16_regular word18" href="/orderflow/"
+                  >Order Flow Tools</a
+                >
+                <a class="body-16_regular word20" href="/market-analysis"
+                  >Market Analysis</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="navigate-menu-item">
+          <div class="navigate-menu-item-top">
+            <a
+              class="navigate-menu-item-top-link body-14_medium word21"
+              href="/forex/"
+              >Academy</a
+            >
+          </div>
+        </div>
+        <div class="navigate-menu-item">
+          <div class="navigate-menu-item-top">
+            <a
+              class="navigate-menu-item-top-link body-14_medium word29"
+              href="javascript:;"
+              >About EBC<span class="iconfont icon-a-down"></span
+            ></a>
+          </div>
+          <div class="navigate-menu-item-content">
+            <div class="navigate-menu-item-content-box">
+              <div
+                class="navigate-menu-item-content-label cn-font-family-title word29"
+              >
+                About EBC
+              </div>
+              <div class="navigate-menu-item-content-value">
+                <div
+                  class="navigate-menu-item-content-value-label body-14_regular md-footnote-regular_12 word29"
+                >
+                  About EBC
+                </div>
+                <a class="body-16_regular word30" href="/about-us/">WHY EBC</a>
+                <a class="body-16_regular" href="/careers">Join Us</a>
+                <a class="body-16_regular word30" href="/about-us/awards/">Awards and Honours</a>
+                <a class="body-16_regular word31" href="/ESG"
+                  >Sustainability & Impact</a
+                >
+                <a class="body-16_regular word32" href="/forex/ebc-official/"
+                  >EBC News</a
+                >
+                <a
+                  class="body-16_regular word32 ebcNoticeA"
+                  href="/forex/ebc-notice/"
+                  >Announcements</a
+                >
+              </div>
+
+              <div class="navigate-menu-item-content-value">
+                <div
+                  class="navigate-menu-item-content-value-label body-14_regular md-footnote-regular_12 word35"
+                >
+                  Partners
+                </div>
+                <a class="body-16_regular word36" href="/FCB">FC Barcelona</a>
+                <a class="body-16_regular word37" href="/partners/oxford/"
+                  >University of Oxford</a
+                >
+                <a class="body-16_regular word38" href="/partners"
+                  >Partner Programme</a
+                >
+              </div>
+              <div class="navigate-menu-item-content-value pc">
+                <div
+                  class="navigate-menu-item-content-value-label body-14_regular md-footnote-regular_12 word35 ebchelpafter"
+                >
+                  Customer Service
+                </div>
+                
+                <a class="body-16_regular word34" href="/official-verification"
+                  >Official Channel Verification</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="navigate-menu-item">
+          <div class="navigate-menu-item-top">
+            <a
+              class="navigate-menu-item-top-link body-14_medium word22"
+              href="/activityList"
+              >Activities</a
+            >
+          </div>
+        </div>
+
+        <div class="navigate-menu-item">
+          <div class="navigate-menu-item-top">
+            <a
+              class="navigate-menu-item-top-link body-14_medium word39"
+              href="/copytrading/"
+              >Copy Trading</a
+            >
+          </div>
+        </div>
+        <div class="navigate-menu-item mobile">
+          <div class="navigate-menu-item-top ebchelpinner">
+            
+          </div>
+        </div>
+        <div class="navigate-menu-item mobile">
+          <div class="navigate-menu-item-top">
+            <a
+              class="navigate-menu-item-top-link body-14_medium word39"
+              href="/official-verification"
+              >Official Channel Verification</a
+            >
+          </div>
+        </div>
+      </div>
+      <div class="navigate-entry">
+        <div class="navigate-entry-link flex items-center">
+          <a href="/FCA/" class="secondary-default_medium word40">FCA Intro</a>
+          <a
+            href="https://client.ebc.com/signup?bid=4m3l31"
+            rel="nofollow"
+            target="_blank"
+            class="primary-default_medium box-border word41"
+          >
+            Register
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g clip-path="url(#clip0_27318_6070)">
+                <path
+                  d="M11.8333 9.66666C11.8333 9.94281 11.6094 10.1667 11.3333 10.1667C11.0571 10.1667 10.8333 9.94281 10.8333 9.66666V5.8737L3.68679 13.0202C3.49153 13.2154 3.17502 13.2154 2.97976 13.0202C2.7845 12.8249 2.7845 12.5084 2.97976 12.3131L10.1262 5.16666H6.33328C6.05713 5.16666 5.83328 4.94281 5.83328 4.66666C5.83328 4.39052 6.05713 4.16666 6.33328 4.16666H11.3333C11.6094 4.16666 11.8333 4.39052 11.8333 4.66666V9.66666Z"
+                  fill="#A52933"
+                />
+              </g>
+              <defs>
+                <clipPath id="clip0_27318_6070">
+                  <rect width="16" height="16" fill="white" />
+                </clipPath>
+              </defs>
+            </svg>
+          </a>
+          <a
+            href="https://client.ebc.com/signin?bid=4m3l31"
+            rel="nofollow"
+            target="_blank"
+            class="nav-link body-14_medium box-border word42"
+            >Login</a
+          >
+        </div>
+        <div
+          class="language cursor-pointer flex flex-col justify-start pc"
+          id="langSelector"
+        >
+          <div class="flex items-center">
+            <span class="body-14_regular">English</span>
+            <img src="/ebc-static/image/navigate/openListIcon.svg" alt="" />
+          </div>
+           <div class="langList">
+            
+            <a href="https://www.ebc.com/th/official-verification" class="lang body-14_medium">ภาษาไทย</a>
+             <a href="https://www.ebc.com/es/official-verification" class="lang body-14_medium">Español</a>
+            <a href="https://www.ebc.com/pt/official-verification" class="lang body-14_medium">Português</a>
+            <a href="https://www.ebc.com/kr/official-verification" class="lang body-14_medium">한국어</a>
+            <a href="https://www.ebc.com/zh-cn/official-verification" class="lang body-14_regular">简体中文</a>
+            <a href="https://www.ebc.com/zh/official-verification" class="lang body-14_medium">繁體中文</a>
+            <a href="https://www.ebc.com/jp/official-verification" class="lang body-14_medium">日本語</a>
+            <a href="https://www.ebc.com/vi/official-verification" class="lang body-14_medium">Tiếng Việt</a>
+            <a href="https://www.ebc.com/id/official-verification" class="lang body-14_medium">Bahasa Indonesia</a>
+            <a href="https://www.ebc.com/mn/official-verification" class="lang body-14_medium">Монгол</a>
+            <a href="https://www.ebc.com/ug/official-verification" class="lang body-14_medium">ئۇيغۇر تىلى</a>
+            <a href="https://www.ebc.com/ar/official-verification" class="lang body-14_medium">العربية</a>
+            <a href="https://www.ebc.com/ru/official-verification" class="lang body-14_medium">Русский</a>
+            <a href="https://www.ebc.com/hi/official-verification" class="lang body-14_medium">हिन्दी</a>
+                        <a href="https://www.ebc.com/uz/official-verification" class="lang body-14_medium">O‘zbekcha</a>
+            <a href="https://www.ebc.com/kk/official-verification" class="lang body-14_medium">Қазақша</a>
+                       </div>
+        </div>
+        <span class="iconfont sm-navigate-menu icon-navigate-menu"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/ebc-static/js/headerFooter.js" defer ></script>
+<script>
+  document.body.classList.add("en");
+</script>
+
+       <div class="topTip">
+        <span class="tickTrack flex items-center">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="none"
+          >
+            <path
+              d="M10.0003 18L9.83042 17.9342C4.37501 15.8256 3.74414 13.0694 3.74414 11.1797V3.96232L4.23116 3.97901C8.02324 4.10813 9.63797 2.39669 9.65319 2.37999L10.0008 2L10.3479 2.37999C10.3606 2.39374 11.8909 3.98589 15.3649 3.98589C15.3649 3.98589 15.3649 3.98589 15.3654 3.98589C15.4974 3.98589 15.6324 3.98392 15.7694 3.97901L16.2564 3.96232V11.1797C16.2564 13.0694 15.6256 15.8256 10.1702 17.9342L10.0003 18ZM4.68578 4.92752V11.1797C4.68578 12.196 4.68627 14.879 10.0003 16.9896C15.3148 14.879 15.3148 12.196 15.3148 11.1797V4.92752C12.3721 4.91623 10.6788 3.86904 10.0003 3.32801C9.32131 3.86855 7.62803 4.91525 4.68578 4.92752ZM5.78256 10.3967L6.75022 9.61264L8.68651 11.0413C8.68651 11.0413 11.3602 8.2753 13.9416 6.9846L14.3103 7.39994C14.3103 7.39994 11.0838 10.0736 9.42441 13.6237L5.78256 10.3967Z"
+              fill="#A52933"
+            />
+            <path
+              d="M16.0967 4.12695L15.7754 4.13867L15.3652 4.14551C11.8409 4.14551 10.2695 2.53113 10.2305 2.48926L10.2295 2.48828L10.001 2.2373L9.77148 2.48828C9.72609 2.53779 8.06728 4.26948 4.22559 4.13867L3.9043 4.12695V11.1797C3.9043 12.1045 4.05786 13.23 4.87207 14.3828C5.68796 15.538 7.17921 16.7382 9.8877 17.7852L10 17.8281L10.1123 17.7852C12.8208 16.7383 14.312 15.5379 15.1279 14.3828C15.9421 13.23 16.0967 12.1045 16.0967 11.1797V4.12695ZM15.1553 5.08301C12.3969 5.03741 10.7435 4.09045 10 3.52637C9.25604 4.08992 7.60309 5.03646 4.8457 5.08301V11.1797C4.8457 11.6802 4.84661 12.5676 5.48633 13.5898C6.12257 14.6062 7.40433 15.7755 10 16.8164C12.5963 15.7754 13.8785 14.6063 14.5146 13.5898C15.1543 12.5676 15.1553 11.6802 15.1553 11.1797V5.08301ZM14.0615 6.87793L14.4297 7.29395L14.54 7.41797L14.4121 7.52344L14.4102 7.52441C14.4088 7.52557 14.4071 7.5279 14.4043 7.53027C14.3984 7.53522 14.3887 7.54274 14.377 7.55273C14.3535 7.57272 14.3184 7.60321 14.2734 7.64258C14.1832 7.72158 14.0522 7.8387 13.8896 7.99023C13.5638 8.29395 13.111 8.73574 12.6074 9.28809C11.5991 10.394 10.3896 11.9367 9.56934 13.6914L9.47852 13.8857L9.31836 13.7432L5.67676 10.5166L5.53516 10.3916L5.68164 10.2725L6.64941 9.48828L6.74609 9.41016L6.84473 9.48438L8.66992 10.8301C8.6773 10.8227 8.6852 10.8148 8.69336 10.8066C8.7722 10.7278 8.8879 10.6141 9.03418 10.4736C9.32672 10.1927 9.74329 9.80445 10.2412 9.37598C11.2356 8.5203 12.5618 7.49599 13.8701 6.8418L13.9795 6.78613L14.0615 6.87793ZM13.9053 7.18457C12.6672 7.82288 11.4099 8.79237 10.4502 9.61816C9.95752 10.0421 9.54518 10.4262 9.25586 10.7041C9.11127 10.843 8.99738 10.9557 8.91992 11.0332L8.80859 11.1445C8.80634 11.1468 8.80493 11.1491 8.80371 11.1504L8.80176 11.1523L8.7041 11.2529L6.75488 9.81445L6.0293 10.4023L9.37207 13.3633C10.2076 11.6486 11.388 10.1505 12.3711 9.07227C12.8815 8.51248 13.3399 8.06438 13.6709 7.75586C13.8364 7.60156 13.9709 7.48242 14.0635 7.40137C14.0701 7.39557 14.0758 7.38919 14.082 7.38379L13.9053 7.18457ZM15.4746 11.1797C15.4746 11.6954 15.4749 12.6579 14.7861 13.7588C14.0984 14.8578 12.7377 16.0751 10.0596 17.1387L10 17.1621L9.94141 17.1387C7.26351 16.0751 5.90261 14.8578 5.21484 13.7588C4.52594 12.6579 4.52539 11.6954 4.52539 11.1797V4.76855L4.68555 4.76758C7.58615 4.75538 9.24522 3.72461 9.90039 3.20312L10 3.12305L10.0996 3.20312C10.7541 3.72497 12.4137 4.75644 15.3154 4.76758L15.4746 4.76855V11.1797ZM16.416 11.1797C16.416 12.1445 16.2547 13.3425 15.3896 14.5674C14.5262 15.7898 12.974 17.0214 10.2275 18.083L10 18.1719L9.77246 18.083C7.02605 17.0214 5.47369 15.7898 4.61035 14.5674C3.74532 13.3426 3.58398 12.1445 3.58398 11.1797V3.79688L3.75 3.80273L4.23633 3.81934C7.94519 3.94562 9.52183 2.28629 9.53516 2.27246L9.88281 1.8916L10.001 1.7627L10.1191 1.89258L10.4648 2.27148L10.5322 2.33496C10.8457 2.61679 12.2657 3.74128 15.0498 3.82129L15.3652 3.82617C15.4957 3.82617 15.6289 3.82417 15.7637 3.81934L16.251 3.80273L16.416 3.79688V11.1797Z"
+              fill="#A52933"
+            />
+          </svg>
+          <span class="tickWord word6">
+            <span>Anti-Fraud Reminder</span>: <span>Please verify EBC’s official website and official channel information to avoid the risk of fraud.</span>
+          </span>
+        </span>
+      </div>
+      <section class="container1 ov-hero">
+        <div class="ov-hero__inner contentBox">
+          <div class="ov-hero__copy">
+            <h1 class="super_large-72_bold md-title-32_bold word1">
+              EBC Official Verification Centre
+            </h1>
+            <h2 class="subtitle-20_regular md-body-16_regular word3">
+              To protect your funds and personal information, paste any link you are unsure about below to verify whether it is an official EBC channel.
+            </h2>
+          </div>
+          <div class="ov-hero__form">
+            <div class="inputBox flex items-center">
+              <input
+                class="body-14_regular md-footnote-regular_12"
+                type="text"
+                name="url"
+                id="url"
+                placeholder="Paste a link to verify"
+              />
+              <button id="verification" class="primary-default_large word5">
+                Verify Now
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ov-section2">
+        <div class="ov-section2__bg" aria-hidden="true"></div>
+        <div class="contentBox ov-section2__inner">
+          <div class="ov-s2-block">
+            <h2 class="title-40_bold md-title-24_bold text-center scroll-fade-up">
+              Common Fraud Tactics
+            </h2>
+            <div class="ov-fraud">
+              <div class="ov-fraud__grid scroll-fade-up">
+                <div class="ov-fraud-card">
+                  <img
+                    class="ov-fraud-card__icon"
+                    src="/ebc-static/image/officialVerification/section2Logo1.png"
+                    alt=""
+                  />
+                  <div class="ov-fraud-card__content">
+                    <div
+                      class="ov-fraud-card__title title-24_medium md-subtitle-20_medium"
+                    >
+                      Fake Investment Groups
+                    </div>
+                    <div
+                      class="ov-fraud-card__desc body-14_regular md-body-14_regular"
+                    >
+                      Fraudsters lure users into fake investment or trading groups, using “expert guidance” and commission-based tasks to steal funds before disappearing.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ov-fraud-card">
+                  <img
+                    class="ov-fraud-card__icon"
+                    src="/ebc-static/image/officialVerification/section2Logo2.png"
+                    alt=""
+                  />
+                  <div class="ov-fraud-card__content">
+                    <div
+                      class="ov-fraud-card__title title-24_medium md-subtitle-20_medium"
+                    >
+                      Fake Links
+                    </div>
+                    <div
+                      class="ov-fraud-card__desc body-14_regular md-body-14_regular"
+                    >
+                      Fraudsters impersonate “mentors” and lure users into downloading fake apps or clicking phishing links with promises of rebates or rewards.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ov-fraud-card ov-fraud-card--hover-logo">
+                  <div class="ov-fraud-card__iconWrap">
+                    <img
+                      class="ov-fraud-card__icon ov-fraud-card__icon--normal"
+                      src="/ebc-static/image/officialVerification/section2Logo3.png"
+                      alt=""
+                    />
+                    <img
+                      class="ov-fraud-card__icon ov-fraud-card__icon--hover"
+                      src="/ebc-static/image/officialVerification/section2LogoWarn.png"
+                      alt=""
+                    />
+                  </div>
+                  <div class="ov-fraud-card__content">
+                    <div
+                      class="ov-fraud-card__title title-24_medium md-subtitle-20_medium"
+                    >
+                      Fake Profit Claims
+                    </div>
+                    <div
+                      class="ov-fraud-card__desc body-14_regular md-body-14_regular"
+                    >
+                      Fraudsters use fake profit screenshots to lure users into depositing funds and making excessive trades, leading to major financial losses.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ov-fraud-card">
+                  <img
+                    class="ov-fraud-card__icon"
+                    src="/ebc-static/image/officialVerification/section2Logo4.png"
+                    alt=""
+                  />
+                  <div class="ov-fraud-card__content">
+                    <div
+                      class="ov-fraud-card__title title-24_medium md-subtitle-20_medium"
+                    >
+                      Private Payment Requests
+                    </div>
+                    <div
+                      class="ov-fraud-card__desc body-14_regular md-body-14_regular"
+                    >
+                     Fraudsters request transfers to personal or unofficial accounts under the guise of deposits, withdrawals, or verification fees.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ov-s2-block ov-s2-block--signals">
+            <h2 class="title-40_bold md-title-24_bold text-center scroll-fade-up">
+              Key Warning Signs of Fraud
+            </h2>
+            <div class="ov-signals">
+              <div class="ov-signals__grid scroll-fade-up">
+                <div class="ov-signal-card">
+                  <img
+                    class="ov-signal-card__icon"
+                    src="/ebc-static/image/officialVerification/section2LogoWarn.png"
+                    alt=""
+                  />
+                  <div
+                    class="ov-signal-card__title title-24_medium md-subtitle-20_medium"
+                  >
+                    Did they contact you unexpectedly?
+                  </div>
+                  <div
+                    class="ov-signal-card__desc content-14_regular md-content-14_regular"
+                  >
+                    Be cautious if someone contacts you out of the blue and quickly brings up funds, accounts, or investments.
+                  </div>
+                </div>
+
+                <div class="ov-signal-card">
+                  <img
+                    class="ov-signal-card__icon"
+                    src="/ebc-static/image/officialVerification/section2LogoWarn.png"
+                    alt=""
+                  />
+                  <div
+                    class="ov-signal-card__title title-24_medium md-subtitle-20_medium"
+                  >
+                    Are they rushing your decision?
+                  </div>
+                  <div
+                    class="ov-signal-card__desc content-14_regular md-content-14_regular"
+                  >
+                    Phrases like “act now,” “do it immediately,” or “you’ll miss out” are pressure tactics.
+                  </div>
+                </div>
+
+                <div class="ov-signal-card">
+                  <img
+                    class="ov-signal-card__icon"
+                    src="/ebc-static/image/officialVerification/section2LogoWarn.png"
+                    alt=""
+                  />
+                  <div
+                    class="ov-signal-card__title title-24_medium md-subtitle-20_medium"
+                  >
+                    Are they manipulating your emotions?
+                  </div>
+                  <div
+                    class="ov-signal-card__desc content-14_regular md-content-14_regular"
+                  >
+                    Scammers often create excitement, anxiety, fear, or scarcity to push you into making decisions emotionally.
+                  </div>
+                </div>
+
+                <div class="ov-signal-card">
+                  <img
+                    class="ov-signal-card__icon"
+                    src="/ebc-static/image/officialVerification/section2LogoWarn.png"
+                    alt=""
+                  />
+                  <div
+                    class="ov-signal-card__title title-24_medium md-subtitle-20_medium"
+                  >
+                    Are they stopping you from verifying independently?
+                  </div>
+                  <div
+                    class="ov-signal-card__desc content-14_regular md-content-14_regular"
+                  >
+                    If they discourage you from checking the official website, confirming with a third party, or tell you to follow only their instructions, it is a red flag.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ov-section3">
+        <div class="ov-s3-gridbg" aria-hidden="true"></div>
+        <div class="contentBox ov-s3-inner">
+          <div class="ov-s3-block">
+            <h2 class="title-40_bold md-title-24_bold text-center scroll-fade-up">
+              Beware of Scams Impersonating EBC
+            </h2>
+            <div class="ov-s3-topCards scroll-fade-up">
+              <div class="ov-s3-card ov-s3-card--dark">
+                <div class="ov-s3-card__head title-24_medium md-subtitle-20_medium">
+                  EBC will never:
+                </div>
+                <ul class="ov-s3-list content-14_regular md-content-14_regular">
+                  <li>Promise guaranteed principal protection, guarantee investment returns, or claim that you are “guaranteed to make a profit”;</li>
+                  <li>Encourage you to deposit or transfer funds by promising high returns, offering so-called insider information, or claiming to provide expert-led trading;</li>
+                  <li>Ask you through unofficial channels to download trading software or install chat applications from unknown sources;</li>
+                  <li>Ask you to transfer funds to any personal bank account;</li>
+                  <li>Ask you to transfer funds or pay any fees on the pretext of account issues, risk reviews, account unfreezing, or similar reasons.</li>
+                </ul>
+                <img
+                  class="ov-s3-card__floatImg ov-s3-card__floatImg--ebc"
+                  src="/ebc-static/image/officialVerification/section3Logo1.webp"
+                  alt=""
+                />
+              </div>
+
+              <div class="ov-s3-card ov-s3-card--light">
+                <div class="ov-s3-warnTitle title-24_medium md-subtitle-20_medium">
+                  Recently, suspected fraudsters have been impersonating EBC-related personnel. Please stay alert and protect yourself from scams.
+                </div>
+                <div class="ov-s3-warnFoot">
+                  <div class="ov-s3-warnNote content-14_regular md-body-14_regular">
+                    *Watch out for these red flags
+                  </div>
+                  <div class="ov-s3-tags">
+                    <span class="ov-s3-tag content-14_regular md-content-14_regular"
+                      >Risk-Free Profits</span
+                    >
+                    <span class="ov-s3-tag content-14_regular md-content-14_regular"
+                      >Insider Tips</span
+                    >
+                    <span class="ov-s3-tag content-14_regular md-content-14_regular"
+                      >Trading Coach</span
+                    >
+                    <span class="ov-s3-tag content-14_regular md-content-14_regular"
+                      >Act Now</span
+                    >
+                  </div>
+                </div>
+                <img
+                  class="ov-s3-card__floatImg ov-s3-card__floatImg--warn"
+                  src="/ebc-static/image/officialVerification/section3Logo2.webp"
+                  alt=""
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="ov-s3-block">
+            <h2 class="title-40_bold md-title-24_bold text-center scroll-fade-up">How to Protect Yourself</h2>
+            <div class="ov-s3-safetyCard scroll-fade-up">
+              <div class="ov-s3-safetyGroup">
+                <div class="ov-s3-safetyTitle title-24_medium md-subtitle-20_medium">
+                  Recommended
+                </div>
+                <div class="ov-s3-chipRow">
+                  <div class="ov-s3-chip">
+                    <img
+                      class="ov-s3-chip__icon"
+                      src="/ebc-static/image/officialVerification/section3True.webp"
+                      alt=""
+                    />
+                    <span class="content-14_regular md-content-14_regular"
+                      >Treat all unofficial calls, emails, and messages with caution</span
+                    >
+                  </div>
+                  <div class="ov-s3-chip">
+                    <img
+                      class="ov-s3-chip__icon"
+                      src="/ebc-static/image/officialVerification/section3True.webp"
+                      alt=""
+                    />
+                    <span class="content-14_regular md-content-14_regular"
+                      >Check your bank accounts and statements regularly</span
+                    >
+                  </div>
+                  <div class="ov-s3-chip">
+                    <img
+                      class="ov-s3-chip__icon"
+                      src="/ebc-static/image/officialVerification/section3True.webp"
+                      alt=""
+                    />
+                    <span class="content-14_regular md-content-14_regular"
+                      >Stay alert if someone pressures you to make a quick decision</span
+                    >
+                  </div>
+                  <div class="ov-s3-chip">
+                    <img
+                      class="ov-s3-chip__icon"
+                      src="/ebc-static/image/officialVerification/section3True.webp"
+                      alt=""
+                    />
+                    <span class="content-14_regular md-content-14_regular"
+                      >Contact official support immediately if you are unsure</span
+                    >
+                  </div>
+                  <div class="ov-s3-chip">
+                    <img
+                      class="ov-s3-chip__icon"
+                      src="/ebc-static/image/officialVerification/section3True.webp"
+                      alt=""
+                    />
+                    <span class="content-14_regular md-content-14_regular"
+                      >Do not trust so-called “inside information” or “high-win-rate strategies”</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="ov-s3-safetyGroup">
+                <div class="ov-s3-safetyTitle title-24_medium md-subtitle-20_medium">
+                  Do Not
+                </div>
+                <div class="ov-s3-chipRow">
+                  <div class="ov-s3-chip">
+                    <img
+                      class="ov-s3-chip__icon"
+                      src="/ebc-static/image/officialVerification/section3Error.webp"
+                      alt=""
+                    />
+                    <span class="content-14_regular md-content-14_regular"
+                      >Share your bank account or credit card details casually</span
+                    >
+                  </div>
+                  <div class="ov-s3-chip">
+                    <img
+                      class="ov-s3-chip__icon"
+                      src="/ebc-static/image/officialVerification/section3Error.webp"
+                      alt=""
+                    />
+                    <span class="content-14_regular md-content-14_regular"
+                      >Share your password with anyone, including your social media password</span
+                    >
+                  </div>
+                  <div class="ov-s3-chip">
+                    <img
+                      class="ov-s3-chip__icon"
+                      src="/ebc-static/image/officialVerification/section3Error.webp"
+                      alt=""
+                    />
+                    <span class="content-14_regular md-content-14_regular"
+                      >Download untrusted software or apps to access your device</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ov-section4">
+        <div class="contentBox ov-s4-inner">
+          <h2 class="title-48_bold md-title-24_bold text-center scroll-fade-up">Emergency Loss-Prevention Guide</h2>
+          <div class="ov-s4-cards scroll-fade-up">
+            <div class="ov-s4-card">
+              <div class="ov-s4-num" aria-hidden="true">01</div>
+              <img
+                class="ov-s4-icon"
+                src="/ebc-static/image/officialVerification/section4Logo1.webp"
+                alt=""
+              />
+              <div class="ov-s4-title subtitle-20_medium md-subtitle-20_medium">
+                Stop all trading and transfers immediately
+              </div>
+              <div class="ov-s4-desc content-14_regular md-content-14_regular">
+                Stop all trading, transfers, and account operations. Do not believe any claims such as “make one more payment to withdraw funds” or “pay additional fees to unfreeze your account.”
+              </div>
+            </div>
+
+            <div class="ov-s4-card">
+              <div class="ov-s4-num" aria-hidden="true">02</div>
+              <img
+                class="ov-s4-icon"
+                src="/ebc-static/image/officialVerification/section4Logo2.webp"
+                alt=""
+              />
+              <div class="ov-s4-title subtitle-20_medium md-subtitle-20_medium">
+                Save all key evidence
+              </div>
+              <div class="ov-s4-desc content-14_regular md-content-14_regular">
+                Do not delete the app. Keep chat records, transfer receipts, recipient account information, screenshots of platform pages, and related emails and SMS messages.
+              </div>
+            </div>
+
+            <div class="ov-s4-card">
+              <div class="ov-s4-num" aria-hidden="true">03</div>
+              <img
+                class="ov-s4-icon"
+                src="/ebc-static/image/officialVerification/section4Logo3.webp"
+                alt=""
+              />
+              <div class="ov-s4-title subtitle-20_medium md-subtitle-20_medium">
+                Report it immediately and contact your payment provider
+              </div>
+              <div class="ov-s4-desc content-14_regular md-content-14_regular">
+                Report the incident to your local police as soon as possible, and contact your bank or payment provider immediately to try to freeze the account involved or stop the payment transaction.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="official-result-box" style="display: none">
+        <input id="lang" type="hidden" value="en" />
+        <input id="messageStatus" type="hidden" value="0" />
+        <div class="official-result" style="display: none">
+          <div class="result-true" style="display: none">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="64"
+              height="64"
+              viewBox="0 0 64 64"
+              fill="none"
+            >
+              <path
+                d="M54.6331 9.36618C51.6629 6.39197 48.1346 4.03356 44.2507 2.42628C40.3668 0.819003 36.2037 -0.00550645 32.0004 6.752e-05C27.7966 -0.0085854 23.6327 0.81452 19.7484 2.42198C15.8641 4.02943 12.3362 6.38948 9.36792 9.36618C-3.12069 21.8462 -3.12069 42.1525 9.36792 54.6324C12.3364 57.609 15.8643 59.9689 19.7485 61.5764C23.6328 63.1838 27.7967 64.007 32.0004 63.9986C36.2047 64.0108 40.3697 63.1893 44.2546 61.5817C48.1394 59.974 51.6669 57.6121 54.6331 54.6324C67.1229 42.1525 67.1229 21.8461 54.6331 9.36618ZM50.9345 23.6381L29.438 46.5082C29.3373 46.6214 29.2112 46.7091 29.07 46.7642C28.9605 46.838 28.8879 46.9119 28.7402 46.9463C28.4747 47.0631 28.1884 47.125 27.8983 47.1285C27.6241 47.1196 27.3526 47.0711 27.0922 46.9845L26.8362 46.8368C26.6828 46.7647 26.5362 46.679 26.3981 46.5808L14.0917 34.4689C13.8792 34.2661 13.711 34.0216 13.5975 33.7507C13.4839 33.4798 13.4276 33.1884 13.4319 32.8947C13.4319 32.3088 13.6559 31.723 14.0559 31.3205C14.4797 30.915 15.0436 30.6887 15.6301 30.6887C16.2166 30.6887 16.7805 30.915 17.2042 31.3205L27.8282 41.7845L47.7124 20.6387C48.1268 20.227 48.6815 19.9871 49.2653 19.967C49.8491 19.9469 50.419 20.1482 50.8607 20.5304C51.0815 20.7287 51.2579 20.9715 51.3781 21.2428C51.4984 21.5141 51.5599 21.8078 51.5586 22.1046C51.5566 22.6779 51.333 23.2283 50.9346 23.6406L50.9345 23.6381Z"
+                fill="#52C41A"
+              />
+            </svg>
+            <p class="resultTitle real title-40_bold md-title-24_bold word31">Verified</p>
+            <p class="tips real subtitle-20_regular md-footnote-regular_12 word33">This is a verified official EBC channel.</p>
+            <p class="url real subtitle-20_medium md-body-14_regular"></p>
+            <div class="buttons">
+              <a href="javascript:void(0);" class="primary-default_large close"
+                >Confirm</a
+              >
+              
+            </div>
+            <p class="tips2 real"></p>
+          </div>
+           <div class="result-wait" style="display: none">
+            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+              <g clip-path="url(#clip0_2959_1044)">
+                <path d="M54.6331 9.36618C51.6629 6.39197 48.1346 4.03356 44.2507 2.42628C40.3668 0.819003 36.2037 -0.00550645 32.0004 6.752e-05C27.7966 -0.0085854 23.6327 0.81452 19.7484 2.42198C15.8641 4.02943 12.3362 6.38948 9.36792 9.36618C-3.12069 21.8462 -3.12069 42.1525 9.36792 54.6324C12.3364 57.609 15.8643 59.9689 19.7485 61.5764C23.6328 63.1838 27.7967 64.007 32.0004 63.9986C36.2047 64.0108 40.3697 63.1893 44.2546 61.5817C48.1394 59.974 51.6669 57.6121 54.6331 54.6324C67.1229 42.1525 67.1229 21.8461 54.6331 9.36618Z" fill="#1677FF"/>
+                <path d="M32 16V33.1667L20.5 44.5" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <defs>
+                <clipPath id="clip0_2959_1044">
+                  <rect width="64" height="64" fill="white"/>
+                </clipPath>
+              </defs>
+            </svg>
+            <p class="resultTitle real title-40_bold md-title-24_bold word31">
+              Verifying
+            </p>
+            <p class="tips real subtitle-20_regular md-footnote-regular_12 word33">
+              The information you queried is being verified
+            </p>
+            <p class="url real subtitle-20_medium md-body-14_regular"></p>
+            <div class="buttons">
+              <a href="javascript:void(0);" class="primary-default_large close"
+                >Confirm</a
+              >
+              
+            </div>
+            <p class="tips2 real"></p>
+          </div>
+<div class="result-false" style="display: none">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="64"
+              height="64"
+              viewBox="0 0 64 64"
+              fill="none"
+            >
+              <path
+                d="M32 0C14.3284 0 0 14.3284 0 32C0 49.6716 14.3284 64 32 64C49.6716 64 64 49.6716 64 32C64 14.3284 49.6716 0 32 0ZM29.7143 16.5714C29.7143 16.2575 29.9718 16 30.2857 16H33.7143C34.0282 16 34.2857 16.2575 34.2857 16.5714V36C34.2853 36.1514 34.225 36.2965 34.1179 36.4036C34.0108 36.5107 33.8657 36.571 33.7143 36.5714H30.2857C30.1343 36.571 29.9892 36.5107 29.8821 36.4036C29.775 36.2965 29.7147 36.1514 29.7143 36V16.5714ZM32 48C31.0905 47.9998 30.2183 47.6383 29.5753 46.995C28.9323 46.3518 28.5712 45.4794 28.5714 44.5699C28.5716 43.6604 28.9331 42.7882 29.5764 42.1452C30.2197 41.5022 31.092 41.1411 32.0015 41.1413C32.4519 41.1414 32.8978 41.2302 33.3138 41.4027C33.7298 41.5751 34.1078 41.8278 34.4262 42.1463C34.7446 42.4648 34.9971 42.8429 35.1693 43.259C35.3416 43.6751 35.4302 44.1211 35.4301 44.5714C35.43 45.0218 35.3412 45.4677 35.1688 45.8837C34.9963 46.2997 34.7436 46.6777 34.4251 46.9961C34.1066 47.3145 33.7285 47.567 33.3124 47.7393C32.8963 47.9115 32.4503 48.0001 32 48Z"
+                fill="#FF4B4E"
+              />
+            </svg>
+            <p class="resultTitle real title-40_bold md-title-24_bold word30">Unverified</p>
+            <p class="tips subtitle-20_regular md-footnote-regular_12 word32">This is not a verified official EBC channel. Please do not interact with it.</p>
+            <p class="url subtitle-20_medium md-body-14_regular">
+              <span class="txt"></span>
+              <a
+                href="javascript:void(0);"
+                class="report subtitle-20_medium pcReport"
+                >Report</a
+              >
+            </p>
+
+            <div class="buttons">
+              <a
+                href="javascript:void(0);"
+                class="report secondary-default_medium mReport"
+                >Report</a
+              >
+              <a href="javascript:void(0);" class="primary-default_large close"
+                >Confirm</a
+              >
+            </div>
+            <p class="tips2 body-16_regular md-footnote-regular_12 word34">If you believe that this information is false or misappropriated, please submit a report to us</p>
+          </div>
+        </div>
+
+        <div class="official-report" style="display: none">
+          <p class="title title-40_bold md-title-24_bold">Report</p>
+          <div class="formContainer" style="max-height: 40vh;overflow-y: auto;padding-right:5px">
+          <div class="form-box-head">
+            <p class="form-label mt110">Report address</p>
+            <div class="row">
+              <div class="col-md-12">
+                <input
+                  id="report-url"
+                  name="report-url"
+                  type="text"
+                  value=""
+                  class="form-control"
+                />
+              </div>
+            </div>
+          </div>
+          <div class="form-box" style="display: none;">
+            <p class="form-label mt110">Family Name/Nickname</p>
+            <div class="row">
+              <div class="col-md-12">
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  value=""
+                  class="form-control"
+                  placeholder="Please enter full name / nick name"
+                />
+              </div>
+            </div>
+            <p class="form-label">Email Address</p>
+            <div class="row">
+              <div class="col-md-12">
+                <input
+                  id="phone-email"
+                  name="email"
+                  type="text"
+                  value=""
+                  class="form-control"
+                  placeholder="Please enter your email address"
+                />
+              </div>
+            </div>
+            <p class="form-label">Mobile</p>
+            <div class="row">
+              <div class="col-md-12">
+                <input
+                  id="phone"
+                  name="phone"
+                  type="text"
+                  value=""
+                  class="form-control"
+                  placeholder="Please enter your mobile"
+                />
+              </div>
+            </div>
+            <p class="form-label">Submit</p>
+            <div class="row">
+              <div class="col-md-12">
+                <input
+                  id="message_content"
+                  name="message_content"
+                  type="text"
+                  value=""
+                  class="form-control"
+                  placeholder="Please fill in the information feedback"
+                />
+              </div>
+            </div>
+          </div>
+
+          <p class="form-label">Verification code</p>
+          <div class="verifyContainer">
+              <div class="verify-input" style="float: left">
+                <input
+                  id="verify"
+                  style="width: 100%"
+                  type="text"
+                  value=""
+                  class="form-control"
+                  placeholder="Please enter verifiication code"
+                  required
+                />
+              </div>
+              <div class="verify-code" style="float: left">
+                <img
+                  src="/preview/captcha.svg"
+                 
+                  title=""
+                  class="captcha captcha-img verify_img"
+                />
+                <input type="hidden" name="_captcha_id" value="" />
+              </div>
+            </div>
+          </div>
+          <p class="message-tips message-open-tips body-14_medium">
+            <a href="javascript:void(0);" id="message"
+              >
+              <span class="word47">click here to leave your message.</span>
+              <span
+                class="iconfont icon-right"
+                style="transform: rotate(90deg); display: inline-block"
+              ></span>
+            </a>
+          </p>
+          <p
+            class="message-tips message-close-tips body-14_medium"
+            style="display: none"
+          >
+            <a href="javascript:void(0);" id="message_close">
+              <span class="word48">Close message board</span>
+              <span
+                class="iconfont icon-right"
+                style="transform: rotate(-90deg); display: inline-block"
+              ></span>
+            </a>
+          </p>
+          <div class="buttons flex">
+            <a href="javascript:void(0);" class="secondary-default_large close"
+              >Cancel</a
+            >
+            <a
+              href="javascript:void(0);"
+              id="official-contact-submit"
+              class="primary-default_large word43"
+              >Submit report</a
+            >
+          </div>
+        </div>
+
+        <div class="official-report-success" style="display: none">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="64"
+            height="64"
+            viewBox="0 0 64 64"
+            fill="none"
+          >
+            <path
+              d="M54.6331 9.36618C51.6629 6.39197 48.1346 4.03356 44.2507 2.42628C40.3668 0.819003 36.2037 -0.00550645 32.0004 6.752e-05C27.7966 -0.0085854 23.6327 0.81452 19.7484 2.42198C15.8641 4.02943 12.3362 6.38948 9.36792 9.36618C-3.12069 21.8462 -3.12069 42.1525 9.36792 54.6324C12.3364 57.609 15.8643 59.9689 19.7485 61.5764C23.6328 63.1838 27.7967 64.007 32.0004 63.9986C36.2047 64.0108 40.3697 63.1893 44.2546 61.5817C48.1394 59.974 51.6669 57.6121 54.6331 54.6324C67.1229 42.1525 67.1229 21.8461 54.6331 9.36618ZM50.9345 23.6381L29.438 46.5082C29.3373 46.6214 29.2112 46.7091 29.07 46.7642C28.9605 46.838 28.8879 46.9119 28.7402 46.9463C28.4747 47.0631 28.1884 47.125 27.8983 47.1285C27.6241 47.1196 27.3526 47.0711 27.0922 46.9845L26.8362 46.8368C26.6828 46.7647 26.5362 46.679 26.3981 46.5808L14.0917 34.4689C13.8792 34.2661 13.711 34.0216 13.5975 33.7507C13.4839 33.4798 13.4276 33.1884 13.4319 32.8947C13.4319 32.3088 13.6559 31.723 14.0559 31.3205C14.4797 30.915 15.0436 30.6887 15.6301 30.6887C16.2166 30.6887 16.7805 30.915 17.2042 31.3205L27.8282 41.7845L47.7124 20.6387C48.1268 20.227 48.6815 19.9871 49.2653 19.967C49.8491 19.9469 50.419 20.1482 50.8607 20.5304C51.0815 20.7287 51.2579 20.9715 51.3781 21.2428C51.4984 21.5141 51.5599 21.8078 51.5586 22.1046C51.5566 22.6779 51.333 23.2283 50.9346 23.6406L50.9345 23.6381Z"
+              fill="#52C41A"
+            />
+          </svg>
+          <p class="title-32_medium md-title-24_bold word55">Your message has been submitted. Thank you.</p>
+          <a href="javascript:void(0);" class="primary-default_large close"
+            >Close</a
+          >
+        </div>
+      </div>
+
+      
+
+<link rel="stylesheet" href="/ebc-static/css/whatsApp.css" media="print" onload="this.media='all'" />
+<div class="page-footer-wrapper ">
+  <div class="page-footer-navigate-box-bg">
+    <div class="page-footer-navigate-box">
+      <div class="page-footer-logo-box">
+        <div class="page-footer-logo">
+          <a href="/">
+              <img src="/ebc-static/image/navigate/ebcEn.svg" alt="" loading="lazy" decoding="async" width="435" height="72">
+          </a>
+        </div>
+        <div class="page-footer-entry">
+          <a
+            class="page-footer-entry-link"
+            href="https://www.instagram.com/ebcfinancialgroup/"
+            target="_blank"
+            rel="nofollow"
+          >
+            <img src="/ebc-static/image/navigate/ins.svg" alt="" loading="lazy" decoding="async" width="24" height="24">
+          </a>
+
+          <a
+            class="page-footer-entry-link"
+            href="https://www.linkedin.com/company/ebcgroup/"
+            target="_blank"
+            rel="nofollow"
+          >
+            <img src="/ebc-static/image/navigate/link.svg" alt="" loading="lazy" decoding="async" width="24" height="24">
+          </a>
+
+          <a
+            class="page-footer-entry-link"
+            href="https://www.facebook.com/ebc.group/"
+            target="_blank"
+            rel="nofollow"
+          >
+            <img src="/ebc-static/image/navigate/facebook.svg" alt="" loading="lazy" decoding="async" width="24" height="24">
+          </a>
+
+          <a
+            class="page-footer-entry-link"
+            href="https://x.com/EBCGROUP_Global"
+            target="_blank"
+            rel="nofollow"
+          >
+            <img src="/ebc-static/image/navigate/x.svg" alt="" loading="lazy" decoding="async" width="24" height="24">
+          </a>
+          <a
+            class="page-footer-entry-link"
+            href="https://www.youtube.com/channel/UCsW_7BTWzZxGvn99mlfAHXg"
+            target="_blank"
+            rel="nofollow"
+          >
+            <img src="/ebc-static/image/navigate/youtube.svg" alt="" loading="lazy" decoding="async" width="24" height="24">
+          </a>
+        </div>
+      </div>
+      <div class="page-footer-links pc">
+        <div class="page-footer-menu-list">
+          <div class="page-footer-menu-item-top-link">Trading Products</div>
+          <a href="/trading-product/commodity/"> Commodities </a>
+          <a href="/trading-product/forex/"> Forex </a>
+          <a href="/trading-product/index-cfds/"> Indices </a>
+          <a href="/trading-product/share-cfds/"> Stocks </a>
+          <a href="/trading-product/etf/"> ETFs </a>
+          
+
+          
+
+          <div class="page-footer-menu-item-top-link">Trading Tools</div>
+          <a href="/mobile/">EBC App</a>
+          <a href="/mt4-forex-trading-app/">MT4 Download</a>
+          <a href="/MT5/">MT5 Download</a>
+          <a href="/PAMM/">PAMM</a>
+          <a href="/tools/">Analytical Tools & Indicators </a>
+          <a href="/orderflow/">Order Flow Tools</a>
+
+          <a href="/market-analysis">Market Analysis</a>
+        </div>
+        <div class="page-footer-menu-list">
+          <div class="page-footer-menu-item-top-link">Accounts & Conditions</div>
+          <a href="/trading-account/">Trading Accounts</a>
+          <a href="/leverage-margin/">Leverage & Margin</a>
+          <a href="/funding/">Deposits & Withdrawals</a>
+          <a href="/cfd-dividend/">Dividends</a>
+          <a href="/service/">Institutional Services</a>
+          <a href="/technology/">Financial Technology </a>
+        </div>
+        <div class="page-footer-menu-list">
+          <div class="page-footer-menu-item-top-link">EBC Institute</div>
+          
+          <a href="/forex/dictionary/">Trading Dictionary</a>
+          <a href="/forex/forex-trading-learning/">Learning Centre</a>
+          <a href="/forex/expert/">Market Legends</a>
+          <div class="page-footer-menu-item-top-link">Market Research</div>
+          <a href="/forex/forex-news-today/">Global Focus</a>
+          <a href="/forex/forex-research-reports/">Research Reports</a>
+          <a href="/forex/forex-market-bulletin/">Market Journal</a>
+        </div>
+        <div class="page-footer-menu-list">
+          <div class="page-footer-menu-item-top-link">About EBC</div>
+          <a href="/about-us/">WHY EBC</a>
+          <a href="/about-us/awards/">Awards and Honours</a>
+          <a href="/LegalDocumen/">Legal Documents</a>
+          <a href="/ESG">Sustainability & Impact</a>
+          <a href="/forex/ebc-official/">EBC News</a>
+          <a class="footerEbcNoticeA" href="/forex/ebc-notice/">Announcements</a>
+          
+          <a href="/official-verification">Official Channel Verification</a>
+          
+          <div class="page-footer-menu-item-top-link">Partners</div>
+          <a href="/FCB">FC Barcelona </a>
+          <a href="/partners/oxford/">University of Oxford</a>
+          <a href="/partners">Partner Programme</a>
+        </div>
+        <div class="page-footer-menu-list">
+          <div class="page-footer-menu-item-top-link">EBC Activities</div>
+          
+          <a href="/activityList/creator-incentives">Creator Incentive Programme</a>
+          <a href="https://www.ebc.com/pay">Enjoy Monthly Payouts</a>
+          <a href="/no1">Best Trading</a>
+          
+          <a href="/activityList">More Activities</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer-intro-bg">
+    <div class="page-footer-intro-bg">
+    <div class="page-footer-intro">
+      <p>
+        <span class="page-footer-intro-blod">
+          EBC Financial Group is a co-brand shared by a group of entities
+          including:<br />
+        </span>
+
+        EBC Financial Group (SVG) LLC is authorised by the St. Vincent and the
+        Grenadines Financial Services Authority (SVGFSA), and the company
+        registration number is 353 LLC 2020, with registered address at Euro
+        House, Richmond Hill Road, Kingstown, VC0100, St. Vincent and the
+        Grenadines.
+      </p>
+      <p>
+        <span class="page-footer-intro-blod"
+          >Other Relevant Entities<br
+        /></span>
+        EBC Financial Group (UK) Limited is authorised and regulated by the Financial Conduct Authority. Reference No.: 927552. Website: <a
+          target="_blank"
+          href="https://www.ebcfin.co.uk/"
+          rel="nofollow"
+          >www.ebcfin.co.uk</a
+        >
+        <br />
+        <p style="margin-top: 0;margin-bottom: 11px;">
+          <span> Business Address: </span>
+          The Leadenhall Building, 122 Leadenhall Street, London, United Kingdom, EC3V 4AB. Email Address: <a href="https://www.ebc.com/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="452636052027266b262a28">[email&#160;protected]</a>. Telephone: +44 207 786 3550
+        </p>
+        EBC Financial Group (Cayman) Limited is licensed and regulated by the Cayman Islands Monetary Authority (Reference No.: 2038223). Website: 
+        <a target="_blank" href="https://www.ebcgroup.ky/" rel="nofollow">
+          www.ebcgroup.ky</a
+        >
+        <br>
+        EBC Financial Group SA (Pty) Ltd is authorised by the Financial Sector Conduct Authority (FSCA) in South Africa as a Financial Service Provider (FSP) with authorisation number 51541. EBC Financial Group SA (Pty) Ltd, Company Reg. No. 2020/665886/07 with registered address EBC FINANCIAL GROUP SA Pty LTD 18 CAVENDISH ROAD, CLAREMONT CAPE TOWN Western Cape 7708.
+        <br />
+        EBC Financial (MU) Limited is licensed and regulated by the Financial Services Commission, Mauritius (Reference No.: GB24203273) with registered address at 3rd Floor, Standard Chartered Tower, Cybercity, Ebene, 72201, Republic of Mauritius. Website for this entity is maintained separately.
+        <br />
+        EBC Financial Group (Comoros) Limited is authorised by The Autonomous Island of Anjouan, Union of Comoros Offshore Finance Authority with Reference No. L 15637/EFGC, with registered office address at Hamchako, Mutsamudu, Autonomous Island of Anjouan, Union of Comoros.
+        <br />
+        EBC Financial Group (Australia) Pty Ltd (ACN: 619 073 237) is authorised and regulated by the Australian Securities and Investments Commission (Reference No.: 500991). EBC Financial Group (Australia) Pty Ltd is a related entity of EBC Financial Group (SVG) LLC. The two entities are managed separately. The financial products and services offered on this website are NOT provided by the Australian entity and no recourse against the Australian entity is available.
+        <br />
+        EBC Group (Cyprus) Ltd facilitates payment services to the licensed and regulated entities within the EBC Financial Group structure, registered under the Companies Law of Republic of Cyprus with number HE 449205, registered office address at 101 Gladstonos, Agathangelou Business Centre, 3032 Limassol, Cyprus.
+      </p>
+      
+      <p>
+        <span class="page-footer-intro-blod">Regional Restrictions:</span>
+        EBC does not provide services to residents of the following regions: Afghanistan, Belarus, Myanmar, Canada, Central African Republic, Republic of the Congo, Cuba, Democratic Republic of the Congo, Eritrea, Haiti, Iran, Iraq, Lebanon, Libya, Malaysia, Mali, North Korea (Democratic People's Republic of Korea), Russia, Somalia, Sudan, South Sudan, Syria, Ukraine (including the Crimea, Donetsk and Luhansk regions), Spain, the United States and Yemen. To learn more, please refer to our FAQs.
+        <br />
+        Any Spanish or Portuguese content on this website is for general informational purposes only and is not directed at, or intended for distribution to, any country or region where such distribution or use would contravene local laws or regulatory requirements. For more information, please refer to our <a target="_blank" href="https://support.ebchelp.com/hc/en-001" rel="nofollow">FAQs</a>.
+      </p>
+      <p>
+        <span class="page-footer-intro-blod">EBC does not provide services to the residents of Spain. The content on this website does not constitute an offer or solicitation to any person residing in Spain.</span>
+      </p>
+      <p>
+        <span class="page-footer-intro-blod">Compliance Disclosure:</span> The
+        website can be accessed globally and is not specific to any entity. Your
+        actual rights and obligations will be determined based on the entity and
+        jurisdiction under which you choose to be regulated. There may be local laws and
+        regulations which prohibit or limit your rights to access, download,
+        distribute, disseminate, share or otherwise use any or all of the
+        documents and information published on this website.
+      </p>
+      <p>
+        <span class="page-footer-intro-blod">Risk Warning: </span>
+        Contracts for Difference (CFDs) are complex financial instruments and
+        come with a high risk of losing money rapidly due to leverage. Trade on
+        margin carries a high level of risk and may not be suitable for all
+        investors. Before deciding to trade Forex and CFDs, you should carefully
+        consider your trading objectives, level of experience and risk appetite.
+        The possibility exists that you could sustain a loss of some or all of
+        your initial trading capital. We recommend that you seek independent
+        advice and ensure you fully understand the risks involved before making
+        any investment decision. Please read the relevant risk disclosure
+        statements carefully before trading.
+      </p>
+    </div>
+  </div>
+  </div>
+  <div class="page-footer-bottom-box-bg">
+    <div class="page-footer-bottom-box">
+      <div class="page-footer-bottom">
+        <div>© 2026, <a href="/">EBC</a> Financial Group (SVG) LLC. All Rights Reserved.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script src="/ebc-static/js/whatsApp.js" defer></script>
+
+<style>
+    @media (max-width: 996px) {
+        .navigate-wrapper{
+            z-index: 999 !important;
+        }
+        #embeddedMessagingFrame{
+            font-size: 16px !important;
+        }
+    }
+</style>
+
+    </div>
+
+        <script src="/static/dist/official_verification_06b55ab2.min.js" defer></script>
+
+</body>
+</html>

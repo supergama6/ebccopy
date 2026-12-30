@@ -1,0 +1,14 @@
+<svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M36 0.5C55.6061 0.5 71.5 16.3939 71.5 36C71.5 55.6061 55.6061 71.5 36 71.5C16.3939 71.5 0.5 55.6061 0.5 36C0.5 16.3939 16.3939 0.5 36 0.5Z" stroke="#FF4B4E"/>
+<circle cx="36" cy="36" r="32" fill="url(#section4HoverGlow)" fill-opacity="0.5"/>
+<circle cx="36" cy="36" r="4.5" stroke="white"/>
+<path d="M38 42H34L36 44L38 42Z" fill="white"/>
+<defs>
+<radialGradient id="section4HoverGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(36 36) rotate(90) scale(32)">
+<stop stop-color="#FF4B4E" stop-opacity="0"/>
+<stop offset="0.451923" stop-color="#FF4B4E" stop-opacity="0"/>
+<stop offset="0.754808" stop-color="#FF4B4E" stop-opacity="0.5"/>
+<stop offset="1" stop-color="#FF4B4E"/>
+</radialGradient>
+</defs>
+</svg>

@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="en" data-fitter>
+  <head>
+<link rel="stylesheet" href="/preview/site.css">
+<script src="/preview/site.js"></script>
+
+    <title>Quick Deposits & Withdrawals | EBC Financial Group</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta property="og:image" content="https://www.ebc.com/ebc-static/image/common/logo.jpg?t=20260626">
+    <meta name="format-detection" content="telephone=no" />
+        <link rel="alternate" hreflang="en" href="https://www.ebc.com/funding/" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://www.ebc.com/zh-cn/funding/" />
+    <link rel="alternate" hreflang="zh-Hant" href="https://www.ebc.com/zh/funding/" />
+    <link rel="alternate" hreflang="ja" href="https://www.ebc.com/jp/funding/" />
+    <link rel="alternate" hreflang="ko" href="https://www.ebc.com/kr/funding/" />
+    <link rel="alternate" hreflang="th" href="https://www.ebc.com/th/funding/" />
+    <link rel="alternate" hreflang="ug" href="https://www.ebc.com/ug/funding/" />
+    <link rel="alternate" hreflang="id" href="https://www.ebc.com/id/funding/" />
+    <link rel="alternate" hreflang="vi" href="https://www.ebc.com/vi/funding/" />
+    <link rel="alternate" hreflang="pt" href="https://www.ebc.com/pt/funding/" />
+    <link rel="alternate" hreflang="es" href="https://www.ebc.com/es/funding/" />
+    <link rel="alternate" hreflang="ru" href="https://www.ebc.com/ru/funding/" />
+    <link rel="alternate" hreflang="hi" href="https://www.ebc.com/hi/funding/" />
+    <link rel="alternate" hreflang="ar" href="https://www.ebc.com/ar/funding/" />
+    <link rel="alternate" hreflang="mn" href="https://www.ebc.com/mn/funding/" />
+    <link rel="alternate" hreflang="uz" href="https://www.ebc.com/uz/funding/" />
+    <link rel="alternate" hreflang="kk" href="https://www.ebc.com/kk/funding/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.ebc.com/funding/" />
+
+    <meta name="description" content="Effortlessly manage forex deposits and withdrawals with EBC Financial Group. Fast, secure, and tailored to your needs. Start trading hassle-free today!">
+    <link rel="icon" type="image/png" href="/favicon.png" />
+
+  <link rel="stylesheet" href="/ebc-static/css/bootstrap.css" />
+
+
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+  gtag("js", new Date());
+
+  gtag("config", "G-MP0ZDY4KMN");
+</script>
+<link
+  rel="canonical"
+  href="https://www.ebc.com/funding/"
+/>
+
+	<style>#navbarDropdown1{color: #AF8147;}</style>
+    <link
+      href="/vendor-assets/google-fonts/e9b1df282f794.css"
+      rel="stylesheet"
+    />
+
+
+
+    <link rel="stylesheet" href="/static/dist/funding_0f2a125c.min.css">
+
+<script data-ebc-attr>(function () {
+  'use strict';
+
+  var COOKIE = 'ebc_attr';
+  var TTL = 86400; // 秒
+  var BID_RE = /^[\w-]{1,64}$/;
+  var UTM_KEY_RE = /^utm_[a-z0-9_]{1,30}$/i;
+  var UTM_MAX_KEYS = 10;
+  var UTM_MAX_LEN = 200;
+  var HOST_HINT = 'client.'; // 快速过滤
+  var TARGET_HOST = /^client\.(?!.*ebccrm\.)[a-z0-9.-]+$/i; // CRM 域名（含镜像站），排除合作方 ebccrm
+  var TARGET_PATH = /^\/(signup|signin)\/?$/;
+  var LANDING_PATH = /^\/signup-c\/?$/;
+
+  function now() {
+    return Math.floor(Date.now() / 1000);
+  }
+
+  function hasKeys(o) {
+    for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) return true;
+    return false;
+  }
+
+  // 从查询串中取 utm_* 参数（带数量、长度限制）
+  function pickUtm(search) {
+    var out = {};
+    var n = 0;
+    try {
+      new URLSearchParams(search).forEach(function (v, k) {
+        if (n >= UTM_MAX_KEYS || !UTM_KEY_RE.test(k) || v === '' || v.length > UTM_MAX_LEN) return;
+        if (!Object.prototype.hasOwnProperty.call(out, k)) n++;
+        out[k] = v;
+      });
+    } catch (e) {}
+    return out;
+  }
+
+  function utmToQuery(utm) {
+    var p = new URLSearchParams();
+    for (var k in utm) if (Object.prototype.hasOwnProperty.call(utm, k)) p.set(k, utm[k]);
+    return p.toString();
+  }
+
+  function readRecord() {
+    var m = document.cookie.match(new RegExp('(?:^|;\\s*)' + COOKIE + '=([^;]*)'));
+    if (!m) return null;
+    // 格式：ad.<bid>.<ts>[.<utm 查询串>] 或 o..<ts>
+    var raw;
+    try {
+      raw = decodeURIComponent(m[1]);
+    } catch (e) {
+      return null;
+    }
+    var p = raw.match(/^(ad|o)\.([\w-]*)\.(\d+)(?:\.(.*))?$/);
+    if (!p) return null;
+    var ts = parseInt(p[3], 10);
+    if (!ts || now() - ts >= TTL || ts > now() + 60) return null;
+    if (p[1] === 'ad' && BID_RE.test(p[2])) return { type: 'ad', bid: p[2], ts: ts, utm: pickUtm(p[4] || '') };
+    if (p[1] === 'o') return { type: 'o', bid: '', ts: ts, utm: {} };
+    return null;
+  }
+
+  function writeRecord(rec) {
+    // 写到主域（www.ebc.com → .ebc.com，www.ebc.site → .ebc.site），本地/IP 不设 domain
+    var host = location.hostname;
+    var labels = host.split('.');
+    var isIp = /^[\d.]+$/.test(host) || host.indexOf(':') !== -1;
+    var domain = !isIp && labels.length >= 2 ? '; domain=.' + labels.slice(-2).join('.') : '';
+    var secure = location.protocol === 'https:' ? '; secure' : '';
+    var value = rec.type + '.' + rec.bid + '.' + rec.ts;
+    var q = utmToQuery(rec.utm);
+    if (q) value += '.' + q;
+    document.cookie =
+      COOKIE + '=' + encodeURIComponent(value) + '; max-age=' + TTL + '; path=/' + domain + '; samesite=lax' + secure;
+  }
+
+  function urlBid() {
+    var m = location.search.match(/[?&]bid=([^&#]*)/);
+    if (!m) return '';
+    var v;
+    try {
+      v = decodeURIComponent(m[1].replace(/\+/g, ' '));
+    } catch (e) {
+      return '';
+    }
+    return BID_RE.test(v) ? v : '';
+  }
+
+  var pageUtm = pickUtm(location.search);
+  var rec = readRecord();
+  if (!rec) {
+    var b = urlBid();
+    rec = b ? { type: 'ad', bid: b, ts: now(), utm: pageUtm } : { type: 'o', bid: '', ts: now(), utm: {} };
+    try {
+      writeRecord(rec);
+    } catch (e) {}
+  }
+
+  // /signup、/signin：投放用户用记录的 bid + utm
+  var adParams = null;
+  if (rec.type === 'ad') {
+    adParams = { bid: rec.bid };
+    for (var k in rec.utm) if (Object.prototype.hasOwnProperty.call(rec.utm, k)) adParams[k] = rec.utm[k];
+  }
+  // /signup-c（落地页自己的注册链接）：只补当前 URL 的 utm
+  var landingParams = hasKeys(pageUtm) ? pageUtm : null;
+
+  // 自然流量且当前 URL 无 utm：什么都不做
+  if (!adParams && !landingParams) return;
+
+  function rewrite(url) {
+    if (!url || typeof url !== 'string' || url.indexOf(HOST_HINT) === -1) return url;
+    var u;
+    try {
+      u = new URL(url, location.href);
+    } catch (e) {
+      return url;
+    }
+    if (!TARGET_HOST.test(u.hostname)) return url;
+    var params = TARGET_PATH.test(u.pathname) ? adParams : LANDING_PATH.test(u.pathname) ? landingParams : null;
+    if (!params) return url;
+    var changed = false;
+    for (var key in params) {
+      if (Object.prototype.hasOwnProperty.call(params, key) && u.searchParams.get(key) !== params[key]) {
+        u.searchParams.set(key, params[key]);
+        changed = true;
+      }
+    }
+    return changed ? u.toString() : url;
+  }
+
+  function fixAnchor(a) {
+    var href = a.getAttribute('href');
+    var next = rewrite(href);
+    if (next !== href) a.setAttribute('href', next);
+  }
+
+  function fixAll() {
+    var list = document.querySelectorAll('a[href*="' + HOST_HINT + '"]');
+    for (var i = 0; i < list.length; i++) fixAnchor(list[i]);
+  }
+
+  function onPointer(e) {
+    var el = e.target;
+    while (el && el.nodeType === 1 && el.tagName !== 'A') el = el.parentNode;
+    if (el && el.tagName === 'A' && el.hasAttribute('href')) fixAnchor(el);
+  }
+
+  // 动态渲染（Vue 等）的链接：点击/中键/右键复制前兜底改写
+  ['mousedown', 'touchstart', 'click', 'auxclick', 'contextmenu', 'keydown'].forEach(function (type) {
+    document.addEventListener(type, onPointer, { capture: true, passive: true });
+  });
+
+  // 通过 JS 打开注册页的情况（仅投放用户，避免无谓改动原生 window.open）
+  var rawOpen = window.open;
+  if (adParams && typeof rawOpen === 'function') {
+    window.open = function (url) {
+      var args = Array.prototype.slice.call(arguments);
+      args[0] = rewrite(url);
+      return rawOpen.apply(window, args);
+    };
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', fixAll);
+  } else {
+    fixAll();
+  }
+  window.addEventListener('load', fixAll);
+})();</script></head>
+
+  <body>
+    
+
+<link
+  rel="preload"
+  as="style"
+  href="/vendor-assets/google-fonts/0ab488107835e.css"
+  
+/>
+<link
+  href="/vendor-assets/google-fonts/0ab488107835e.css"
+  rel="stylesheet"
+  media="print"
+  onload="this.media='all'"
+/>
+<style>
+  body {
+    font-family: "Inter", "Noto Sans SC", "Noto Sans", sans-serif;
+  }
+</style>
+<link rel="stylesheet" href="/ebc-static/css/headerFooter.css" />
+<div id="navigateHoverBg" class="pc"></div>
+<div class="mobileLangList langList mobile">
+  
+  <a href="https://www.ebc.com/th/funding/" class="lang body-14_regular">ภาษาไทย</a>
+  <a href="https://www.ebc.com/es/funding/" class="lang body-14_regular">Español</a>
+  <a href="https://www.ebc.com/pt/funding/" class="lang body-14_regular">Português</a>
+  <a href="https://www.ebc.com/kr/funding/" class="lang body-14_regular">한국어</a>
+  <a href="https://www.ebc.com/zh-cn/funding/" class="lang body-14_regular">简体中文</a>
+  <a href="https://www.ebc.com/zh/funding/" class="lang body-14_regular">繁體中文</a>
+  <a href="https://www.ebc.com/jp/funding/" class="lang body-14_regular">日本語</a>
+  <a href="https://www.ebc.com/vi/funding/" class="lang body-14_regular">Tiếng Việt</a>
+  <a href="https://www.ebc.com/id/funding/" class="lang body-14_regular">Bahasa Indonesia</a>
+  <a href="https://www.ebc.com/mn/funding/" class="lang body-14_regular">Монгол</a>
+  <a href="https://www.ebc.com/ug/funding/" class="lang body-14_regular">ئۇيغۇر تىلى</a>
+  <a href="https://www.ebc.com/ar/funding/" class="lang body-14_regular">العربية</a>
+  <a href="https://www.ebc.com/ru/funding/" class="lang body-14_regular">Русский</a>
+  <a href="https://www.ebc.com/hi/funding/" class="lang body-14_regular">हिन्दी</a>
+    <a href="https://www.ebc.com/uz/funding/" class="lang body-14_regular">O‘zbekcha</a>
+  <a href="https://www.ebc.com/kk/funding/" class="lang body-14_regular">Қазақша</a>
+  </div>
+<div id="page-navigate" class="en navigate-wrapper cn-font-family">
+  <div class="navigate-box box-border flex justify-between items-center">
+    <div class="navigate-logo">
+      <a href="/">
+        <img
+          class="navigate-logo-img"
+          src="/ebc-static/image/navigate/ebcEn.svg"
+          alt=""
+        />
+        <img
+          class="navigate-logo-img navigate-logo-img-w"
+          src="/ebc-static/image/navigate/ebcEnW.svg"
+          alt=""
+        />
+      </a>
+      <div class="language showLanguage mobile" id="langSelectorM">
+        <div class="flex items-center langWord">
+          <span class="md-footnote-regular_12">English</span>
+        </div>
+      </div>
+      <a id="menu" href="javascript:;"
+        ><span class="iconfont icon-navigate-menu mobile"></span
+      ></a>
+    </div>
+    <div id="linkBox" class="navigate-links navigate-link-box-close">
+      <div id="linkList" class="navigate-menu-list">
+        <div class="navigate-menu-item">
+          <div class="navigate-menu-item-top">
+            <a
+              class="navigate-menu-item-top-link body-14_medium word1"
+              href="javascript:;"
+              >Trading<span class="iconfont icon-a-down"></span
+            ></a>
+          </div>
+          <div class="navigate-menu-item-content">
+            <div class="navigate-menu-item-content-box">
+              <div
+                class="navigate-menu-item-content-label cn-font-family-title word1"
+              >
+                Trading
+              </div>
+              <div class="navigate-menu-item-content-value">
+                <div
+                  class="navigate-menu-item-content-value-label body-14_regular md-footnote-regular_12 word2"
+                >
+                  Trading Products
+                </div>
+                <a
+                  class="body-16_regular word4"
+                  href="/trading-product/commodity/"
+                  >Commodities</a
+                >
+                <a class="body-16_regular word3" href="/trading-product/forex/"
+                  >Forex</a
+                >
+                <a
+                  class="body-16_regular word5"
+                  href="/trading-product/index-cfds/"
+                  >Indices</a
+                >
+                <a
+                  class="body-16_regular word6"
+                  href="/trading-product/share-cfds/"
+                  >Stocks  <svg style="display:inline-block; transform: translateY(1.3px);" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13.1047 9.45026C11.3673 5.64572 12.4881 4.42487 12.4994 4.41256C12.519 4.39286 12.5216 4.36162 12.5066 4.33687C12.4906 4.31354 12.4611 4.30489 12.4346 4.31576C12.4095 4.32524 9.99138 5.34385 10.2957 7.60173C9.63182 6.99964 6.53377 3.90628 8.42908 0.270506C8.44074 0.247225 8.43712 0.219564 8.4196 0.201384C8.40283 0.182501 8.37555 0.176713 8.35339 0.186163C8.31231 0.202871 7.34554 0.621084 6.57547 1.6768C5.86476 2.64829 5.2034 4.36733 6.09372 7.02783C6.41769 8.28011 5.80688 9.29439 5.47972 9.72491C5.56008 9.42823 5.66149 8.92509 5.64471 8.34765C5.61854 7.50264 5.31671 6.33494 4.02821 5.58015C4.00856 5.56858 3.9828 5.56917 3.96349 5.58305C3.94395 5.5991 3.93515 5.62228 3.94094 5.64635C3.94535 5.66888 4.42741 7.89185 3.58179 8.92003C2.85169 9.80783 2.13687 11.3522 2.52374 12.7826C2.84842 13.9788 3.8617 14.8927 5.53634 15.4963C5.96614 15.6294 6.37662 15.7313 6.831 15.817C6.86007 15.8236 6.88952 15.8055 6.89825 15.777C6.90698 15.7465 6.89316 15.7152 6.86589 15.7022C6.00565 15.3255 5.11854 14.5401 5.77773 12.9455C6.40561 11.5704 6.29325 10.8622 6.16708 10.5583C6.49174 10.7429 7.13633 11.2229 6.97525 12.0656C6.97124 12.0897 6.98176 12.1158 7.00355 12.1281C7.02538 12.142 7.05194 12.1405 7.07154 12.1237C7.09197 12.1078 9.02986 10.4966 8.1489 8.52222C8.58293 8.7753 9.73372 9.65952 9.05528 11.6911C8.82905 12.5637 9.44457 13.192 9.47034 13.2189C9.49078 13.2385 9.52167 13.2422 9.5453 13.2262C9.56817 13.2116 9.57763 13.1811 9.56786 13.1542C9.54791 13.0996 9.08865 11.8496 10.0849 11.1589C10.0318 11.4803 9.94853 12.2736 10.3052 12.7063C10.6247 13.0968 10.9346 13.7352 10.84 14.3592C10.7735 14.7976 10.5172 15.1685 10.0744 15.4579C10.0489 15.4761 10.0398 15.5074 10.0529 15.535C10.0653 15.5626 10.0969 15.575 10.1252 15.5662C11.2188 15.2004 12.6528 14.474 13.2774 13.0888C13.7395 12.0687 13.6814 10.8449 13.1047 9.45026Z" fill="#A52933"></path></svg></a
+                >
+                <a class="body-16_regular word7" href="/trading-product/etf/"
+                  >ETFs <svg style="display:inline-block; transform: translateY(1.3px);" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13.1047 9.45026C11.3673 5.64572 12.4881 4.42487 12.4994 4.41256C12.519 4.39286 12.5216 4.36162 12.5066 4.33687C12.4906 4.31354 12.4611 4.30489 12.4346 4.31576C12.4095 4.32524 9.99138 5.34385 10.2957 7.60173C9.63182 6.99964 6.53377 3.90628 8.42908 0.270506C8.44074 0.247225 8.43712 0.219564 8.4196 0.201384C8.40283 0.182501 8.37555 0.176713 8.35339 0.186163C8.31231 0.202871 7.34554 0.621084 6.57547 1.6768C5.86476 2.64829 5.2034 4.36733 6.09372 7.02783C6.41769 8.28011 5.80688 9.29439 5.47972 9.72491C5.56008 9.42823 5.66149 8.92509 5.64471 8.34765C5.61854 7.50264 5.31671 6.33494 4.02821 5.58015C4.00856 5.56858 3.9828 5.56917 3.96349 5.58305C3.94395 5.5991 3.93515 5.62228 3.94094 5.64635C3.94535 5.66888 4.42741 7.89185 3.58179 8.92003C2.85169 9.80783 2.13687 11.3522 2.52374 12.7826C2.84842 13.9788 3.8617 14.8927 5.53634 15.4963C5.96614 15.6294 6.37662 15.7313 6.831 15.817C6.86007 15.8236 6.88952 15.8055 6.89825 15.777C6.90698 15.7465 6.89316 15.7152 6.86589 15.7022C6.00565 15.3255 5.11854 14.5401 5.77773 12.9455C6.40561 11.5704 6.29325 10.8622 6.16708 10.5583C6.49174 10.7429 7.13633 11.2229 6.97525 12.0656C6.97124 12.0897 6.98176 12.1158 7.00355 12.1281C7.02538 12.142 7.05194 12.1405 7.07154 12.1237C7.09197 12.1078 9.02986 10.4966 8.1489 8.52222C8.58293 8.7753 9.73372 9.65952 9.05528 11.6911C8.82905 12.5637 9.44457 13.192 9.47034 13.2189C9.49078 13.2385 9.52167 13.2422 9.5453 13.2262C9.56817 13.2116 9.57763 13.1811 9.56786 13.1542C9.54791 13.0996 9.08865 11.8496 10.0849 11.1589C10.0318 11.4803 9.94853 12.2736 10.3052 12.7063C10.6247 13.0968 10.9346 13.7352 10.84 14.3592C10.7735 14.7976 10.5172 15.1685 10.0744 15.4579C10.0489 15.4761 10.0398 15.5074 10.0529 15.535C10.0653 15.5626 10.0969 15.575 10.1252 15.5662C11.2188 15.2004 12.6528 14.474 13.2774 13.0888C13.7395 12.0687 13.6814 10.8449 13.1047 9.45026Z" fill="#A52933"></path></svg></a
+                >
+                
+                
+              </div>
+              <div class="navigate-menu-item-content-value">
+                <div
+                  class="navigate-menu-item-content-value-label body-14_regular md-footnote-regular_12 word8"
+                >
+                  Accounts & Conditions
+                </div>
+                <a class="body-16_regular word9" href="/trading-account/"
+                  >Trading Accounts</a
+                >
+                <a class="body-16_regular word10" href="/leverage-margin/"
+                  >Leverage & Margin</a
+                >
+                <a class="body-16_regular word11" href="/funding/"
+                  >Deposits & Withdrawals</a
+                >
+                <a class="body-16_regular word12" href="/cfd-dividend/"
+                  >Dividends</a
+                >
+                <a class="body-16_regular word13" href="/service/"
+                  >Institutional Services</a
+                >
+                <a class="body-16_regular word14" href="/technology/"
+                  >Financial Technology
+                </a>
+              </div>
+
+              <div class="navigate-menu-item-content-value">
+                <div
+                  class="navigate-menu-item-content-value-label body-14_regular md-footnote-regular_12 word15"
+                >
+                  Trading Tools
+                </div>
+                <a class="body-16_regular word16" href="/mobile/">EBC App</a>
+
+                <a class="body-16_regular word16" href="/mt4-forex-trading-app/">MT4 Download</a>
+                <a class="body-16_regular word17" href="/MT5/">MT5 Download</a>
+                <a class="body-16_regular word19" href="/PAMM/">PAMM</a>
+                <a class="body-16_regular word18" href="/tools/"
+                  >Analytical Tools & Indicators
+                </a>
+                <a class="body-16_regular word18" href="/orderflow/"
+                  >Order Flow Tools</a
+                >
+                <a class="body-16_regular word20" href="/market-analysis"
+                  >Market Analysis</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="navigate-menu-item">
+          <div class="navigate-menu-item-top">
+            <a
+              class="navigate-menu-item-top-link body-14_medium word21"
+              href="/forex/"
+              >Academy</a
+            >
+          </div>
+        </div>
+        <div class="navigate-menu-item">
+          <div class="navigate-menu-item-top">
+            <a
+              class="navigate-menu-item-top-link body-14_medium word29"
+              href="javascript:;"
+              >About EBC<span class="iconfont icon-a-down"></span
+            ></a>
+          </div>
+          <div class="navigate-menu-item-content">
+            <div class="navigate-menu-item-content-box">
+              <div
+                class="navigate-menu-item-content-label cn-font-family-title word29"
+              >
+                About EBC
+              </div>
+              <div class="navigate-menu-item-content-value">
+                <div
+                  class="navigate-menu-item-content-value-label body-14_regular md-footnote-regular_12 word29"
+                >
+                  About EBC
+                </div>
+                <a class="body-16_regular word30" href="/about-us/">WHY EBC</a>
+                <a class="body-16_regular" href="/careers">Join Us</a>
+                <a class="body-16_regular word30" href="/about-us/awards/">Awards and Honours</a>
+                <a class="body-16_regular word31" href="/ESG"
+                  >Sustainability & Impact</a
+                >
+                <a class="body-16_regular word32" href="/forex/ebc-official/"
+                  >EBC News</a
+                >
+                <a
+                  class="body-16_regular word32 ebcNoticeA"
+                  href="/forex/ebc-notice/"
+                  >Announcements</a
+                >
+              </div>
+
+              <div class="navigate-menu-item-content-value">
+                <div
+                  class="navigate-menu-item-content-value-label body-14_regular md-footnote-regular_12 word35"
+                >
+                  Partners
+                </div>
+                <a class="body-16_regular word36" href="/FCB">FC Barcelona</a>
+                <a class="body-16_regular word37" href="/partners/oxford/"
+                  >University of Oxford</a
+                >
+                <a class="body-16_regular word38" href="/partners"
+                  >Partner Programme</a
+                >
+              </div>
+              <div class="navigate-menu-item-content-value pc">
+                <div
+                  class="navigate-menu-item-content-value-label body-14_regular md-footnote-regular_12 word35 ebchelpafter"
+                >
+                  Customer Service
+                </div>
+                
+                <a class="body-16_regular word34" href="/official-verification"
+                  >Official Channel Verification</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="navigate-menu-item">
+          <div class="navigate-menu-item-top">
+            <a
+              class="navigate-menu-item-top-link body-14_medium word22"
+              href="/activityList"
+              >Activities</a
+            >
+          </div>
+        </div>
+
+        <div class="navigate-menu-item">
+          <div class="navigate-menu-item-top">
+            <a
+              class="navigate-menu-item-top-link body-14_medium word39"
+              href="/copytrading/"
+              >Copy Trading</a
+            >
+          </div>
+        </div>
+        <div class="navigate-menu-item mobile">
+          <div class="navigate-menu-item-top ebchelpinner">
+            
+          </div>
+        </div>
+        <div class="navigate-menu-item mobile">
+          <div class="navigate-menu-item-top">
+            <a
+              class="navigate-menu-item-top-link body-14_medium word39"
+              href="/official-verification"
+              >Official Channel Verification</a
+            >
+          </div>
+        </div>
+      </div>
+      <div class="navigate-entry">
+        <div class="navigate-entry-link flex items-center">
+          <a href="/FCA/" class="secondary-default_medium word40">FCA Intro</a>
+          <a
+            href="https://client.ebc.com/signup?bid=4m3l31"
+            rel="nofollow"
+            target="_blank"
+            class="primary-default_medium box-border word41"
+          >
+            Register
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g clip-path="url(#clip0_27318_6070)">
+                <path
+                  d="M11.8333 9.66666C11.8333 9.94281 11.6094 10.1667 11.3333 10.1667C11.0571 10.1667 10.8333 9.94281 10.8333 9.66666V5.8737L3.68679 13.0202C3.49153 13.2154 3.17502 13.2154 2.97976 13.0202C2.7845 12.8249 2.7845 12.5084 2.97976 12.3131L10.1262 5.16666H6.33328C6.05713 5.16666 5.83328 4.94281 5.83328 4.66666C5.83328 4.39052 6.05713 4.16666 6.33328 4.16666H11.3333C11.6094 4.16666 11.8333 4.39052 11.8333 4.66666V9.66666Z"
+                  fill="#A52933"
+                />
+              </g>
+              <defs>
+                <clipPath id="clip0_27318_6070">
+                  <rect width="16" height="16" fill="white" />
+                </clipPath>
+              </defs>
+            </svg>
+          </a>
+          <a
+            href="https://client.ebc.com/signin?bid=4m3l31"
+            rel="nofollow"
+            target="_blank"
+            class="nav-link body-14_medium box-border word42"
+            >Login</a
+          >
+        </div>
+        <div
+          class="language cursor-pointer flex flex-col justify-start pc"
+          id="langSelector"
+        >
+          <div class="flex items-center">
+            <span class="body-14_regular">English</span>
+            <img src="/ebc-static/image/navigate/openListIcon.svg" alt="" />
+          </div>
+           <div class="langList">
+            
+            <a href="https://www.ebc.com/th/funding/" class="lang body-14_medium">ภาษาไทย</a>
+             <a href="https://www.ebc.com/es/funding/" class="lang body-14_medium">Español</a>
+            <a href="https://www.ebc.com/pt/funding/" class="lang body-14_medium">Português</a>
+            <a href="https://www.ebc.com/kr/funding/" class="lang body-14_medium">한국어</a>
+            <a href="https://www.ebc.com/zh-cn/funding/" class="lang body-14_regular">简体中文</a>
+            <a href="https://www.ebc.com/zh/funding/" class="lang body-14_medium">繁體中文</a>
+            <a href="https://www.ebc.com/jp/funding/" class="lang body-14_medium">日本語</a>
+            <a href="https://www.ebc.com/vi/funding/" class="lang body-14_medium">Tiếng Việt</a>
+            <a href="https://www.ebc.com/id/funding/" class="lang body-14_medium">Bahasa Indonesia</a>
+            <a href="https://www.ebc.com/mn/funding/" class="lang body-14_medium">Монгол</a>
+            <a href="https://www.ebc.com/ug/funding/" class="lang body-14_medium">ئۇيغۇر تىلى</a>
+            <a href="https://www.ebc.com/ar/funding/" class="lang body-14_medium">العربية</a>
+            <a href="https://www.ebc.com/ru/funding/" class="lang body-14_medium">Русский</a>
+            <a href="https://www.ebc.com/hi/funding/" class="lang body-14_medium">हिन्दी</a>
+                        <a href="https://www.ebc.com/uz/funding/" class="lang body-14_medium">O‘zbekcha</a>
+            <a href="https://www.ebc.com/kk/funding/" class="lang body-14_medium">Қазақша</a>
+                       </div>
+        </div>
+        <span class="iconfont sm-navigate-menu icon-navigate-menu"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/ebc-static/js/headerFooter.js" defer ></script>
+<script>
+  document.body.classList.add("en");
+</script>
+
+    <section class="flex items-start funding_header">
+      <div class="funding_main">
+        <h1 class="funding_title super_large-72_bold md-title-32_bold word1">Deposits and Withdrawals</h1>
+        <h2 class="funding_desc subtitle-20_regular md-body-14_regular word3">Multi-currency. Global access. Smooth transactions.</h2>
+        <a href="https://client.ebc.com/signup?bid=4m3l31" target="_blank">
+          <div class="funding_btn primary-default_large cursor-pointer">
+            <span class="word4">Register Now</span>
+            <span class="iconfont icon-right"></span>
+          </div>
+        </a>
+      </div>
+      <img
+        src="/ebc-static/image/funding/fundingContainer1Model.png"
+        alt=""
+        class="funding_model"
+      />
+    </section>
+    <section class="funding-advantage">
+      <h2 class="mobile md-title-24_bold word5">Advantages</h2>
+      <div
+        class="flex justify-center items-center contentBox funding-advantage_cardList"
+      >
+        <div class="funding-advantage_card">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="64"
+            height="64"
+            viewBox="0 0 64 64"
+            fill="none"
+          >
+            <path
+              d="M35.7704 35.077V26.318M8.3418 8.79993H21.3704M8.3418 15.1064H14.8561"
+              stroke="#A52933"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+            <path
+              d="M21.4293 39.6319C21.1673 38.5076 21.0286 37.3345 21.0286 36.1282C21.0286 27.8078 27.6292 21.0627 35.7714 21.0627C43.9137 21.0627 50.5143 27.8078 50.5143 36.1282C50.5143 44.4487 43.9137 51.1938 35.7714 51.1938H15.5429M31.6571 45.588H8M35.7714 56.7996H23.0857M21.4293 21.0627L18.9714 19.3109M50.5143 21.0627L52.9143 18.6102M31.6571 15.8073V8.80005H40.2286V15.8073M29.2571 8.80005H42.9714"
+              stroke="#9F734C"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+            <path
+              d="M35.7715 56.7999C46.9435 56.7999 56.0001 47.5451 56.0001 36.1286C56.0001 24.7121 46.9435 15.4573 35.7715 15.4573C24.5996 15.4573 15.543 24.7121 15.543 36.1286C15.543 37.5692 15.6872 38.9754 15.9617 40.3329"
+              stroke="#9F734C"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+            <ellipse
+              cx="35.8913"
+              cy="37.3023"
+              rx="1.94595"
+              ry="1.98854"
+              stroke="#A52933"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+          </svg>
+          <div
+            class="funding-advantage_cardTip subtitle-18_medium md-body-16_medium word6"
+          >Instant Deposit</div>
+          <div
+            class="funding-advantage_cardDesc body-14_regular md-footnote-regular_12 word7"
+          >Funds arrive in as little as 1 minute</div>
+        </div>
+        <div class="pc funding-advantage_cardSplitLine"></div>
+        <div class="funding-advantage_card">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="64"
+            height="64"
+            viewBox="0 0 64 64"
+            fill="none"
+          >
+            <path
+              d="M31.847 50.3871V55.4666M18.5801 55.4666H45.7611"
+              stroke="#9F734C"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+            <path
+              d="M17.7811 16.127C15.4417 19.1107 14.0508 22.8473 14.0508 26.9026C14.0508 36.6721 22.123 44.5918 32.0807 44.5918C42.0383 44.5918 50.1105 36.6721 50.1105 26.9026C50.1105 22.8473 48.7196 19.1107 46.3802 16.127"
+              stroke="#9F734C"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+            <path
+              d="M18.1343 8.79919C12.4668 12.9758 8.80078 19.6255 8.80078 27.1153C8.80078 39.7587 19.2477 50.0082 32.1347 50.0082C45.0217 50.0082 55.4686 39.7587 55.4686 27.1153C55.4686 19.6255 51.8026 12.9758 46.135 8.79919"
+              stroke="#9F734C"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+            <path
+              d="M43.7591 26.1913C43.7591 26.2245 43.7591 26.2592 43.7575 26.2926C37.8583 27.0209 33.1832 31.6077 32.4409 37.3954C32.4071 37.3969 32.3733 37.3969 32.3395 37.3969C32.3038 37.3969 32.2684 37.3969 32.2346 37.3954C31.4923 31.6074 26.8172 27.0209 20.9196 26.2926C20.918 26.2594 20.918 26.2247 20.918 26.1913C20.918 26.1581 20.918 26.1232 20.9196 26.09C26.8172 25.3619 31.4923 20.7769 32.2346 14.989C32.2684 14.9874 32.3038 14.9874 32.3392 14.9874C32.373 14.9874 32.4068 14.9874 32.4406 14.989C33.183 20.7767 37.8581 25.3619 43.7573 26.09C43.7589 26.1232 43.7591 26.1581 43.7591 26.1913Z"
+              stroke="#A52933"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <div
+            class="funding-advantage_cardTip subtitle-18_medium md-body-16_medium word8"
+          >Zero Fees</div>
+          <div
+            class="funding-advantage_cardDesc body-14_regular md-footnote-regular_12 word9"
+          >No charges for deposits or withdrawals</div>
+        </div>
+        <div class="pc funding-advantage_cardSplitLine"></div>
+        <div class="funding-advantage_card">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="64"
+            height="64"
+            viewBox="0 0 64 64"
+            fill="none"
+          >
+            <path
+              d="M28.1919 44.9161C26.3263 45.7829 24.2507 46.2662 22.0635 46.2662C13.9405 46.2662 7.35547 39.5996 7.35547 31.3759C7.35547 23.1522 13.9405 16.4856 22.0635 16.4856C25.1313 16.4856 27.9797 17.4364 30.3368 19.0629"
+              stroke="#9F734C"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+            <path
+              d="M26.7428 37.5834C25.5781 38.3675 24.1799 38.8243 22.6763 38.8243C18.6148 38.8243 15.3223 35.491 15.3223 31.3791C15.3223 27.2673 18.6148 23.934 22.6763 23.934C24.4154 23.934 26.0136 24.5451 27.2726 25.5669"
+              stroke="#A52933"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+            <path
+              d="M20.2275 29.8287H13.4863M20.2275 32.9309H13.4863"
+              stroke="#A52933"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+            <path
+              d="M18.0801 13.3863C22.6763 8.93983 34.6879 2.71485 45.9641 13.3863"
+              stroke="#9F734C"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+            <path
+              d="M45.9648 50.6134C41.3686 55.0598 29.357 61.2848 18.0808 50.6134"
+              stroke="#9F734C"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+            <path
+              d="M48.7064 45.5666C46.5329 46.8052 44.0242 47.5117 41.3524 47.5117C33.0601 47.5117 26.3379 40.7062 26.3379 32.3111C26.3379 23.9161 33.0601 17.1106 41.3524 17.1106C49.6446 17.1106 56.3669 23.9161 56.3669 32.3111C56.3669 34.156 56.0422 35.9241 55.4476 37.5602M52.077 42.9493C52.8322 42.169 53.5051 41.3067 54.0812 40.3767"
+              stroke="#9F734C"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+            <path
+              d="M46.8689 27.0353H39.8555C38.3136 27.0353 37.0636 28.2853 37.0636 29.8272C37.0636 31.3692 38.3136 32.6191 39.8555 32.6191H43.0026C44.6302 32.6191 45.9497 33.9386 45.9497 35.5662C45.9497 37.1938 44.6302 38.5132 43.0026 38.5132H35.8379M41.3534 22.6923V41.9256"
+              stroke="#A52933"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+          </svg>
+          <div
+            class="funding-advantage_cardTip subtitle-18_medium md-body-16_medium word10"
+          >Global Coverage</div>
+          <div
+            class="funding-advantage_cardDesc body-14_regular md-footnote-regular_12 word11"
+          >Multi-currency & local payment channels supported</div>
+        </div>
+      </div>
+    </section>
+    <section class="funding-solution">
+      <h2
+        class="funding-solution_title title-48_bold md-title-24_bold text-center contentBox word12 scroll-fade-up"
+      >Global Multi-currency Fund Solution</h2>
+      <h3
+        class="funding-solution_desc subtitle-20_regular md-footnote-regular_12 text-center contentBox word13 scroll-fade-up"
+      >We offer instant deposits and withdrawals in major global currencies, simplify international and cross-currency transactions, and let you move funds conveniently 24/7.</h3>
+      <div
+        class="funding-solution_logoList flex justify-center items-center flex-wrap scroll-fade-up"
+      >
+        <div class="funding-solution_logoItem">
+          <img
+            src="/ebc-static/image/funding/fundingResolutionLogoCorner.svg"
+            class="funding-solution_logoItemCorner solution_logoItemAddTopLeft"
+          />
+          <img
+            src="/ebc-static/image/funding/fundingResolutionLogoCorner.svg"
+            class="funding-solution_logoItemCorner solution_logoItemAddTopRight"
+          />
+          <img
+            src="/ebc-static/image/funding/fundingResolutionLogoCorner.svg"
+            class="funding-solution_logoItemCorner solution_logoItemAddBottomLeft"
+          />
+          <img
+            src="/ebc-static/image/funding/fundingResolutionLogoCorner.svg"
+            class="funding-solution_logoItemCorner solution_logoItemAddBottomRight"
+          />
+          <img
+            src="/ebc-static/image/funding/fundingResolutionLogo1.png"
+            class="grayscale"
+            alt=""
+          />
+        </div>
+        <div class="funding-solution_logoItem">
+          <img
+            src="/ebc-static/image/funding/fundingResolutionLogoCorner.svg"
+            class="funding-solution_logoItemCorner solution_logoItemAddTopRight"
+          />
+          <img
+            src="/ebc-static/image/funding/fundingResolutionLogoCorner.svg"
+            class="funding-solution_logoItemCorner solution_logoItemAddBottomRight"
+          />
+          <img
+            src="/ebc-static/image/funding/fundingResolutionLogo2.png"
+            class="grayscale"
+            alt=""
+          />
+        </div>
+        <div class="funding-solution_logoItem">
+          <img
+            src="/ebc-static/image/funding/fundingResolutionLogoCorner.svg"
+            class="funding-solution_logoItemCorner solution_logoItemAddBottomLeft mobile"
+          />
+          <img
+            src="/ebc-static/image/funding/fundingResolutionLogoCorner.svg"
+            class="funding-solution_logoItemCorner solution_logoItemAddTopRight pc"
+          />
+          <img
+            src="/ebc-static/image/funding/fundingResolutionLogoCorner.svg"
+            class="funding-solution_logoItemCorner solution_logoItemAddBottomRight"
+          />
+          <img
+            src="/ebc-static/image/funding/fundingResolutionLogo3.png"
+            class="grayscale"
+            alt=""
+          />
+        </div>
+        <div class="funding-solution_logoItem">
+          <img
+            src="/ebc-static/image/funding/fundingResolutionLogoCorner.svg"
+            class="funding-solution_logoItemCorner solution_logoItemAddTopRight pc"
+          />
+          <img
+            src="/ebc-static/image/funding/fundingResolutionLogoCorner.svg"
+            class="funding-solution_logoItemCorner solution_logoItemAddBottomRight"
+          />
+          <img
+            src="/ebc-static/image/funding/fundingResolutionLogo4.png"
+            class="grayscale"
+            alt=""
+          />
+        </div>
+        <div class="funding-solution_logoItem">
+          <img
+            src="/ebc-static/image/funding/fundingResolutionLogoCorner.svg"
+            class="funding-solution_logoItemCorner solution_logoItemAddBottomLeft"
+          />
+          <img
+            src="/ebc-static/image/funding/fundingResolutionLogoCorner.svg"
+            class="funding-solution_logoItemCorner solution_logoItemAddBottomRight"
+          />
+          <img
+            src="/ebc-static/image/funding/fundingResolutionLogo5.png"
+            class="grayscale"
+            alt=""
+          />
+        </div>
+        <div class="funding-solution_logoItem">
+          <img
+            src="/ebc-static/image/funding/fundingResolutionLogoCorner.svg"
+            class="funding-solution_logoItemCorner solution_logoItemAddBottomRight"
+          />
+          <img
+            src="/ebc-static/image/funding/fundingResolutionLogo6.png"
+            class="grayscale"
+            alt=""
+          />
+        </div>
+        <div class="funding-solution_logoItem">
+          <img
+            src="/ebc-static/image/funding/fundingResolutionLogoCorner.svg"
+            class="funding-solution_logoItemCorner solution_logoItemAddBottomLeft mobile"
+          />
+          <img
+            src="/ebc-static/image/funding/fundingResolutionLogoCorner.svg"
+            class="funding-solution_logoItemCorner solution_logoItemAddBottomRight"
+          />
+          <img
+            src="/ebc-static/image/funding/fundingResolutionLogo7.png"
+            class="grayscale"
+            alt=""
+          />
+        </div>
+        <div class="funding-solution_logoItem">
+          <img
+            src="/ebc-static/image/funding/fundingResolutionLogoCorner.svg"
+            class="funding-solution_logoItemCorner solution_logoItemAddBottomRight"
+          />
+          <img
+            src="/ebc-static/image/funding/fundingResolutionLogo8.png"
+            class="grayscale"
+            alt=""
+          />
+        </div>
+        <div class="funding-solution_logoListRowLine"></div>
+        <div class="funding-solution_logoListRowLine"></div>
+        <div class="funding-solution_logoListRowLine"></div>
+        <div class="funding-solution_logoListColumnLine"></div>
+        <div class="funding-solution_logoListColumnLine"></div>
+        <div class="funding-solution_logoListColumnLine"></div>
+        <div class="funding-solution_logoListColumnLine"></div>
+        <div class="funding-solution_logoListColumnLine"></div>
+        <div class="funding-solution_logoListRowLine"></div>
+        <div class="funding-solution_logoListRowLine"></div>
+      </div>
+    </section>
+    <section class="funding-protect">
+      <div class="contentBox">
+        <h2 class="title-48_bold md-title-24_bold text-center word15 scroll-fade-up">Your Funds, Safeguarded</h2>
+        <h3
+          class="funding-protect_desc subtitle-20_regular md-footnote-regular_12 text-center word16 scroll-fade-up"
+        >Your funds are safeguarded through segregated accounts at international banks and backed by top-tier professional insurance, providing you with multi-layered protection.</h3>
+        <div class="flex justify-center flex-wrap funding-protect_cardList">
+          <div class="funding-protect_card scroll-fade-left">
+            <div
+              class="funding-protect_cardTitle subtitle-20_medium md-subtitle-18_medium word17"
+            >Segregated Accounts</div>
+            <div
+              class="funding-protect_cardDesc content-16_regular md-content-14_regular word18"
+            >EBC holds a Barclays corporate banking account, which requires a minimum annual turnover of £6.5 million, strict financial audits and background checks. Adhering to CASS, EBC Financial Group (UK) Ltd has customer funds held in a custody account through a Trust Letter to ensure safety.</div>
+            <a href="/security" class="funding-protect_cardBtn">
+              <div class="secondary-default_medium">
+                <span class="word19">Learn More</span>
+                <span class="iconfont icon-right"></span>
+              </div>
+            </a>
+            <div
+              class="funding-protect_cardLogoList flex justify-center items-center"
+            >
+              <img
+                src="/ebc-static/image/funding/fundingProtectLogo1.png"
+                alt=""
+                class="funding-protect_cardLogo1"
+              />
+            </div>
+          </div>
+          <div class="funding-protect_card scroll-fade-right">
+            <div
+              class="funding-protect_cardTitle subtitle-20_medium md-subtitle-18_medium word20"
+            >Professional Financial Liability Coverage</div>
+            <div
+              class="funding-protect_cardDesc content-16_regular md-content-14_regular word21"
+            >Comprehensive international financial liability coverage, fully protecting client funds and minimising risk.</div>
+            <a href="/security" class="funding-protect_cardBtn">
+              <div class="secondary-default_medium">
+                <span class="word19">Learn More</span
+                ><span class="iconfont icon-right"></span>
+              </div>
+            </a>
+            <div
+              class="funding-protect_cardLogoList flex justify-center items-center"
+            >
+              <img
+                src="/ebc-static/image/funding/fundingProtectLogo2.png"
+                alt=""
+                class="funding-protect_cardLogo2"
+              />
+              
+              <img
+                src="/ebc-static/image/funding/fundingProtectLogo4.png"
+                alt=""
+                class="funding-protect_cardLogo4"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="funding-way">
+      <div class="contentBox">
+        <h2 class="title-48_bold md-title-24_bold text-center word28 scroll-fade-up">Deposit and Withdrawal Methods</h2>
+        <h3
+          class="funding-way_desc subtitle-20_regular md-footnote-regular_12 text-center word29 scroll-fade-up"
+        >We support local bank transfers, international wire transfers, e-wallets and more.</h3>
+        <div class="funding-way_container flex flex-col items-center  enTable">
+          <div class="tableOverflowScrollContainer scroll-fade-up" style="position: relative">
+            <div class="corner-mask mobile"></div>
+            <div class="fake-scrollbar mobile">
+              <div class="fake-thumb"></div>
+            </div>
+            <div class="scrollTable">
+              <div class="funding-way_table contentBox">
+                  <table>
+                  <thead>
+                    <tr class="thead body-16_medium md-body-14_medium">
+                      <th>Deposit Methods</th>
+                      <th>Supported Currencies</th>
+                      <th>Single Deposit Limit (USD)</th>
+                      <th>Deposit Processing Time</th>
+                      <th>Withdrawal Processing Time</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="body-14_regular">
+                      <td>
+                        <div class="innerTd">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                          >
+                            <path
+                              d="M12.0002 1.97998L21.897 6.05176L21.897 8.45998H2.10352L2.10352 6.05176L12.0002 1.97998Z"
+                              stroke="#A52933"
+                              stroke-width="1.5"
+                              stroke-linejoin="round"
+                            />
+                            <path
+                              d="M4.91992 11.28V19.32"
+                              stroke="#9F734C"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                            />
+                            <path
+                              d="M12 11.28V19.32"
+                              stroke="#9F734C"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                            />
+                            <path
+                              d="M18.9609 11.28V19.32"
+                              stroke="#9F734C"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                            />
+                            <path
+                              d="M2.40039 21.8401L21.6 21.9582"
+                              stroke="#9F734C"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                            />
+                          </svg>
+                           Local Banks
+                        </div>
+                      </td>
+                      <td>CNY, THB, VND, IDR, JPY, PHP, COP, BRL, MXN, ARS, PEN and more</td>
+                      <td>10-43,000</td>
+                      <td>15 minutes - 1 hour</td>
+                      <td >1 Working Day</td>
+                    </tr>
+                    <tr class="body-14_regular">
+                      <td>
+                        <div class="innerTd">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                          >
+                            <mask id="path-1-inside-1_1161_8529" fill="white">
+                              <rect
+                                x="2.87891"
+                                y="3"
+                                width="18.24"
+                                height="15.12"
+                                rx="1"
+                              />
+                            </mask>
+                            <rect
+                              x="2.87891"
+                              y="3"
+                              width="18.24"
+                              height="15.12"
+                              rx="1"
+                              stroke="#9F734C"
+                              stroke-width="3"
+                              stroke-linecap="round"
+                              mask="url(#path-1-inside-1_1161_8529)"
+                            />
+                            <path
+                              d="M13.8594 7.37988H17.4594"
+                              stroke="#A52933"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                            />
+                            <path
+                              d="M5.28125 20.8799L18.6012 20.8799"
+                              stroke="#9F734C"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                            />
+                            <path
+                              d="M13.8008 10.5601H15.9608"
+                              stroke="#A52933"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                            />
+                            <path
+                              d="M8.16667 14V13.2992C7.53268 13.2325 7.01634 13.0262 6.61765 12.6803C6.21895 12.3345 6.01307 11.8703 6 11.2878H7.32353C7.3366 11.5305 7.41503 11.7429 7.55882 11.9249C7.70915 12.1069 7.91176 12.2313 8.16667 12.2981V10.3777C8.10784 10.3595 8.04575 10.3413 7.98039 10.3231C7.92157 10.3049 7.85948 10.2867 7.79412 10.2685C7.26471 10.0986 6.85948 9.88017 6.57843 9.6132C6.30392 9.34623 6.16667 8.99128 6.16667 8.54835C6.16013 8.02655 6.34314 7.60789 6.71569 7.29238C7.08824 6.9708 7.5719 6.78574 8.16667 6.7372V6H8.82353V6.7463C9.41176 6.80091 9.88562 6.99204 10.2451 7.31968C10.6111 7.64126 10.8039 8.05688 10.8235 8.56655H9.48039C9.47386 8.3906 9.41176 8.22981 9.29412 8.08419C9.18301 7.9325 9.02614 7.82632 8.82353 7.76564V9.45848C8.87582 9.47668 8.9281 9.49488 8.98039 9.51308C9.03268 9.52522 9.08497 9.54039 9.13725 9.55859C9.47712 9.6678 9.78758 9.79522 10.0686 9.94084C10.3497 10.0865 10.5752 10.2806 10.7451 10.5233C10.915 10.76 11 11.0664 11 11.4425C11 11.7581 10.915 12.0523 10.7451 12.3254C10.5817 12.5984 10.3366 12.8259 10.0098 13.008C9.68954 13.1839 9.29412 13.284 8.82353 13.3083V14H8.16667ZM7.48039 8.46644C7.48039 8.6606 7.54248 8.81835 7.66667 8.9397C7.79085 9.05499 7.95752 9.1551 8.16667 9.24005V7.72924C7.96405 7.76564 7.79739 7.84755 7.66667 7.97497C7.54248 8.10239 7.48039 8.26621 7.48039 8.46644ZM9.66667 11.5245C9.66667 11.2818 9.58824 11.0906 9.43137 10.9511C9.27451 10.8115 9.0719 10.6932 8.82353 10.5961V12.3254C9.08497 12.289 9.29085 12.201 9.44118 12.0614C9.5915 11.9219 9.66667 11.7429 9.66667 11.5245Z"
+                              fill="#A52933"
+                            />
+                          </svg>
+                           International Wire Transfers
+                        </div>
+                      </td>
+                      <td>USD/EUR/GBP</td>
+                      <td>1,000-200,000</td>
+                      <td>3-5 Working Days</td>
+                      <td >3-5 Working Days</td>
+                    </tr>
+                    <tr class="body-14_regular">
+                      <td>
+                        <div class="innerTd">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                          >
+                            <path
+                              d="M15.46 8.56363L15.6458 7.86383C15.7876 7.33005 15.4698 6.78242 14.936 6.64067L7.81115 4.74863C7.27737 4.60688 6.72974 4.92469 6.58799 5.45847L5.95966 7.82457L5.76034 8.56363"
+                              stroke="#A52933"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                            />
+                            <path
+                              d="M18.3428 8.78056L18.8042 6.95156L19.1225 5.68243C19.2568 5.14674 18.9314 4.60356 18.3957 4.46922L11.2454 2.6761C10.7097 2.54176 10.1665 2.86713 10.0321 3.40283L9.71388 4.67196"
+                              stroke="#A52933"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                            />
+                            <mask id="path-3-inside-1_1161_8537" fill="white">
+                              <rect
+                                x="2.64062"
+                                y="8.04004"
+                                width="18.72"
+                                height="13.44"
+                                rx="1"
+                              />
+                            </mask>
+                            <rect
+                              x="2.64062"
+                              y="8.04004"
+                              width="18.72"
+                              height="13.44"
+                              rx="1"
+                              stroke="#9F734C"
+                              stroke-width="3"
+                              stroke-linecap="round"
+                              mask="url(#path-3-inside-1_1161_8537)"
+                            />
+                            <path
+                              d="M17.8789 12.99H20.6094V16.53H17.8789C16.9016 16.5298 16.1094 15.7369 16.1094 14.7595C16.1096 13.7823 16.9017 12.9902 17.8789 12.99Z"
+                              stroke="#9F734C"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                            />
+                          </svg>
+                           E-wallets
+                        </div>
+                      </td>
+                      <td>USD</td>
+                      <td>50-10,000</td>
+                      <td>Instant (1–15 minutes)</td>
+                      <td >1 Working Day</td>
+                    </tr>
+                    <tr class="body-14_regular">
+                      <td>
+                        <div class="innerTd">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <path d="M19 7.5V3.5H5V7.5" stroke="#9F734C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M21.5 13.5V7.5H2.5V20.5H21.5" stroke="#9F734C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14.5 13.5L12 17H21.5" stroke="#A52933" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M13 10.5H11" stroke="#A52933" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M8 10.5H6" stroke="#A52933" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+                          Credit Card (Visa/Mastercard)
+                        </div>
+                      </td>
+                      <td>USD</td>
+                      <td>50-5,000</td>
+                      <td>Instant</td>
+                      <td >3-7 Working Days</td>
+                    </tr>
+                    
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="funding-way_tableFooter content-14_regular scroll-fade-up">
+            <span class="word44"
+              >*Deposit processing instructions: On business days, the processing time is approximately 1 to 15 minutes. If the deposit is not received after this period, please promptly contact our customer service or send your order number and payment screenshot via email to <a href="https://www.ebc.com/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="96f5e5d6f3f4f5b8f5f9fb">[email&#160;protected]</a> for assistance.</span
+            ><br />
+            <span class="word45"
+              >Withdrawal processing instructions: Withdrawal requests submitted before 11:00 (GMT+3) on business days will be processed the same day. Requests submitted after 11:00 (GMT+3) will be processed on the next business day.</span
+            >
+          </div>
+          <a href="https://client.ebc.com/signup?bid=4m3l31" class="funding-way_btn scroll-fade-up">
+            <div class="primary-default_large word30">Deposit Now</div>
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="container4">
+      <div class="contentBox">
+        <h2 class="word31 scroll-fade-up">Deposit and Withdrawal Conditions</h2>
+        <div class="QA-list">
+          <div class="QA-item">
+            <div class="QA-title word32"> 1. How do I deposit money into my trading account?</div>
+            <div class="QA-content">
+              <p class="QA-li word33">After creating an account, you can access your payment preferences through our User Centre.
+Specific procedures:</p>
+              <p class="QA-li num-li">Step 1: Select the account you’d like to deposit into as the system prompts.
+</p>
+              <p class="QA-li num-li">
+                Step 2: Select the payment method by using the button on the right of the payment method table.
+
+              </p>
+              <p class="QA-li num-li">Step 3: Enter the amount you’d like to deposit into your account.
+</p>
+              <p class="QA-li num-li">
+                Simply log in to your User Centre and click on the green “Deposit” button on the left of the interface.
+              </p>
+              <p class="QA-li num-li">The system may prompt you to enter the currency of the deposit you’d like to use or other options. EBC accounts provide various base currency options, including the most commonly used CNY, USD, GBP, and EUR.
+Please carefully read all of the instructions and terms and conditions. If you agree, make sure to check the box that says “I have read all instructions and agree to the terms and conditions of payment operations."</p>
+            </div>
+          </div>
+          <div class="QA-item">
+            <div class="QA-title word34">2. Why was my UnionPay deposit unsuccessful?</div>
+            <div class="QA-content">
+              <p class="QA-li word35">If you fail to deposit using your debit card, please try again, while checking if:</p>
+              <p class="QA-li num-li">– You have entered your card information correctly.</p>
+              <p class="QA-li num-li">– You are using a valid (not expired) card.</p>
+              <p class="QA-li num-li">– You have sufficient funds on your card.</p>
+              <p class="QA-li num-li">
+                – If there are no issues with the above and you still fail to deposit, your card-issuing bank may not authorise payments from your card.
+In that case, please use another card or any other payment method available in your trading account.
+              </p>
+            </div>
+          </div>
+
+          <div class="QA-item">
+            <div class="QA-title word36">3. How do I withdraw money from my trading account?</div>
+            <div class="QA-content">
+              <p class="QA-li word37">
+                You may submit a withdrawal request at any time. Our Accounts Department processes withdrawal requests every day. Withdrawn funds will be returned to your designated account. If this option is unavailable, the funds will be automatically returned to your User Centre wallet. Please also note:
+                For bank wire withdrawals, please refer to the actual processing times of the respective banks. Processing times may vary between banks. Please contact your bank for further details.
+                For UnionPay withdrawals, requests submitted before 21:30 (GMT+8) on the same day may be credited on the same day. Requests submitted after this time will be processed and credited on the following day.
+                If you submit a withdrawal request while holding open positions, please ensure that your trading account’s margin level remains above 200% after the withdrawal amount is deducted. Otherwise, the platform will be unable to process your withdrawal request.
+              </p>
+            </div>
+          </div>
+          <div class="QA-item">
+            <div class="QA-title word38">4. Does EBC charge any transaction fees?</div>
+            <div class="QA-content">
+              <p class="QA-li word39">EBC does not charge any transaction fees for using our deposit and withdrawal methods. However, some costs may be incurred for payments made to or from certain international banking institutions, which are beyond our control. Additionally, please note that your bank may treat the payment to EBC as a cash advance and may charge you according to their cash advance rules.</p>
+            </div>
+          </div>
+
+          <div class="QA-item">
+            <div class="QA-title word40">5. Can I use someone else's bank card to deposit/withdraw?                                   </div>
+            <div class="QA-content">
+              <p class="QA-li word41">No, EBC does not accept third-party payments. Please ensure that all deposits into your trading account are made from your own account. If the holder of a trading account is part of a joint account, payments from the joint account will be accepted. If we suspect that the funds are provided by a third party, we reserve the right to refund the remitter’s money, freeze your account, and suspend your application until the identity and source of the funds are verified. We reserve the right to freeze your account, and you will not be allowed to withdraw funds until verification is complete. EBC does not accept fund withdrawals to third-party bank accounts. If there is any special situation, please contact us.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+<section class="message-new ">
+  <p class="p1 mobile scroll-fade-up">
+    World's Best<span class='smallStar'>*</span> Broker, empowering your journey to success.     </p>
+  <img class="message-pro scroll-fade-left" src="/ebc-static/image/message/pro.webp" loading="lazy" decoding="async" alt="">
+  <div class="form-box contact-us scroll-fade-right">
+    <p class="p1 pc">
+    World's Best<span class='smallStar'>*</span> Broker, empowering your journey to success.
+       </p>
+    <div class="form-group">
+      <input
+        type="text"
+        class="input-field"
+        id="name"
+        name="name"
+        placeholder="Family Name/Nickname"
+      />
+      <div class="gender-selector">
+        <button
+          type="button"
+          class="gender-btn select-label select-label--active"
+        >
+          Mr
+        </button>
+        <button type="button" class="gender-btn select-label">Mrs</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <input
+        type="email"
+        id="phone-email"
+        name="email"
+        class="input-field"
+        placeholder="Email Address"
+      />
+    </div>
+    <div class="form-group flex">
+      <div class="code-box">
+        <div id="areaDiv" class="input-field">
+          <span id="areaSpan">+1</span>
+          <span class="iconfont icon-navigate-down my-down-icon"></span>
+        </div>
+        <select id="areaCode" class="input-field"></select>
+      </div>
+      <input
+        type="tel"
+        id="phone"
+        name="phone"
+        class="input-field"
+        placeholder="Mobile"
+      />
+    </div>
+    <div class="form-group">
+      <div class="captcha-container">
+        <input
+          id="verify"
+          type="text"
+          class="input-field"
+          placeholder="Verification Code"
+        />
+        <img src="/preview/captcha.svg" title="换一张" class="captcha captcha-img verify_img" style="float: right">
+<input type="hidden" name="_captcha_id" value="">
+      </div>
+    </div>
+    <input id="lang" type="hidden" value="en" />
+    <button type="submit" class="contact-submit" id="contact-submit">
+      Submit
+      <img class="icon-arrow" src="/ebc-static/image/message/arrow.svg" alt="">
+    </button>
+  </div>
+  <footer class="safeTip">
+      *EBC has been honoured as "World's Best Broker" by World Finance (2023–2026) and "Best CFD Provider" by Online Money Awards (2025)  </footer>
+</section>
+<script src="/ebc-static/config/MccCode.js"></script>
+<script>
+  let mccCode = mccCode_en.data;
+  mccCode.sort((a, b) => a.countryName.localeCompare(b.countryName));
+  let mccCode_default_value = "1";
+</script>
+
+
+    
+
+<link rel="stylesheet" href="/ebc-static/css/whatsApp.css" media="print" onload="this.media='all'" />
+<div class="page-footer-wrapper ">
+  <div class="page-footer-navigate-box-bg">
+    <div class="page-footer-navigate-box">
+      <div class="page-footer-logo-box">
+        <div class="page-footer-logo">
+          <a href="/">
+              <img src="/ebc-static/image/navigate/ebcEn.svg" alt="" loading="lazy" decoding="async" width="435" height="72">
+          </a>
+        </div>
+        <div class="page-footer-entry">
+          <a
+            class="page-footer-entry-link"
+            href="https://www.instagram.com/ebcfinancialgroup/"
+            target="_blank"
+            rel="nofollow"
+          >
+            <img src="/ebc-static/image/navigate/ins.svg" alt="" loading="lazy" decoding="async" width="24" height="24">
+          </a>
+
+          <a
+            class="page-footer-entry-link"
+            href="https://www.linkedin.com/company/ebcgroup/"
+            target="_blank"
+            rel="nofollow"
+          >
+            <img src="/ebc-static/image/navigate/link.svg" alt="" loading="lazy" decoding="async" width="24" height="24">
+          </a>
+
+          <a
+            class="page-footer-entry-link"
+            href="https://www.facebook.com/ebc.group/"
+            target="_blank"
+            rel="nofollow"
+          >
+            <img src="/ebc-static/image/navigate/facebook.svg" alt="" loading="lazy" decoding="async" width="24" height="24">
+          </a>
+
+          <a
+            class="page-footer-entry-link"
+            href="https://x.com/EBCGROUP_Global"
+            target="_blank"
+            rel="nofollow"
+          >
+            <img src="/ebc-static/image/navigate/x.svg" alt="" loading="lazy" decoding="async" width="24" height="24">
+          </a>
+          <a
+            class="page-footer-entry-link"
+            href="https://www.youtube.com/channel/UCsW_7BTWzZxGvn99mlfAHXg"
+            target="_blank"
+            rel="nofollow"
+          >
+            <img src="/ebc-static/image/navigate/youtube.svg" alt="" loading="lazy" decoding="async" width="24" height="24">
+          </a>
+        </div>
+      </div>
+      <div class="page-footer-links pc">
+        <div class="page-footer-menu-list">
+          <div class="page-footer-menu-item-top-link">Trading Products</div>
+          <a href="/trading-product/commodity/"> Commodities </a>
+          <a href="/trading-product/forex/"> Forex </a>
+          <a href="/trading-product/index-cfds/"> Indices </a>
+          <a href="/trading-product/share-cfds/"> Stocks </a>
+          <a href="/trading-product/etf/"> ETFs </a>
+          
+
+          
+
+          <div class="page-footer-menu-item-top-link">Trading Tools</div>
+          <a href="/mobile/">EBC App</a>
+          <a href="/mt4-forex-trading-app/">MT4 Download</a>
+          <a href="/MT5/">MT5 Download</a>
+          <a href="/PAMM/">PAMM</a>
+          <a href="/tools/">Analytical Tools & Indicators </a>
+          <a href="/orderflow/">Order Flow Tools</a>
+
+          <a href="/market-analysis">Market Analysis</a>
+        </div>
+        <div class="page-footer-menu-list">
+          <div class="page-footer-menu-item-top-link">Accounts & Conditions</div>
+          <a href="/trading-account/">Trading Accounts</a>
+          <a href="/leverage-margin/">Leverage & Margin</a>
+          <a href="/funding/">Deposits & Withdrawals</a>
+          <a href="/cfd-dividend/">Dividends</a>
+          <a href="/service/">Institutional Services</a>
+          <a href="/technology/">Financial Technology </a>
+        </div>
+        <div class="page-footer-menu-list">
+          <div class="page-footer-menu-item-top-link">EBC Institute</div>
+          
+          <a href="/forex/dictionary/">Trading Dictionary</a>
+          <a href="/forex/forex-trading-learning/">Learning Centre</a>
+          <a href="/forex/expert/">Market Legends</a>
+          <div class="page-footer-menu-item-top-link">Market Research</div>
+          <a href="/forex/forex-news-today/">Global Focus</a>
+          <a href="/forex/forex-research-reports/">Research Reports</a>
+          <a href="/forex/forex-market-bulletin/">Market Journal</a>
+        </div>
+        <div class="page-footer-menu-list">
+          <div class="page-footer-menu-item-top-link">About EBC</div>
+          <a href="/about-us/">WHY EBC</a>
+          <a href="/about-us/awards/">Awards and Honours</a>
+          <a href="/LegalDocumen/">Legal Documents</a>
+          <a href="/ESG">Sustainability & Impact</a>
+          <a href="/forex/ebc-official/">EBC News</a>
+          <a class="footerEbcNoticeA" href="/forex/ebc-notice/">Announcements</a>
+          
+          <a href="/official-verification">Official Channel Verification</a>
+          
+          <div class="page-footer-menu-item-top-link">Partners</div>
+          <a href="/FCB">FC Barcelona </a>
+          <a href="/partners/oxford/">University of Oxford</a>
+          <a href="/partners">Partner Programme</a>
+        </div>
+        <div class="page-footer-menu-list">
+          <div class="page-footer-menu-item-top-link">EBC Activities</div>
+          
+          <a href="/activityList/creator-incentives">Creator Incentive Programme</a>
+          <a href="https://www.ebc.com/pay">Enjoy Monthly Payouts</a>
+          <a href="/no1">Best Trading</a>
+          
+          <a href="/activityList">More Activities</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer-intro-bg">
+    <div class="page-footer-intro-bg">
+    <div class="page-footer-intro">
+      <p>
+        <span class="page-footer-intro-blod">
+          EBC Financial Group is a co-brand shared by a group of entities
+          including:<br />
+        </span>
+
+        EBC Financial Group (SVG) LLC is authorised by the St. Vincent and the
+        Grenadines Financial Services Authority (SVGFSA), and the company
+        registration number is 353 LLC 2020, with registered address at Euro
+        House, Richmond Hill Road, Kingstown, VC0100, St. Vincent and the
+        Grenadines.
+      </p>
+      <p>
+        <span class="page-footer-intro-blod"
+          >Other Relevant Entities<br
+        /></span>
+        EBC Financial Group (UK) Limited is authorised and regulated by the Financial Conduct Authority. Reference No.: 927552. Website: <a
+          target="_blank"
+          href="https://www.ebcfin.co.uk/"
+          rel="nofollow"
+          >www.ebcfin.co.uk</a
+        >
+        <br />
+        <p style="margin-top: 0;margin-bottom: 11px;">
+          <span> Business Address: </span>
+          The Leadenhall Building, 122 Leadenhall Street, London, United Kingdom, EC3V 4AB. Email Address: <a href="https://www.ebc.com/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="6f0c1c2f0a0d0c410c0002">[email&#160;protected]</a>. Telephone: +44 207 786 3550
+        </p>
+        EBC Financial Group (Cayman) Limited is licensed and regulated by the Cayman Islands Monetary Authority (Reference No.: 2038223). Website: 
+        <a target="_blank" href="https://www.ebcgroup.ky/" rel="nofollow">
+          www.ebcgroup.ky</a
+        >
+        <br>
+        EBC Financial Group SA (Pty) Ltd is authorised by the Financial Sector Conduct Authority (FSCA) in South Africa as a Financial Service Provider (FSP) with authorisation number 51541. EBC Financial Group SA (Pty) Ltd, Company Reg. No. 2020/665886/07 with registered address EBC FINANCIAL GROUP SA Pty LTD 18 CAVENDISH ROAD, CLAREMONT CAPE TOWN Western Cape 7708.
+        <br />
+        EBC Financial (MU) Limited is licensed and regulated by the Financial Services Commission, Mauritius (Reference No.: GB24203273) with registered address at 3rd Floor, Standard Chartered Tower, Cybercity, Ebene, 72201, Republic of Mauritius. Website for this entity is maintained separately.
+        <br />
+        EBC Financial Group (Comoros) Limited is authorised by The Autonomous Island of Anjouan, Union of Comoros Offshore Finance Authority with Reference No. L 15637/EFGC, with registered office address at Hamchako, Mutsamudu, Autonomous Island of Anjouan, Union of Comoros.
+        <br />
+        EBC Financial Group (Australia) Pty Ltd (ACN: 619 073 237) is authorised and regulated by the Australian Securities and Investments Commission (Reference No.: 500991). EBC Financial Group (Australia) Pty Ltd is a related entity of EBC Financial Group (SVG) LLC. The two entities are managed separately. The financial products and services offered on this website are NOT provided by the Australian entity and no recourse against the Australian entity is available.
+        <br />
+        EBC Group (Cyprus) Ltd facilitates payment services to the licensed and regulated entities within the EBC Financial Group structure, registered under the Companies Law of Republic of Cyprus with number HE 449205, registered office address at 101 Gladstonos, Agathangelou Business Centre, 3032 Limassol, Cyprus.
+      </p>
+      
+      <p>
+        <span class="page-footer-intro-blod">Regional Restrictions:</span>
+        EBC does not provide services to residents of the following regions: Afghanistan, Belarus, Myanmar, Canada, Central African Republic, Republic of the Congo, Cuba, Democratic Republic of the Congo, Eritrea, Haiti, Iran, Iraq, Lebanon, Libya, Malaysia, Mali, North Korea (Democratic People's Republic of Korea), Russia, Somalia, Sudan, South Sudan, Syria, Ukraine (including the Crimea, Donetsk and Luhansk regions), Spain, the United States and Yemen. To learn more, please refer to our FAQs.
+        <br />
+        Any Spanish or Portuguese content on this website is for general informational purposes only and is not directed at, or intended for distribution to, any country or region where such distribution or use would contravene local laws or regulatory requirements. For more information, please refer to our <a target="_blank" href="https://support.ebchelp.com/hc/en-001" rel="nofollow">FAQs</a>.
+      </p>
+      <p>
+        <span class="page-footer-intro-blod">EBC does not provide services to the residents of Spain. The content on this website does not constitute an offer or solicitation to any person residing in Spain.</span>
+      </p>
+      <p>
+        <span class="page-footer-intro-blod">Compliance Disclosure:</span> The
+        website can be accessed globally and is not specific to any entity. Your
+        actual rights and obligations will be determined based on the entity and
+        jurisdiction under which you choose to be regulated. There may be local laws and
+        regulations which prohibit or limit your rights to access, download,
+        distribute, disseminate, share or otherwise use any or all of the
+        documents and information published on this website.
+      </p>
+      <p>
+        <span class="page-footer-intro-blod">Risk Warning: </span>
+        Contracts for Difference (CFDs) are complex financial instruments and
+        come with a high risk of losing money rapidly due to leverage. Trade on
+        margin carries a high level of risk and may not be suitable for all
+        investors. Before deciding to trade Forex and CFDs, you should carefully
+        consider your trading objectives, level of experience and risk appetite.
+        The possibility exists that you could sustain a loss of some or all of
+        your initial trading capital. We recommend that you seek independent
+        advice and ensure you fully understand the risks involved before making
+        any investment decision. Please read the relevant risk disclosure
+        statements carefully before trading.
+      </p>
+    </div>
+  </div>
+  </div>
+  <div class="page-footer-bottom-box-bg">
+    <div class="page-footer-bottom-box">
+      <div class="page-footer-bottom">
+        <div>© 2026, <a href="/">EBC</a> Financial Group (SVG) LLC. All Rights Reserved.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script src="/ebc-static/js/whatsApp.js" defer></script>
+
+<style>
+    @media (max-width: 996px) {
+        .navigate-wrapper{
+            z-index: 999 !important;
+        }
+        #embeddedMessagingFrame{
+            font-size: 16px !important;
+        }
+    }
+</style>
+
+
+        <script src="/static/dist/funding_96a05c63.min.js" defer></script>
+
+</body>
+  <style>
+    @media (min-width: 996px) {
+      .funding-way_table table tr:nth-child(2) td:last-child,
+      .funding-way_table table tr:nth-child(3) td:last-child{
+      font-size: 16rem;
+    font-weight: 500;
+    border-top: 1px solid rgba(0, 0, 0, 0.12);
+    }
+    }
+    
+  </style>
+</html>

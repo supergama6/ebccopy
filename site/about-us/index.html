@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="en" data-fitter data-theme="light" data-about-us-locale="en">
+  <head>
+<link rel="stylesheet" href="/preview/site.css">
+<script src="/preview/site.js"></script>
+
+    <title>EBC Official Website | EBC Company Profile | EBC Financial Group</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta property="og:image" content="https://www.ebc.com/ebc-static/image/common/logo.jpg?t=20260626">
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="alternate" hreflang="en" href="https://www.ebc.com/about-us/" />
+    <link
+      rel="alternate"
+      hreflang="zh-Hans"
+      href="https://www.ebc.com/zh-cn/about-us/"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh-Hant"
+      href="https://www.ebc.com/zh/about-us/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://www.ebc.com/jp/about-us/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ko"
+      href="https://www.ebc.com/kr/about-us/"
+    />
+    <link
+      rel="alternate"
+      hreflang="th"
+      href="https://www.ebc.com/th/about-us/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ug"
+      href="https://www.ebc.com/ug/about-us/"
+    />
+    <link
+      rel="alternate"
+      hreflang="id"
+      href="https://www.ebc.com/id/about-us/"
+    />
+    <link
+      rel="alternate"
+      hreflang="vi"
+      href="https://www.ebc.com/vi/about-us/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pt"
+      href="https://www.ebc.com/pt/about-us/"
+    />
+    <link
+      rel="alternate"
+      hreflang="es"
+      href="https://www.ebc.com/es/about-us/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ru"
+      href="https://www.ebc.com/ru/about-us/"
+    />
+    <link
+      rel="alternate"
+      hreflang="hi"
+      href="https://www.ebc.com/hi/about-us/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ar"
+      href="https://www.ebc.com/ar/about-us/"
+    />
+    <link
+      rel="alternate"
+      hreflang="mn"
+      href="https://www.ebc.com/mn/about-us/"
+    />
+    <link
+      rel="alternate"
+      hreflang="uz"
+      href="https://www.ebc.com/uz/about-us/"
+    />
+    <link
+      rel="alternate"
+      hreflang="kk"
+      href="https://www.ebc.com/kk/about-us/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://www.ebc.com/about-us/"
+    />
+    <meta
+      name="description"
+      content="Founded in London, a leading international financial centre, EBC Financial Group has a core team drawn from major brokerages, investment banks and exchanges. Dedicated to serving a diverse range of clients worldwide, EBC delivers high-quality liquidity through its execution model and builds on its platform strengths, so you can trade securely and with peace of mind in the world's most popular and liquid financial markets."
+    />
+    <link rel="icon" type="image/png" href="/favicon.png">
+        
+    
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-MP0ZDY4KMN');
+    </script>
+    
+    <link rel="canonical" href="https://www.ebc.com/about-us/">
+    
+	<style>#navbarDropdown4{color: #AF8147;}</style>
+
+    <link rel="stylesheet" href="/ebc-static/css/swiper-bundle.min.css" data-nomerge />
+    <link rel="stylesheet" href="/ebc-static/css/about-us-page.css" data-nomerge />
+
+
+
+    <link rel="stylesheet" href="/static/dist/about-us_f268065e.min.css">
+
+<script data-ebc-attr>(function () {
+  'use strict';
+
+  var COOKIE = 'ebc_attr';
+  var TTL = 86400; // 秒
+  var BID_RE = /^[\w-]{1,64}$/;
+  var UTM_KEY_RE = /^utm_[a-z0-9_]{1,30}$/i;
+  var UTM_MAX_KEYS = 10;
+  var UTM_MAX_LEN = 200;
+  var HOST_HINT = 'client.'; // 快速过滤
+  var TARGET_HOST = /^client\.(?!.*ebccrm\.)[a-z0-9.-]+$/i; // CRM 域名（含镜像站），排除合作方 ebccrm
+  var TARGET_PATH = /^\/(signup|signin)\/?$/;
+  var LANDING_PATH = /^\/signup-c\/?$/;
+
+  function now() {
+    return Math.floor(Date.now() / 1000);
+  }
+
+  function hasKeys(o) {
+    for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) return true;
+    return false;
+  }
+
+  // 从查询串中取 utm_* 参数（带数量、长度限制）
+  function pickUtm(search) {
+    var out = {};
+    var n = 0;
+    try {
+      new URLSearchParams(search).forEach(function (v, k) {
+        if (n >= UTM_MAX_KEYS || !UTM_KEY_RE.test(k) || v === '' || v.length > UTM_MAX_LEN) return;
+        if (!Object.prototype.hasOwnProperty.call(out, k)) n++;
+        out[k] = v;
+      });
+    } catch (e) {}
+    return out;
+  }
+
+  function utmToQuery(utm) {
+    var p = new URLSearchParams();
+    for (var k in utm) if (Object.prototype.hasOwnProperty.call(utm, k)) p.set(k, utm[k]);
+    return p.toString();
+  }
+
+  function readRecord() {
+    var m = document.cookie.match(new RegExp('(?:^|;\\s*)' + COOKIE + '=([^;]*)'));
+    if (!m) return null;
+    // 格式：ad.<bid>.<ts>[.<utm 查询串>] 或 o..<ts>
+    var raw;
+    try {
+      raw = decodeURIComponent(m[1]);
+    } catch (e) {
+      return null;
+    }
+    var p = raw.match(/^(ad|o)\.([\w-]*)\.(\d+)(?:\.(.*))?$/);
+    if (!p) return null;
+    var ts = parseInt(p[3], 10);
+    if (!ts || now() - ts >= TTL || ts > now() + 60) return null;
+    if (p[1] === 'ad' && BID_RE.test(p[2])) return { type: 'ad', bid: p[2], ts: ts, utm: pickUtm(p[4] || '') };
+    if (p[1] === 'o') return { type: 'o', bid: '', ts: ts, utm: {} };
+    return null;
+  }
+
+  function writeRecord(rec) {
+    // 写到主域（www.ebc.com → .ebc.com，www.ebc.site → .ebc.site），本地/IP 不设 domain
+    var host = location.hostname;
+    var labels = host.split('.');
+    var isIp = /^[\d.]+$/.test(host) || host.indexOf(':') !== -1;
+    var domain = !isIp && labels.length >= 2 ? '; domain=.' + labels.slice(-2).join('.') : '';
+    var secure = location.protocol === 'https:' ? '; secure' : '';
+    var value = rec.type + '.' + rec.bid + '.' + rec.ts;
+    var q = utmToQuery(rec.utm);
+    if (q) value += '.' + q;
+    document.cookie =
+      COOKIE + '=' + encodeURIComponent(value) + '; max-age=' + TTL + '; path=/' + domain + '; samesite=lax' + secure;
+  }
+
+  function urlBid() {
+    var m = location.search.match(/[?&]bid=([^&#]*)/);
+    if (!m) return '';
+    var v;
+    try {
+      v = decodeURIComponent(m[1].replace(/\+/g, ' '));
+    } catch (e) {
+      return '';
+    }
+    return BID_RE.test(v) ? v : '';
+  }
+
+  var pageUtm = pickUtm(location.search);
+  var rec = readRecord();
+  if (!rec) {
+    var b = urlBid();
+    rec = b ? { type: 'ad', bid: b, ts: now(), utm: pageUtm } : { type: 'o', bid: '', ts: now(), utm: {} };
+    try {
+      writeRecord(rec);
+    } catch (e) {}
+  }
+
+  // /signup、/signin：投放用户用记录的 bid + utm
+  var adParams = null;
+  if (rec.type === 'ad') {
+    adParams = { bid: rec.bid };
+    for (var k in rec.utm) if (Object.prototype.hasOwnProperty.call(rec.utm, k)) adParams[k] = rec.utm[k];
+  }
+  // /signup-c（落地页自己的注册链接）：只补当前 URL 的 utm
+  var landingParams = hasKeys(pageUtm) ? pageUtm : null;
+
+  // 自然流量且当前 URL 无 utm：什么都不做
+  if (!adParams && !landingParams) return;
+
+  function rewrite(url) {
+    if (!url || typeof url !== 'string' || url.indexOf(HOST_HINT) === -1) return url;
+    var u;
+    try {
+      u = new URL(url, location.href);
+    } catch (e) {
+      return url;
+    }
+    if (!TARGET_HOST.test(u.hostname)) return url;
+    var params = TARGET_PATH.test(u.pathname) ? adParams : LANDING_PATH.test(u.pathname) ? landingParams : null;
+    if (!params) return url;
+    var changed = false;
+    for (var key in params) {
+      if (Object.prototype.hasOwnProperty.call(params, key) && u.searchParams.get(key) !== params[key]) {
+        u.searchParams.set(key, params[key]);
+        changed = true;
+      }
+    }
+    return changed ? u.toString() : url;
+  }
+
+  function fixAnchor(a) {
+    var href = a.getAttribute('href');
+    var next = rewrite(href);
+    if (next !== href) a.setAttribute('href', next);
+  }
+
+  function fixAll() {
+    var list = document.querySelectorAll('a[href*="' + HOST_HINT + '"]');
+    for (var i = 0; i < list.length; i++) fixAnchor(list[i]);
+  }
+
+  function onPointer(e) {
+    var el = e.target;
+    while (el && el.nodeType === 1 && el.tagName !== 'A') el = el.parentNode;
+    if (el && el.tagName === 'A' && el.hasAttribute('href')) fixAnchor(el);
+  }
+
+  // 动态渲染（Vue 等）的链接：点击/中键/右键复制前兜底改写
+  ['mousedown', 'touchstart', 'click', 'auxclick', 'contextmenu', 'keydown'].forEach(function (type) {
+    document.addEventListener(type, onPointer, { capture: true, passive: true });
+  });
+
+  // 通过 JS 打开注册页的情况（仅投放用户，避免无谓改动原生 window.open）
+  var rawOpen = window.open;
+  if (adParams && typeof rawOpen === 'function') {
+    window.open = function (url) {
+      var args = Array.prototype.slice.call(arguments);
+      args[0] = rewrite(url);
+      return rawOpen.apply(window, args);
+    };
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', fixAll);
+  } else {
+    fixAll();
+  }
+  window.addEventListener('load', fixAll);
+})();</script></head>
+
+  <body>
+    <div class="en-style">
+      
+
+<link
+  rel="preload"
+  as="style"
+  href="/vendor-assets/google-fonts/0ab488107835e.css"
+  
+/>
+<link
+  href="/vendor-assets/google-fonts/0ab488107835e.css"
+  rel="stylesheet"
+  media="print"
+  onload="this.media='all'"
+/>
+<style>
+  body {
+    font-family: "Inter", "Noto Sans SC", "Noto Sans", sans-serif;
+  }
+</style>
+<link rel="stylesheet" href="/ebc-static/css/headerFooter.css" />
+<div id="navigateHoverBg" class="pc"></div>
+<div class="mobileLangList langList mobile">
+  
+  <a href="https://www.ebc.com/th/about-us/" class="lang body-14_regular">ภาษาไทย</a>
+  <a href="https://www.ebc.com/es/about-us/" class="lang body-14_regular">Español</a>
+  <a href="https://www.ebc.com/pt/about-us/" class="lang body-14_regular">Português</a>
+  <a href="https://www.ebc.com/kr/about-us/" class="lang body-14_regular">한국어</a>
+  <a href="https://www.ebc.com/zh-cn/about-us/" class="lang body-14_regular">简体中文</a>
+  <a href="https://www.ebc.com/zh/about-us/" class="lang body-14_regular">繁體中文</a>
+  <a href="https://www.ebc.com/jp/about-us/" class="lang body-14_regular">日本語</a>
+  <a href="https://www.ebc.com/vi/about-us/" class="lang body-14_regular">Tiếng Việt</a>
+  <a href="https://www.ebc.com/id/about-us/" class="lang body-14_regular">Bahasa Indonesia</a>
+  <a href="https://www.ebc.com/mn/about-us/" class="lang body-14_regular">Монгол</a>
+  <a href="https://www.ebc.com/ug/about-us/" class="lang body-14_regular">ئۇيغۇر تىلى</a>
+  <a href="https://www.ebc.com/ar/about-us/" class="lang body-14_regular">العربية</a>
+  <a href="https://www.ebc.com/ru/about-us/" class="lang body-14_regular">Русский</a>
+  <a href="https://www.ebc.com/hi/about-us/" class="lang body-14_regular">हिन्दी</a>
+    <a href="https://www.ebc.com/uz/about-us/" class="lang body-14_regular">O‘zbekcha</a>
+  <a href="https://www.ebc.com/kk/about-us/" class="lang body-14_regular">Қазақша</a>
+  </div>
+<div id="page-navigate" class="en navigate-wrapper cn-font-family">
+  <div class="navigate-box box-border flex justify-between items-center">
+    <div class="navigate-logo">
+      <a href="/">
+        <img
+          class="navigate-logo-img"
+          src="/ebc-static/image/navigate/ebcEn.svg"
+          alt=""
+        />
+        <img
+          class="navigate-logo-img navigate-logo-img-w"
+          src="/ebc-static/image/navigate/ebcEnW.svg"
+          alt=""
+        />
+      </a>
+      <div class="language showLanguage mobile" id="langSelectorM">
+        <div class="flex items-center langWord">
+          <span class="md-footnote-regular_12">English</span>
+        </div>
+      </div>
+      <a id="menu" href="javascript:;"
+        ><span class="iconfont icon-navigate-menu mobile"></span
+      ></a>
+    </div>
+    <div id="linkBox" class="navigate-links navigate-link-box-close">
+      <div id="linkList" class="navigate-menu-list">
+        <div class="navigate-menu-item">
+          <div class="navigate-menu-item-top">
+            <a
+              class="navigate-menu-item-top-link body-14_medium word1"
+              href="javascript:;"
+              >Trading<span class="iconfont icon-a-down"></span
+            ></a>
+          </div>
+          <div class="navigate-menu-item-content">
+            <div class="navigate-menu-item-content-box">
+              <div
+                class="navigate-menu-item-content-label cn-font-family-title word1"
+              >
+                Trading
+              </div>
+              <div class="navigate-menu-item-content-value">
+                <div
+                  class="navigate-menu-item-content-value-label body-14_regular md-footnote-regular_12 word2"
+                >
+                  Trading Products
+                </div>
+                <a
+                  class="body-16_regular word4"
+                  href="/trading-product/commodity/"
+                  >Commodities</a
+                >
+                <a class="body-16_regular word3" href="/trading-product/forex/"
+                  >Forex</a
+                >
+                <a
+                  class="body-16_regular word5"
+                  href="/trading-product/index-cfds/"
+                  >Indices</a
+                >
+                <a
+                  class="body-16_regular word6"
+                  href="/trading-product/share-cfds/"
+                  >Stocks  <svg style="display:inline-block; transform: translateY(1.3px);" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13.1047 9.45026C11.3673 5.64572 12.4881 4.42487 12.4994 4.41256C12.519 4.39286 12.5216 4.36162 12.5066 4.33687C12.4906 4.31354 12.4611 4.30489 12.4346 4.31576C12.4095 4.32524 9.99138 5.34385 10.2957 7.60173C9.63182 6.99964 6.53377 3.90628 8.42908 0.270506C8.44074 0.247225 8.43712 0.219564 8.4196 0.201384C8.40283 0.182501 8.37555 0.176713 8.35339 0.186163C8.31231 0.202871 7.34554 0.621084 6.57547 1.6768C5.86476 2.64829 5.2034 4.36733 6.09372 7.02783C6.41769 8.28011 5.80688 9.29439 5.47972 9.72491C5.56008 9.42823 5.66149 8.92509 5.64471 8.34765C5.61854 7.50264 5.31671 6.33494 4.02821 5.58015C4.00856 5.56858 3.9828 5.56917 3.96349 5.58305C3.94395 5.5991 3.93515 5.62228 3.94094 5.64635C3.94535 5.66888 4.42741 7.89185 3.58179 8.92003C2.85169 9.80783 2.13687 11.3522 2.52374 12.7826C2.84842 13.9788 3.8617 14.8927 5.53634 15.4963C5.96614 15.6294 6.37662 15.7313 6.831 15.817C6.86007 15.8236 6.88952 15.8055 6.89825 15.777C6.90698 15.7465 6.89316 15.7152 6.86589 15.7022C6.00565 15.3255 5.11854 14.5401 5.77773 12.9455C6.40561 11.5704 6.29325 10.8622 6.16708 10.5583C6.49174 10.7429 7.13633 11.2229 6.97525 12.0656C6.97124 12.0897 6.98176 12.1158 7.00355 12.1281C7.02538 12.142 7.05194 12.1405 7.07154 12.1237C7.09197 12.1078 9.02986 10.4966 8.1489 8.52222C8.58293 8.7753 9.73372 9.65952 9.05528 11.6911C8.82905 12.5637 9.44457 13.192 9.47034 13.2189C9.49078 13.2385 9.52167 13.2422 9.5453 13.2262C9.56817 13.2116 9.57763 13.1811 9.56786 13.1542C9.54791 13.0996 9.08865 11.8496 10.0849 11.1589C10.0318 11.4803 9.94853 12.2736 10.3052 12.7063C10.6247 13.0968 10.9346 13.7352 10.84 14.3592C10.7735 14.7976 10.5172 15.1685 10.0744 15.4579C10.0489 15.4761 10.0398 15.5074 10.0529 15.535C10.0653 15.5626 10.0969 15.575 10.1252 15.5662C11.2188 15.2004 12.6528 14.474 13.2774 13.0888C13.7395 12.0687 13.6814 10.8449 13.1047 9.45026Z" fill="#A52933"></path></svg></a
+                >
+                <a class="body-16_regular word7" href="/trading-product/etf/"
+                  >ETFs <svg style="display:inline-block; transform: translateY(1.3px);" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13.1047 9.45026C11.3673 5.64572 12.4881 4.42487 12.4994 4.41256C12.519 4.39286 12.5216 4.36162 12.5066 4.33687C12.4906 4.31354 12.4611 4.30489 12.4346 4.31576C12.4095 4.32524 9.99138 5.34385 10.2957 7.60173C9.63182 6.99964 6.53377 3.90628 8.42908 0.270506C8.44074 0.247225 8.43712 0.219564 8.4196 0.201384C8.40283 0.182501 8.37555 0.176713 8.35339 0.186163C8.31231 0.202871 7.34554 0.621084 6.57547 1.6768C5.86476 2.64829 5.2034 4.36733 6.09372 7.02783C6.41769 8.28011 5.80688 9.29439 5.47972 9.72491C5.56008 9.42823 5.66149 8.92509 5.64471 8.34765C5.61854 7.50264 5.31671 6.33494 4.02821 5.58015C4.00856 5.56858 3.9828 5.56917 3.96349 5.58305C3.94395 5.5991 3.93515 5.62228 3.94094 5.64635C3.94535 5.66888 4.42741 7.89185 3.58179 8.92003C2.85169 9.80783 2.13687 11.3522 2.52374 12.7826C2.84842 13.9788 3.8617 14.8927 5.53634 15.4963C5.96614 15.6294 6.37662 15.7313 6.831 15.817C6.86007 15.8236 6.88952 15.8055 6.89825 15.777C6.90698 15.7465 6.89316 15.7152 6.86589 15.7022C6.00565 15.3255 5.11854 14.5401 5.77773 12.9455C6.40561 11.5704 6.29325 10.8622 6.16708 10.5583C6.49174 10.7429 7.13633 11.2229 6.97525 12.0656C6.97124 12.0897 6.98176 12.1158 7.00355 12.1281C7.02538 12.142 7.05194 12.1405 7.07154 12.1237C7.09197 12.1078 9.02986 10.4966 8.1489 8.52222C8.58293 8.7753 9.73372 9.65952 9.05528 11.6911C8.82905 12.5637 9.44457 13.192 9.47034 13.2189C9.49078 13.2385 9.52167 13.2422 9.5453 13.2262C9.56817 13.2116 9.57763 13.1811 9.56786 13.1542C9.54791 13.0996 9.08865 11.8496 10.0849 11.1589C10.0318 11.4803 9.94853 12.2736 10.3052 12.7063C10.6247 13.0968 10.9346 13.7352 10.84 14.3592C10.7735 14.7976 10.5172 15.1685 10.0744 15.4579C10.0489 15.4761 10.0398 15.5074 10.0529 15.535C10.0653 15.5626 10.0969 15.575 10.1252 15.5662C11.2188 15.2004 12.6528 14.474 13.2774 13.0888C13.7395 12.0687 13.6814 10.8449 13.1047 9.45026Z" fill="#A52933"></path></svg></a
+                >
+                
+                
+              </div>
+              <div class="navigate-menu-item-content-value">
+                <div
+                  class="navigate-menu-item-content-value-label body-14_regular md-footnote-regular_12 word8"
+                >
+                  Accounts & Conditions
+                </div>
+                <a class="body-16_regular word9" href="/trading-account/"
+                  >Trading Accounts</a
+                >
+                <a class="body-16_regular word10" href="/leverage-margin/"
+                  >Leverage & Margin</a
+                >
+                <a class="body-16_regular word11" href="/funding/"
+                  >Deposits & Withdrawals</a
+                >
+                <a class="body-16_regular word12" href="/cfd-dividend/"
+                  >Dividends</a
+                >
+                <a class="body-16_regular word13" href="/service/"
+                  >Institutional Services</a
+                >
+                <a class="body-16_regular word14" href="/technology/"
+                  >Financial Technology
+                </a>
+              </div>
+
+              <div class="navigate-menu-item-content-value">
+                <div
+                  class="navigate-menu-item-content-value-label body-14_regular md-footnote-regular_12 word15"
+                >
+                  Trading Tools
+                </div>
+                <a class="body-16_regular word16" href="/mobile/">EBC App</a>
+
+                <a class="body-16_regular word16" href="/mt4-forex-trading-app/">MT4 Download</a>
+                <a class="body-16_regular word17" href="/MT5/">MT5 Download</a>
+                <a class="body-16_regular word19" href="/PAMM/">PAMM</a>
+                <a class="body-16_regular word18" href="/tools/"
+                  >Analytical Tools & Indicators
+                </a>
+                <a class="body-16_regular word18" href="/orderflow/"
+                  >Order Flow Tools</a
+                >
+                <a class="body-16_regular word20" href="/market-analysis"
+                  >Market Analysis</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="navigate-menu-item">
+          <div class="navigate-menu-item-top">
+            <a
+              class="navigate-menu-item-top-link body-14_medium word21"
+              href="/forex/"
+              >Academy</a
+            >
+          </div>
+        </div>
+        <div class="navigate-menu-item">
+          <div class="navigate-menu-item-top">
+            <a
+              class="navigate-menu-item-top-link body-14_medium word29"
+              href="javascript:;"
+              >About EBC<span class="iconfont icon-a-down"></span
+            ></a>
+          </div>
+          <div class="navigate-menu-item-content">
+            <div class="navigate-menu-item-content-box">
+              <div
+                class="navigate-menu-item-content-label cn-font-family-title word29"
+              >
+                About EBC
+              </div>
+              <div class="navigate-menu-item-content-value">
+                <div
+                  class="navigate-menu-item-content-value-label body-14_regular md-footnote-regular_12 word29"
+                >
+                  About EBC
+                </div>
+                <a class="body-16_regular word30" href="/about-us/">WHY EBC</a>
+                <a class="body-16_regular" href="/careers">Join Us</a>
+                <a class="body-16_regular word30" href="/about-us/awards/">Awards and Honours</a>
+                <a class="body-16_regular word31" href="/ESG"
+                  >Sustainability & Impact</a
+                >
+                <a class="body-16_regular word32" href="/forex/ebc-official/"
+                  >EBC News</a
+                >
+                <a
+                  class="body-16_regular word32 ebcNoticeA"
+                  href="/forex/ebc-notice/"
+                  >Announcements</a
+                >
+              </div>
+
+              <div class="navigate-menu-item-content-value">
+                <div
+                  class="navigate-menu-item-content-value-label body-14_regular md-footnote-regular_12 word35"
+                >
+                  Partners
+                </div>
+                <a class="body-16_regular word36" href="/FCB">FC Barcelona</a>
+                <a class="body-16_regular word37" href="/partners/oxford/"
+                  >University of Oxford</a
+                >
+                <a class="body-16_regular word38" href="/partners"
+                  >Partner Programme</a
+                >
+              </div>
+              <div class="navigate-menu-item-content-value pc">
+                <div
+                  class="navigate-menu-item-content-value-label body-14_regular md-footnote-regular_12 word35 ebchelpafter"
+                >
+                  Customer Service
+                </div>
+                
+                <a class="body-16_regular word34" href="/official-verification"
+                  >Official Channel Verification</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="navigate-menu-item">
+          <div class="navigate-menu-item-top">
+            <a
+              class="navigate-menu-item-top-link body-14_medium word22"
+              href="/activityList"
+              >Activities</a
+            >
+          </div>
+        </div>
+
+        <div class="navigate-menu-item">
+          <div class="navigate-menu-item-top">
+            <a
+              class="navigate-menu-item-top-link body-14_medium word39"
+              href="/copytrading/"
+              >Copy Trading</a
+            >
+          </div>
+        </div>
+        <div class="navigate-menu-item mobile">
+          <div class="navigate-menu-item-top ebchelpinner">
+            
+          </div>
+        </div>
+        <div class="navigate-menu-item mobile">
+          <div class="navigate-menu-item-top">
+            <a
+              class="navigate-menu-item-top-link body-14_medium word39"
+              href="/official-verification"
+              >Official Channel Verification</a
+            >
+          </div>
+        </div>
+      </div>
+      <div class="navigate-entry">
+        <div class="navigate-entry-link flex items-center">
+          <a href="/FCA/" class="secondary-default_medium word40">FCA Intro</a>
+          <a
+            href="https://client.ebc.com/signup?bid=4m3l31"
+            rel="nofollow"
+            target="_blank"
+            class="primary-default_medium box-border word41"
+          >
+            Register
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g clip-path="url(#clip0_27318_6070)">
+                <path
+                  d="M11.8333 9.66666C11.8333 9.94281 11.6094 10.1667 11.3333 10.1667C11.0571 10.1667 10.8333 9.94281 10.8333 9.66666V5.8737L3.68679 13.0202C3.49153 13.2154 3.17502 13.2154 2.97976 13.0202C2.7845 12.8249 2.7845 12.5084 2.97976 12.3131L10.1262 5.16666H6.33328C6.05713 5.16666 5.83328 4.94281 5.83328 4.66666C5.83328 4.39052 6.05713 4.16666 6.33328 4.16666H11.3333C11.6094 4.16666 11.8333 4.39052 11.8333 4.66666V9.66666Z"
+                  fill="#A52933"
+                />
+              </g>
+              <defs>
+                <clipPath id="clip0_27318_6070">
+                  <rect width="16" height="16" fill="white" />
+                </clipPath>
+              </defs>
+            </svg>
+          </a>
+          <a
+            href="https://client.ebc.com/signin?bid=4m3l31"
+            rel="nofollow"
+            target="_blank"
+            class="nav-link body-14_medium box-border word42"
+            >Login</a
+          >
+        </div>
+        <div
+          class="language cursor-pointer flex flex-col justify-start pc"
+          id="langSelector"
+        >
+          <div class="flex items-center">
+            <span class="body-14_regular">English</span>
+            <img src="/ebc-static/image/navigate/openListIcon.svg" alt="" />
+          </div>
+           <div class="langList">
+            
+            <a href="https://www.ebc.com/th/about-us/" class="lang body-14_medium">ภาษาไทย</a>
+             <a href="https://www.ebc.com/es/about-us/" class="lang body-14_medium">Español</a>
+            <a href="https://www.ebc.com/pt/about-us/" class="lang body-14_medium">Português</a>
+            <a href="https://www.ebc.com/kr/about-us/" class="lang body-14_medium">한국어</a>
+            <a href="https://www.ebc.com/zh-cn/about-us/" class="lang body-14_regular">简体中文</a>
+            <a href="https://www.ebc.com/zh/about-us/" class="lang body-14_medium">繁體中文</a>
+            <a href="https://www.ebc.com/jp/about-us/" class="lang body-14_medium">日本語</a>
+            <a href="https://www.ebc.com/vi/about-us/" class="lang body-14_medium">Tiếng Việt</a>
+            <a href="https://www.ebc.com/id/about-us/" class="lang body-14_medium">Bahasa Indonesia</a>
+            <a href="https://www.ebc.com/mn/about-us/" class="lang body-14_medium">Монгол</a>
+            <a href="https://www.ebc.com/ug/about-us/" class="lang body-14_medium">ئۇيغۇر تىلى</a>
+            <a href="https://www.ebc.com/ar/about-us/" class="lang body-14_medium">العربية</a>
+            <a href="https://www.ebc.com/ru/about-us/" class="lang body-14_medium">Русский</a>
+            <a href="https://www.ebc.com/hi/about-us/" class="lang body-14_medium">हिन्दी</a>
+                        <a href="https://www.ebc.com/uz/about-us/" class="lang body-14_medium">O‘zbekcha</a>
+            <a href="https://www.ebc.com/kk/about-us/" class="lang body-14_medium">Қазақша</a>
+                       </div>
+        </div>
+        <span class="iconfont sm-navigate-menu icon-navigate-menu"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/ebc-static/js/headerFooter.js" defer ></script>
+<script>
+  document.body.classList.add("en");
+</script>
+
+
+      <section class="about-us-hero" aria-labelledby="about-us-hero-title">
+        <div class="about-us-hero__content">
+          <h1 class="about-us-hero__title" id="about-us-hero-title">From Here to Beyond</h1>
+          <p class="about-us-hero__description">Founded in London, EBC Financial Group has been named 'World's Best Broker' by World Finance for four consecutive years. Its entities are regulated by the UK's FCA, Australia's ASIC, the Cayman Islands' CIMA and South Africa's FSCA, serving more than 8 million registered users across over 100 countries and regions. As an Official Partner of FC Barcelona, EBC also works with the University of Oxford's Department of Economics to make cutting-edge economics accessible, fights malaria alongside the United Nations Foundation, and continues to support children's charitable causes worldwide through the EBC Group Foundation.</p>
+          <dl class="about-us-hero__statistics">
+            <div class="about-us-hero__statistic">
+              <dt class="about-us-hero__label">Registered Users Worldwide</dt>
+              <dd class="about-us-hero__value">8,000,000+</dd>
+            </div>
+            <div class="about-us-hero__statistic">
+              <dt class="about-us-hero__label">Employees Worldwide</dt>
+              <dd class="about-us-hero__value">700+</dd>
+            </div>
+            <div class="about-us-hero__statistic">
+              <dt class="about-us-hero__label">Offices Worldwide</dt>
+              <dd class="about-us-hero__value">30+</dd>
+            </div>
+            <div class="about-us-hero__statistic">
+              <dt class="about-us-hero__label">Successful Withdrawals for 5 Consecutive Years</dt>
+              <dd class="about-us-hero__value">100%</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="about-us-hero__media" aria-hidden="true">
+          <video class="about-us-hero__video" data-desktop-src="/ebc-static/image/aboutUs/aboutEBCHeader.mp4?v=2" data-mobile-src="/ebc-static/image/aboutUs/aboutEBCHeaderM.mp4?v=2" width="1920" height="1080" autoplay="" muted="" loop="" playsinline="" preload="auto" tabindex="-1"></video>
+        </div>
+      </section>
+
+      <section class="about-us-history" aria-labelledby="about-us-history-title">
+        <h2 class="about-us-history__title scroll-fade-up" id="about-us-history-title">Born in London, Connected to the World</h2>
+        <div class="about-us-history__timeline scroll-fade-up">
+          <div class="about-us-history__years" role="tablist" aria-label="Born in London, Connected to the World">
+            <button class="about-us-history__year" id="history-year-2021" type="button" role="tab" aria-selected="false" aria-controls="history-panel-2021" tabindex="-1">2021<img class="about-us-history__marker" src="/ebc-static/image/aboutUs/history-active-marker.svg" width="12" height="36" alt="" aria-hidden="true"></button>
+            <button class="about-us-history__year" id="history-year-2022" type="button" role="tab" aria-selected="false" aria-controls="history-panel-2022" tabindex="-1">2022<img class="about-us-history__marker" src="/ebc-static/image/aboutUs/history-active-marker.svg" width="12" height="36" alt="" aria-hidden="true"></button>
+            <button class="about-us-history__year" id="history-year-2023" type="button" role="tab" aria-selected="true" aria-controls="history-panel-2023" tabindex="0">2023<img class="about-us-history__marker" src="/ebc-static/image/aboutUs/history-active-marker.svg" width="12" height="36" alt="" aria-hidden="true"></button>
+            <button class="about-us-history__year" id="history-year-2024" type="button" role="tab" aria-selected="false" aria-controls="history-panel-2024" tabindex="-1">2024<img class="about-us-history__marker" src="/ebc-static/image/aboutUs/history-active-marker.svg" width="12" height="36" alt="" aria-hidden="true"></button>
+            <button class="about-us-history__year" id="history-year-2025" type="button" role="tab" aria-selected="false" aria-controls="history-panel-2025" tabindex="-1">2025<img class="about-us-history__marker" src="/ebc-static/image/aboutUs/history-active-marker.svg" width="12" height="36" alt="" aria-hidden="true"></button>
+            <button class="about-us-history__year" id="history-year-2026" type="button" role="tab" aria-selected="false" aria-controls="history-panel-2026" tabindex="-1">2026<img class="about-us-history__marker" src="/ebc-static/image/aboutUs/history-active-marker.svg" width="12" height="36" alt="" aria-hidden="true"></button>
+          </div>
+        </div>
+        <div class="about-us-history__panel scroll-fade-up" id="history-panel-2021" role="tabpanel" aria-labelledby="history-year-2021" tabindex="0" hidden="">
+          <div class="about-us-history__visual">
+            <picture>
+              <source media="(max-width: 996px)" srcset="/ebc-static/image/aboutUs/section2-1M.webp">
+              <img class="about-us-history__image" src="/ebc-static/image/aboutUs/section2-1.webp" width="700" height="700" alt="Born in London, Connected to the World · 2021" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <ul class="about-us-history__events">
+            <li class="about-us-history__event">
+              <p>UK FCA licence officially granted (Regulatory Reference Number: 927552), laying the foundation for global compliance</p>
+            </li>
+            <li class="about-us-history__event">
+              <p>Gradually expanded international financial services, starting from London</p>
+            </li>
+            <li class="about-us-history__event">
+              <p>Integrated global liquidity resources with STP (Straight-Through Processing) technology to build an institutional-grade trade execution framework</p>
+            </li>
+            <li class="about-us-history__event">
+              <p>Built multi-layered professional protection on the foundation of the FSCS compensation scheme</p>
+            </li>
+          </ul>
+        </div>
+        <div class="about-us-history__panel scroll-fade-up" id="history-panel-2022" role="tabpanel" aria-labelledby="history-year-2022" tabindex="0" hidden="">
+          <div class="about-us-history__visual">
+            <picture>
+              <source media="(max-width: 996px)" srcset="/ebc-static/image/aboutUs/section2-2M.webp">
+              <img class="about-us-history__image" src="/ebc-static/image/aboutUs/section2-2.webp" width="700" height="700" alt="Born in London, Connected to the World · 2022" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <ul class="about-us-history__events">
+            <li class="about-us-history__event">
+              <p>Became a corporate client of Barclays, providing clients with segregated custody accounts and putting institutional-grade fund security standards in place</p>
+            </li>
+          </ul>
+        </div>
+        <div class="about-us-history__panel scroll-fade-up" id="history-panel-2023" role="tabpanel" aria-labelledby="history-year-2023" tabindex="0">
+          <div class="about-us-history__visual">
+            <picture>
+              <source media="(max-width: 996px)" srcset="/ebc-static/image/aboutUs/section2-3M.webp">
+              <img class="about-us-history__image" src="/ebc-static/image/aboutUs/section2-3.webp" width="700" height="700" alt="Born in London, Connected to the World · 2023" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <ul class="about-us-history__events">
+            <li class="about-us-history__event">
+              <span class="about-us-history__month">January</span>
+              <p>The inaugural global Million Dollar Trading Challenge kicked off, with the EBC Copy Trading Community launched at the same time</p>
+            </li>
+            <li class="about-us-history__event">
+              <span class="about-us-history__month">June</span>
+              <p>Received two World Finance awards, Best Trading Execution and Best FX Trading Platform, with our execution standards gaining international recognition</p>
+            </li>
+            <li class="about-us-history__event">
+              <span class="about-us-history__month">September</span>
+              <p>Named Best ECN Broker, with our institutional-grade trading environment recognised across the industry</p>
+            </li>
+          </ul>
+        </div>
+        <div class="about-us-history__panel scroll-fade-up" id="history-panel-2024" role="tabpanel" aria-labelledby="history-year-2024" tabindex="0" hidden="">
+          <div class="about-us-history__visual">
+            <picture>
+              <source media="(max-width: 996px)" srcset="/ebc-static/image/aboutUs/section2-4M.webp">
+              <img class="about-us-history__image" src="/ebc-static/image/aboutUs/section2-4.webp" width="700" height="700" alt="Born in London, Connected to the World · 2024" loading="lazy" decoding="async">
+            </picture>
+            <img class="about-us-history__partner-logo" data-history-header-logo="" src="/ebc-static/image/navigate/ebcEn3.svg" alt="Official Partner of FC Barcelona">
+          </div>
+          <ul class="about-us-history__events">
+            <li class="about-us-history__event">
+              <span class="about-us-history__month">March</span>
+              <p>Full CIMA licence granted (Regulatory Reference Number: 2038223)</p>
+            </li>
+            <li class="about-us-history__event">
+              <span class="about-us-history__month">March</span>
+              <p>Entered into an official academic partnership with the University of Oxford's Department of Economics</p>
+            </li>
+            <li class="about-us-history__event">
+              <span class="about-us-history__month">April</span>
+              <p>Became an Official Partner of FC Barcelona; joined the United Nations Foundation's United to Beat Malaria campaign</p>
+            </li>
+            <li class="about-us-history__event">
+              <span class="about-us-history__month">September</span>
+              <p>Ranked first among the Best Brokers in Asia Pacific by Finance Magnates</p>
+            </li>
+            <li class="about-us-history__event">
+              <span class="about-us-history__month">October</span>
+              <p>Australian Financial Services Licence (AFSL) granted by ASIC, further expanding our global regulatory coverage</p>
+            </li>
+          </ul>
+        </div>
+        <div class="about-us-history__panel scroll-fade-up" id="history-panel-2025" role="tabpanel" aria-labelledby="history-year-2025" tabindex="0" hidden="">
+          <div class="about-us-history__visual">
+            <picture>
+              <source media="(max-width: 996px)" srcset="/ebc-static/image/aboutUs/section2-5M.webp">
+              <img class="about-us-history__image" src="/ebc-static/image/aboutUs/section2-5.webp" width="700" height="700" alt="Born in London, Connected to the World · 2025" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <ul class="about-us-history__events">
+            <li class="about-us-history__event">
+              <span class="about-us-history__month">March</span>
+              <p>Sydney office opened</p>
+            </li>
+            <li class="about-us-history__event">
+              <span class="about-us-history__month">March</span>
+              <p>The Million Dollar Trading Challenge awards ceremony was held at the FC Barcelona Museum for the first time</p>
+            </li>
+            <li class="about-us-history__event">
+              <span class="about-us-history__month">April</span>
+              <p>Singapore office opened, establishing our presence in two of Asia Pacific's key financial hubs</p>
+            </li>
+            <li class="about-us-history__event">
+              <span class="about-us-history__month">June</span>
+              <p>Named World Finance's Most Trusted Broker and Best Trading Platform for the third consecutive year</p>
+            </li>
+            <li class="about-us-history__event">
+              <span class="about-us-history__month">December</span>
+              <p>Full South African FSCA licence granted (Regulatory Reference Number: 51541), completing coverage across four major regulatory frameworks</p>
+            </li>
+          </ul>
+        </div>
+        <div class="about-us-history__panel scroll-fade-up" id="history-panel-2026" role="tabpanel" aria-labelledby="history-year-2026" tabindex="0" hidden="">
+          <div class="about-us-history__visual">
+            <picture>
+              <source media="(max-width: 996px)" srcset="/ebc-static/image/aboutUs/section2-6M.webp">
+              <img class="about-us-history__image" src="/ebc-static/image/aboutUs/section2-6.webp" width="700" height="700" alt="Born in London, Connected to the World · 2026" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <ul class="about-us-history__events">
+            <li class="about-us-history__event">
+              <span class="about-us-history__month">March</span>
+              <p>Renewed our partnership with United to Beat Malaria for another three years, reflecting our long-term commitment to global citizenship</p>
+            </li>
+            <li class="about-us-history__event">
+              <span class="about-us-history__month">June</span>
+              <p>Named World Finance's Best Broker and Most Trusted Broker for the fourth consecutive year</p>
+            </li>
+            <li class="about-us-history__event">
+              <span class="about-us-history__month">July</span>
+              <p>Renewed our partnership with the University of Oxford's Department of Economics for another three years, reaffirming our commitment to breaking down barriers to economic knowledge</p>
+            </li>
+            <li class="about-us-history__event">
+              <span class="about-us-history__month">September</span>
+              <p>Registered users worldwide surpassed 8 million</p>
+            </li>
+            <li class="about-us-history__event">
+              <span class="about-us-history__month">October</span>
+              <p>EBC Group Foundation officially established, so that kindness keeps making a difference</p>
+            </li>
+          </ul>
+        </div>
+        <div class="about-us-history__controls scroll-fade-up" aria-label="Learn More">
+          <button class="about-us-history__arrow about-us-history__arrow--previous" type="button" data-history-previous="" aria-label="‹ Born in London, Connected to the World">
+            <img src="/ebc-static/image/aboutUs/history-arrow.svg" width="48" height="48" alt="">
+          </button>
+          <button class="about-us-history__arrow" type="button" data-history-next="" aria-label="› Born in London, Connected to the World">
+            <img src="/ebc-static/image/aboutUs/history-arrow.svg" width="48" height="48" alt="">
+          </button>
+        </div>
+      </section>
+
+      <section class="about-us-regulation" aria-labelledby="about-us-regulation-title">
+        <h2 class="about-us-regulation__title scroll-fade-up" id="about-us-regulation-title">Trust That Stands the Test</h2>
+        <p class="about-us-regulation__intro scroll-fade-up">Every entity of EBC Financial Group is strictly regulated and holds top-tier licences in its jurisdiction</p>
+        <div class="about-us-regulation__cards scroll-fade-up">
+          <article class="about-us-regulation__card">
+            <img class="about-us-regulation__flag" src="/ebc-static/image/aboutUs/section3-1.svg" width="120" height="60" alt="" loading="lazy">
+            <h3 class="about-us-regulation__entity">EBC Financial Group (UK) Ltd</h3>
+            <p class="about-us-regulation__details">Authorised and regulated by the Financial Conduct Authority (FCA)<br>Reference No.: 927552</p>
+          </article>
+          <article class="about-us-regulation__card">
+            <img class="about-us-regulation__flag" src="/ebc-static/image/aboutUs/section3-2.svg" width="120" height="60" alt="" loading="lazy">
+            <h3 class="about-us-regulation__entity">EBC Financial Group (Cayman) Ltd</h3>
+            <p class="about-us-regulation__details">Authorised and regulated by the Cayman Islands Monetary Authority (CIMA)<br>Reference No.: 2038223</p>
+          </article>
+          <article class="about-us-regulation__card">
+            <img class="about-us-regulation__flag" src="/ebc-static/image/aboutUs/section3-3.svg" width="120" height="60" alt="" loading="lazy">
+            <h3 class="about-us-regulation__entity">EBC Financial Group (Australia) Pty Ltd</h3>
+            <p class="about-us-regulation__details">Authorised and regulated by the Australian Securities and Investments Commission (ASIC)<br>Reference No.: 500991</p>
+          </article>
+          <article class="about-us-regulation__card">
+            <img class="about-us-regulation__flag" src="/ebc-static/image/aboutUs/section3-4.svg" width="120" height="60" alt="" loading="lazy">
+            <h3 class="about-us-regulation__entity">EBC Financial Group SA (Pty) Ltd</h3>
+            <p class="about-us-regulation__details">Authorised and regulated by the Financial Sector Conduct Authority (FSCA)<br>Reference No.: 51541</p>
+          </article>
+        </div>
+        <a class="about-us-regulation__button primary-default_large scroll-fade-up" href="/security">Learn About Fund Security</a>
+      </section>
+
+      <section class="about-us-professional" aria-labelledby="about-us-professional-title">
+        <h2 class="about-us-professional__title scroll-fade-up" id="about-us-professional-title">Professionalism in Every Trade</h2>
+        <div class="about-us-professional__tabs scroll-fade-up">
+          <div class="about-us-professional__tabs-track" role="tablist" aria-label="Professionalism in Every Trade">
+            <button class="about-us-professional__tab" id="professional-tab-fca" type="button" role="tab" aria-selected="true" aria-controls="professional-panel-fca" tabindex="0"><span class="about-us-professional__tab-label">FCA Account</span></button>
+            <button class="about-us-professional__tab" id="professional-tab-liquidity" type="button" role="tab" aria-selected="false" aria-controls="professional-panel-liquidity" tabindex="-1"><span class="about-us-professional__tab-label">Liquidity Pool</span></button>
+            <button class="about-us-professional__tab" id="professional-tab-orders" type="button" role="tab" aria-selected="false" aria-controls="professional-panel-orders" tabindex="-1"><span class="about-us-professional__tab-label">Order Optimisation</span></button>
+            <button class="about-us-professional__tab" id="professional-tab-channel" type="button" role="tab" aria-selected="false" aria-controls="professional-panel-channel" tabindex="-1"><span class="about-us-professional__tab-label">Dedicated Channel</span></button>
+            <button class="about-us-professional__tab" id="professional-tab-execution" type="button" role="tab" aria-selected="false" aria-controls="professional-panel-execution" tabindex="-1"><span class="about-us-professional__tab-label">Execution Performance</span></button>
+          </div>
+        </div>
+        <div class="about-us-professional__panel scroll-fade-up" id="professional-panel-fca" role="tabpanel" aria-labelledby="professional-tab-fca">
+          <div class="about-us-fca">
+            <div class="about-us-fca__overview">
+              <h3 class="about-us-fca__title">FCA Professional Account</h3>
+              <p class="about-us-fca__intro">EBC offers FCA Professional Accounts directly to eligible investors</p>
+              <dl class="about-us-fca__metrics">
+                <div class="about-us-fca__metric">
+                  <img src="/ebc-static/image/aboutUs/section4-1Logo1.webp" width="80" height="80" alt="" loading="lazy">
+                  <dt>Maximum Leverage</dt>
+                  <dd>100x</dd>
+                </div>
+                <div class="about-us-fca__metric">
+                  <img src="/ebc-static/image/aboutUs/section4-1Logo2.webp" width="80" height="80" alt="" loading="lazy">
+                  <dt>Maximum FSCS Compensation for Eligible Claims</dt>
+                  <dd>£85,000</dd>
+                </div>
+              </dl>
+            </div>
+            <div class="about-us-fca__bank">
+              <div class="about-us-fca__bank-heading">
+                <div>
+                  <img class="about-us-fca__bank-logo" src="/ebc-static/image/aboutUs/section4-1Model.webp" width="285" height="48" alt="BARCLAYS" loading="lazy">
+                  <p class="about-us-fca__custody">Segregated Client Funds</p>
+                </div>
+                <button class="about-us-fca__expand" type="button" data-open-fca-dialog="" aria-haspopup="dialog" aria-controls="fca-bank-dialog">View full details<span class="about-us-fca__chevron"><img src="/ebc-static/image/aboutUs/fca-chevron.svg" width="12.0834" height="7.08339" alt=""></span></button>
+              </div>
+              <dl class="about-us-fca__summary">
+                <div><dt>Bank</dt><dd>BARCLAYS BANK UK PLC</dd></div>
+                <div><dt>Account Name</dt><dd>EBC Financial Group (UK) Ltd</dd></div>
+              </dl>
+              <ul class="about-us-fca__currencies">
+                <li><span class="about-us-fca__currency-code">USD</span><span class="about-us-fca__currency-name"><span>USD Account</span><span>USD Collateral Account</span></span></li>
+                <li><span class="about-us-fca__currency-code">GBP</span><span class="about-us-fca__currency-name"><span>GBP Account</span><span>GBP Collateral Account</span></span></li>
+                <li><span class="about-us-fca__currency-code">EUR</span><span class="about-us-fca__currency-name"><span>EUR Account</span><span>EUR Collateral Account</span></span></li>
+              </ul>
+            </div>
+          </div>
+          <a class="about-us-professional__cta primary-default_large" href="/FCA/" target="_blank" rel="noopener">Learn About FCA Accounts</a>
+        </div>
+        <div class="about-us-professional__panel about-us-professional__panel--liquidity scroll-fade-up" id="professional-panel-liquidity" role="tabpanel" aria-labelledby="professional-tab-liquidity" hidden="">
+          <div class="about-us-liquidity">
+            <div class="about-us-liquidity__overview">
+              <div class="about-us-liquidity__content">
+                <h3 class="about-us-liquidity__number">50+</h3>
+                <p class="about-us-liquidity__intro">Tier-1 Global Liquidity Providers</p>
+                <div class="about-us-liquidity__benefits">
+                  <div class="about-us-liquidity__benefit">
+                    <img class="about-us-liquidity__icon" src="/ebc-static/image/aboutUs/section4-2Logo1.svg" width="40" height="40" alt="" loading="lazy">
+                    <h4>Institutional-Grade Liquidity Depth and Bank-Level Raw Spreads</h4>
+                    <p>Supported by FCA-authorised liquidity access</p>
+                  </div>
+                  <div class="about-us-liquidity__benefit">
+                    <img class="about-us-liquidity__icon" src="/ebc-static/image/aboutUs/section4-2Logo2.svg" width="40" height="40" alt="" loading="lazy">
+                    <h4>Low-Latency Aggregation and Smart Order Routing</h4>
+                    <p>Continuously matching the best liquidity and pricing</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <picture class="about-us-liquidity__logo-wall">
+              <source media="(max-width: 996px)" srcset="/ebc-static/image/aboutUs/section4-2ModelM.webp">
+              <img src="/ebc-static/image/aboutUs/section4-2Model.webp" width="944" height="800" alt="EBC" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <a class="about-us-professional__cta primary-default_large" href="/service/" target="_blank" rel="noopener">Learn About Liquidity Services</a>
+        </div>
+        <div class="about-us-professional__panel about-us-professional__panel--orders scroll-fade-up" id="professional-panel-orders" role="tabpanel" aria-labelledby="professional-tab-orders" hidden="">
+          <div class="about-us-orders">
+            <picture class="about-us-orders__background" aria-hidden="true">
+              <source media="(max-width: 996px)" srcset="/ebc-static/image/aboutUs/section4-3BgM.webp" width="686" height="1416">
+              <img src="/ebc-static/image/aboutUs/section4-3Bg.webp" width="2400" height="800" alt="" loading="lazy" decoding="async">
+            </picture>
+            <div class="about-us-orders__content">
+              <div>
+                <h3 class="about-us-orders__title">Trading Black Box</h3>
+                <p class="about-us-orders__intro">Using historical trading data and precise order-routing algorithms to match orders with the most suitable liquidity providers and optimise execution</p>
+              </div>
+              <div>
+                <p class="about-us-orders__value">87.6%</p>
+                <p class="about-us-orders__caption">or more of orders filled at a better price</p>
+              </div>
+            </div>
+          </div>
+          <a class="about-us-professional__cta primary-default_large" href="/technology/" target="_blank" rel="noopener">Learn About Trading Black Box</a>
+        </div>
+        <div class="about-us-professional__panel about-us-professional__panel--channel scroll-fade-up" id="professional-panel-channel" role="tabpanel" aria-labelledby="professional-tab-channel" hidden="">
+          <div class="about-us-channel">
+            <picture class="about-us-channel__background" aria-hidden="true">
+              <source media="(max-width: 996px)" srcset="/ebc-static/image/aboutUs/section4-4BgM.webp" width="686" height="1416">
+              <img src="/ebc-static/image/aboutUs/section4-4Bg.webp" width="2400" height="800" alt="" loading="lazy" decoding="async">
+            </picture>
+            <div class="about-us-channel__content">
+              <h3 class="about-us-channel__title">Dedicated Trading Space</h3>
+              <p class="about-us-channel__intro">A dedicated execution channel for high-frequency and high-volume traders, designed to reduce market impact and improve execution stability</p>
+            </div>
+            <p class="about-us-channel__label about-us-channel__label--visible">Visible<br>Trading Info</p>
+            <p class="about-us-channel__label about-us-channel__label--hidden">Partially Hidden<br>Trading Info</p>
+          </div>
+          <a class="about-us-professional__cta primary-default_large" href="/service/" target="_blank" rel="noopener">Learn About Trading Space</a>
+        </div>
+        <div class="about-us-professional__panel about-us-professional__panel--execution scroll-fade-up" id="professional-panel-execution" role="tabpanel" aria-labelledby="professional-tab-execution" hidden="">
+          <div class="about-us-execution">
+            <picture class="about-us-execution__background">
+              <source media="(max-width: 996px)" srcset="/ebc-static/image/aboutUs/section4-5BgM.webp" width="686" height="1416">
+              <img src="/ebc-static/image/aboutUs/section4-5Bg.png" width="2400" height="800" alt="Execution Performance · EBC" loading="lazy" decoding="async">
+            </picture>
+            <dl class="about-us-execution__metrics">
+              <div class="about-us-execution__metric">
+                <dt>Average Execution Speed</dt>
+                <dd>20ms</dd>
+              </div>
+              <div class="about-us-execution__metric">
+                <dt><span class="about-us-execution__label--desktop">Interbank-Level Raw ECN Spreads</span><span class="about-us-execution__label--mobile">Interbank-Level Raw ECN Spreads</span></dt>
+                <dd>0.0 pips</dd>
+              </div>
+              <div class="about-us-execution__metric">
+                <dt>Orders Processed Per Second</dt>
+                <dd>1,000+</dd>
+              </div>
+              <div class="about-us-execution__metric">
+                <dt>Data Transmission Stability</dt>
+                <dd>98.75%</dd>
+              </div>
+            </dl>
+            <div class="about-us-execution__legend" aria-hidden="true">
+              <span class="about-us-execution__legend-ebc">EBC</span>
+              <span class="about-us-execution__legend-other">Others</span>
+            </div>
+          </div>
+          <a class="about-us-professional__cta primary-default_large" href="/technology/" target="_blank" rel="noopener">Learn About Fintech</a>
+        </div>
+        <dialog class="about-us-fca-dialog" id="fca-bank-dialog" aria-labelledby="fca-bank-dialog-title">
+          <button class="about-us-fca-dialog__close" type="button" data-close-fca-dialog="" aria-label="Close"><img src="/ebc-static/image/aboutUs/fca-close.svg" width="48" height="48" alt=""></button>
+          <header class="about-us-fca-dialog__heading">
+            <img class="about-us-fca__bank-logo" src="/ebc-static/image/aboutUs/section4-1Model.webp" width="285" height="48" alt="BARCLAYS">
+            <h2 id="fca-bank-dialog-title">BARCLAYS · Segregated Client Funds</h2>
+            <p>EBC Financial Group (UK) Limited</p>
+          </header>
+          <dl class="about-us-fca-dialog__metadata">
+            <div><dt>SWIFT Code</dt><dd>BUKBGB22XXX</dd></div>
+            <div><dt>Branch Name</dt><dd>BARCLAYS BANK UK PLC</dd></div>
+            <div><dt>City</dt><dd>LONDON</dd></div>
+            <div><dt>Branch Code</dt><dd>XXX</dd></div>
+            <div><dt>SWIFT Code (8 characters)</dt><dd>BUKBGB22</dd></div>
+            <div><dt>Branch Address</dt><dd>1 CHURCHILL PLACE</dd></div>
+            <div><dt>Country</dt><dd>United Kingdom</dd></div>
+            <div><dt>Bank Name</dt><dd>BARCLAYS BANK UK PLC</dd></div>
+          </dl>
+          <h3 class="about-us-fca-dialog__table-title" id="fca-bank-table-title">Bank Account Details</h3>
+          <div class="about-us-fca-dialog__table-scroll" role="region" aria-labelledby="fca-bank-table-title" tabindex="0">
+            <table class="about-us-fca-dialog__table">
+              <colgroup><col><col><col><col><col><col><col></colgroup>
+              <thead><tr><th scope="col">Currency</th><th scope="col">Account Name</th><th scope="col">Account Type</th><th scope="col">Account Number</th><th scope="col">Sort Code</th><th scope="col">SWIFT Code</th><th scope="col">IBAN</th></tr></thead>
+              <tbody>
+                <tr><td>USD</td><td>EBC Financial Group (UK) Ltd</td><td>USD Collateral Account</td><td>85285522</td><td>20-00-00</td><td>BUKBGB22</td><td>GB57BARC20000085285522</td></tr>
+                <tr><td>GBP</td><td>EBC Financial Group (UK) Ltd</td><td>GBP Collateral Account</td><td>53279633</td><td>20-00-00</td><td>BUKBGB22</td><td>GB57BARC20000085285522</td></tr>
+                <tr><td>EUR</td><td>EBC Financial Group (UK) Ltd</td><td>EUR Collateral Account</td><td>76012800</td><td>20-00-00</td><td>BUKBGB22</td><td>GB57BARC20000085285522</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </dialog>
+      </section>
+
+      <section class="about-us-recognition" aria-labelledby="about-us-recognition-title">
+        <h2 class="about-us-recognition__title scroll-fade-up" id="about-us-recognition-title"><span class="about-us-recognition__title--desktop">Every Accolade Is Built on Trust</span><span class="about-us-recognition__title--mobile">Every Accolade Is Built on Trust</span></h2>
+        <div class="about-us-recognition__rows">
+          <article class="about-us-recognition__row scroll-fade-up">
+            <img class="about-us-recognition__image" src="/ebc-static/image/aboutUs/section5-1Model.webp" width="1200" height="728" alt="Multiple Best Broker Awards Worldwide" loading="lazy" decoding="async">
+            <div class="about-us-recognition__copy">
+              <h3>Multiple Best Broker Awards Worldwide</h3>
+              <p>Repeatedly recognised by leading international bodies for compliance, transparency, order execution and trading experience</p>
+              <div class="about-us-recognition__logos about-us-recognition__logos--awards">
+                <img src="/ebc-static/image/aboutUs/section5-1LogoList.webp" width="584" height="128" alt="Multiple Best Broker Awards Worldwide" loading="lazy" decoding="async">
+                <div class="about-us-recognition__logo-frames" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              </div>
+            </div>
+          </article>
+          <article class="about-us-recognition__row about-us-recognition__row--reverse scroll-fade-up">
+            <div class="about-us-recognition__media about-us-recognition__media--reviews"><img class="about-us-recognition__image" src="/ebc-static/image/aboutUs/review-phone-bg.webp" width="1536" height="1024" alt="83% of Clients Recommend EBC to Their Friends" loading="lazy" decoding="async"><div class="about-us-recognition__review about-us-recognition__review--evan"><span class="about-us-recognition__review-avatar" aria-hidden="true"></span><strong>Evan</strong><p>Trading performance during news releases is brilliant!</p></div><div class="about-us-recognition__review about-us-recognition__review--zoe"><span class="about-us-recognition__review-avatar" aria-hidden="true"></span><strong>Zoe</strong><p>Been using it for ages – withdrawals are always on time</p></div><div class="about-us-recognition__review about-us-recognition__review--ben"><span class="about-us-recognition__review-avatar" aria-hidden="true"></span><strong>Ben</strong><p>Smooth order placement and very low trading costs</p></div></div>
+            <div class="about-us-recognition__copy">
+              <h3>83% of Clients Recommend EBC to Their Friends</h3>
+              <p>Genuine feedback from users worldwide is why a growing number of traders choose EBC</p>
+              <div class="about-us-recognition__logos">
+                <img src="/ebc-static/image/aboutUs/section5-2LogoList.webp" width="584" height="128" alt="83% of Clients Recommend EBC to Their Friends" loading="lazy" decoding="async">
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="about-us-partners" aria-labelledby="about-us-partners-title">
+        <h2 class="about-us-partners__title scroll-fade-up" id="about-us-partners-title">Going Further, Together</h2>
+        <div class="about-us-partners__carousel swiper scroll-fade-up" role="region" aria-roledescription="carousel" aria-label="Going Further, Together" data-partner="malaria">
+          <div class="swiper-wrapper">
+            <article class="about-us-partners__slide about-us-partners__slide--malaria swiper-slide" data-partner="malaria" aria-label="Fighting Malaria with the United Nations Foundation">
+              <picture class="about-us-partners__background">
+                <source media="(max-width: 996px)" data-srcset="/ebc-static/image/aboutUs/section6-1BgM.webp" width="750" height="1624">
+                <img data-src="/ebc-static/image/aboutUs/section6-1Bg.webp" width="2400" height="1336" alt="" loading="lazy" decoding="async">
+              </picture>
+              <div class="about-us-partners__content">
+                <div class="about-us-partners__logo-frame"><img class="about-us-partners__logo" data-src="/ebc-static/image/aboutUs/section6-1Logo.png" width="592" height="112" alt="EBC · Fighting Malaria with the United Nations Foundation" loading="lazy" decoding="async"></div>
+                <h3 class="about-us-partners__heading">Fighting Malaria with the United Nations Foundation</h3>
+                <p class="about-us-partners__description">Working with United to Beat Malaria (UTBM), EBC has helped protect more than 150,000 people from malaria</p>
+                <a class="about-us-partners__button primary-default_large" href="/malaria" aria-label="Learn More · Fighting Malaria with the United Nations Foundation" target="_blank" rel="noopener">Learn More</a>
+              </div>
+            </article>
+            <article class="about-us-partners__slide about-us-partners__slide--fcb swiper-slide" data-partner="fcb" aria-label="Official Partner of FC Barcelona">
+              <picture class="about-us-partners__background">
+                <source media="(max-width: 996px)" data-srcset="/ebc-static/image/aboutUs/section6-2BgM.webp" width="750" height="1624">
+                <img data-src="/ebc-static/image/aboutUs/section6-2Bg.webp" width="2400" height="1336" alt="" loading="lazy" decoding="async">
+              </picture>
+              <div class="about-us-partners__content">
+                <div class="about-us-partners__logo-frame"><img class="about-us-partners__logo" data-src="/ebc-static/image/aboutUs/section6-2Logo.png" width="677" height="112" alt="EBC · Official Partner of FC Barcelona" loading="lazy" decoding="async"></div>
+                <h3 class="about-us-partners__heading">Official Partner of FC Barcelona</h3>
+                <p class="about-us-partners__description">Barça is more than a club; it is a commitment that has endured for over a century. With the same long-term vision, EBC stands by traders worldwide as they go further.</p>
+                <a class="about-us-partners__button primary-default_large" href="/FCB" aria-label="Learn More · Official Partner of FC Barcelona" target="_blank" rel="noopener">Learn More</a>
+              </div>
+            </article>
+            <article class="about-us-partners__slide about-us-partners__slide--oxford swiper-slide" data-partner="oxford" aria-label="Official Partner of the University of Oxford's Department of Economics">
+              <picture class="about-us-partners__background">
+                <source media="(max-width: 996px)" data-srcset="/ebc-static/image/aboutUs/section6-3BgM.webp" width="750" height="1624">
+                <img data-src="/ebc-static/image/aboutUs/section6-3Bg.webp" width="2400" height="1336" alt="" loading="lazy" decoding="async">
+              </picture>
+              <div class="about-us-partners__content">
+                <div class="about-us-partners__logo-frame"><img class="about-us-partners__logo" data-src="/ebc-static/image/aboutUs/section6-3Logo.png" width="728" height="112" alt="EBC · Official Partner of the University of Oxford's Department of Economics" loading="lazy" decoding="async"></div>
+                <h3 class="about-us-partners__heading">Official Partner of the University of Oxford's Department of Economics</h3>
+                <p class="about-us-partners__description">Bringing cutting-edge economic research to more people, so anyone can understand macro trends and market logic</p>
+                <a class="about-us-partners__button primary-default_large" href="/partners/oxford/" aria-label="Learn More · Official Partner of the University of Oxford's Department of Economics" target="_blank" rel="noopener">Learn More</a>
+              </div>
+            </article>
+          </div>
+          <div class="about-us-partners__pagination" aria-label="Going Further, Together"></div>
+        </div>
+        <div class="about-us-partners__quote scroll-fade-up">
+          <p>EBC. Time tells our story.</p>
+        </div>
+      </section>
+
+
+<section class="message-new ">
+  <p class="p1 mobile scroll-fade-up">
+    Need More Information? Contact Us Below     </p>
+  <img class="message-pro scroll-fade-left" src="/ebc-static/image/message/pro.webp" loading="lazy" decoding="async" alt="">
+  <div class="form-box contact-us scroll-fade-right">
+    <p class="p1 pc">
+    Need More Information? Contact Us Below
+       </p>
+    <div class="form-group">
+      <input
+        type="text"
+        class="input-field"
+        id="name"
+        name="name"
+        placeholder="Family Name/Nickname"
+      />
+      <div class="gender-selector">
+        <button
+          type="button"
+          class="gender-btn select-label select-label--active"
+        >
+          Mr
+        </button>
+        <button type="button" class="gender-btn select-label">Mrs</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <input
+        type="email"
+        id="phone-email"
+        name="email"
+        class="input-field"
+        placeholder="Email Address"
+      />
+    </div>
+    <div class="form-group flex">
+      <div class="code-box">
+        <div id="areaDiv" class="input-field">
+          <span id="areaSpan">+1</span>
+          <span class="iconfont icon-navigate-down my-down-icon"></span>
+        </div>
+        <select id="areaCode" class="input-field"></select>
+      </div>
+      <input
+        type="tel"
+        id="phone"
+        name="phone"
+        class="input-field"
+        placeholder="Mobile"
+      />
+    </div>
+    <div class="form-group">
+      <div class="captcha-container">
+        <input
+          id="verify"
+          type="text"
+          class="input-field"
+          placeholder="Verification Code"
+        />
+        <img src="/preview/captcha.svg" title="换一张" class="captcha captcha-img verify_img" style="float: right">
+<input type="hidden" name="_captcha_id" value="">
+      </div>
+    </div>
+    <input id="lang" type="hidden" value="en" />
+    <button type="submit" class="contact-submit" id="contact-submit">
+      Submit
+      <img class="icon-arrow" src="/ebc-static/image/message/arrow.svg" alt="">
+    </button>
+  </div>
+  <footer class="safeTip">
+        </footer>
+</section>
+<script src="/ebc-static/config/MccCode.js"></script>
+<script>
+  let mccCode = mccCode_en.data;
+  mccCode.sort((a, b) => a.countryName.localeCompare(b.countryName));
+  let mccCode_default_value = "1";
+</script>
+
+
+
+      
+
+<link rel="stylesheet" href="/ebc-static/css/whatsApp.css" media="print" onload="this.media='all'" />
+<div class="page-footer-wrapper ">
+  <div class="page-footer-navigate-box-bg">
+    <div class="page-footer-navigate-box">
+      <div class="page-footer-logo-box">
+        <div class="page-footer-logo">
+          <a href="/">
+              <img src="/ebc-static/image/navigate/ebcEn.svg" alt="" loading="lazy" decoding="async" width="435" height="72">
+          </a>
+        </div>
+        <div class="page-footer-entry">
+          <a
+            class="page-footer-entry-link"
+            href="https://www.instagram.com/ebcfinancialgroup/"
+            target="_blank"
+            rel="nofollow"
+          >
+            <img src="/ebc-static/image/navigate/ins.svg" alt="" loading="lazy" decoding="async" width="24" height="24">
+          </a>
+
+          <a
+            class="page-footer-entry-link"
+            href="https://www.linkedin.com/company/ebcgroup/"
+            target="_blank"
+            rel="nofollow"
+          >
+            <img src="/ebc-static/image/navigate/link.svg" alt="" loading="lazy" decoding="async" width="24" height="24">
+          </a>
+
+          <a
+            class="page-footer-entry-link"
+            href="https://www.facebook.com/ebc.group/"
+            target="_blank"
+            rel="nofollow"
+          >
+            <img src="/ebc-static/image/navigate/facebook.svg" alt="" loading="lazy" decoding="async" width="24" height="24">
+          </a>
+
+          <a
+            class="page-footer-entry-link"
+            href="https://x.com/EBCGROUP_Global"
+            target="_blank"
+            rel="nofollow"
+          >
+            <img src="/ebc-static/image/navigate/x.svg" alt="" loading="lazy" decoding="async" width="24" height="24">
+          </a>
+          <a
+            class="page-footer-entry-link"
+            href="https://www.youtube.com/channel/UCsW_7BTWzZxGvn99mlfAHXg"
+            target="_blank"
+            rel="nofollow"
+          >
+            <img src="/ebc-static/image/navigate/youtube.svg" alt="" loading="lazy" decoding="async" width="24" height="24">
+          </a>
+        </div>
+      </div>
+      <div class="page-footer-links pc">
+        <div class="page-footer-menu-list">
+          <div class="page-footer-menu-item-top-link">Trading Products</div>
+          <a href="/trading-product/commodity/"> Commodities </a>
+          <a href="/trading-product/forex/"> Forex </a>
+          <a href="/trading-product/index-cfds/"> Indices </a>
+          <a href="/trading-product/share-cfds/"> Stocks </a>
+          <a href="/trading-product/etf/"> ETFs </a>
+          
+
+          
+
+          <div class="page-footer-menu-item-top-link">Trading Tools</div>
+          <a href="/mobile/">EBC App</a>
+          <a href="/mt4-forex-trading-app/">MT4 Download</a>
+          <a href="/MT5/">MT5 Download</a>
+          <a href="/PAMM/">PAMM</a>
+          <a href="/tools/">Analytical Tools & Indicators </a>
+          <a href="/orderflow/">Order Flow Tools</a>
+
+          <a href="/market-analysis">Market Analysis</a>
+        </div>
+        <div class="page-footer-menu-list">
+          <div class="page-footer-menu-item-top-link">Accounts & Conditions</div>
+          <a href="/trading-account/">Trading Accounts</a>
+          <a href="/leverage-margin/">Leverage & Margin</a>
+          <a href="/funding/">Deposits & Withdrawals</a>
+          <a href="/cfd-dividend/">Dividends</a>
+          <a href="/service/">Institutional Services</a>
+          <a href="/technology/">Financial Technology </a>
+        </div>
+        <div class="page-footer-menu-list">
+          <div class="page-footer-menu-item-top-link">EBC Institute</div>
+          
+          <a href="/forex/dictionary/">Trading Dictionary</a>
+          <a href="/forex/forex-trading-learning/">Learning Centre</a>
+          <a href="/forex/expert/">Market Legends</a>
+          <div class="page-footer-menu-item-top-link">Market Research</div>
+          <a href="/forex/forex-news-today/">Global Focus</a>
+          <a href="/forex/forex-research-reports/">Research Reports</a>
+          <a href="/forex/forex-market-bulletin/">Market Journal</a>
+        </div>
+        <div class="page-footer-menu-list">
+          <div class="page-footer-menu-item-top-link">About EBC</div>
+          <a href="/about-us/">WHY EBC</a>
+          <a href="/about-us/awards/">Awards and Honours</a>
+          <a href="/LegalDocumen/">Legal Documents</a>
+          <a href="/ESG">Sustainability & Impact</a>
+          <a href="/forex/ebc-official/">EBC News</a>
+          <a class="footerEbcNoticeA" href="/forex/ebc-notice/">Announcements</a>
+          
+          <a href="/official-verification">Official Channel Verification</a>
+          
+          <div class="page-footer-menu-item-top-link">Partners</div>
+          <a href="/FCB">FC Barcelona </a>
+          <a href="/partners/oxford/">University of Oxford</a>
+          <a href="/partners">Partner Programme</a>
+        </div>
+        <div class="page-footer-menu-list">
+          <div class="page-footer-menu-item-top-link">EBC Activities</div>
+          
+          <a href="/activityList/creator-incentives">Creator Incentive Programme</a>
+          <a href="https://www.ebc.com/pay">Enjoy Monthly Payouts</a>
+          <a href="/no1">Best Trading</a>
+          
+          <a href="/activityList">More Activities</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer-intro-bg">
+    <div class="page-footer-intro-bg">
+    <div class="page-footer-intro">
+      <p>
+        <span class="page-footer-intro-blod">
+          EBC Financial Group is a co-brand shared by a group of entities
+          including:<br />
+        </span>
+
+        EBC Financial Group (SVG) LLC is authorised by the St. Vincent and the
+        Grenadines Financial Services Authority (SVGFSA), and the company
+        registration number is 353 LLC 2020, with registered address at Euro
+        House, Richmond Hill Road, Kingstown, VC0100, St. Vincent and the
+        Grenadines.
+      </p>
+      <p>
+        <span class="page-footer-intro-blod"
+          >Other Relevant Entities<br
+        /></span>
+        EBC Financial Group (UK) Limited is authorised and regulated by the Financial Conduct Authority. Reference No.: 927552. Website: <a
+          target="_blank"
+          href="https://www.ebcfin.co.uk/"
+          rel="nofollow"
+          >www.ebcfin.co.uk</a
+        >
+        <br />
+        <p style="margin-top: 0;margin-bottom: 11px;">
+          <span> Business Address: </span>
+          The Leadenhall Building, 122 Leadenhall Street, London, United Kingdom, EC3V 4AB. Email Address: <a href="https://www.ebc.com/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="5b38281b3e393875383436">[email&#160;protected]</a>. Telephone: +44 207 786 3550
+        </p>
+        EBC Financial Group (Cayman) Limited is licensed and regulated by the Cayman Islands Monetary Authority (Reference No.: 2038223). Website: 
+        <a target="_blank" href="https://www.ebcgroup.ky/" rel="nofollow">
+          www.ebcgroup.ky</a
+        >
+        <br>
+        EBC Financial Group SA (Pty) Ltd is authorised by the Financial Sector Conduct Authority (FSCA) in South Africa as a Financial Service Provider (FSP) with authorisation number 51541. EBC Financial Group SA (Pty) Ltd, Company Reg. No. 2020/665886/07 with registered address EBC FINANCIAL GROUP SA Pty LTD 18 CAVENDISH ROAD, CLAREMONT CAPE TOWN Western Cape 7708.
+        <br />
+        EBC Financial (MU) Limited is licensed and regulated by the Financial Services Commission, Mauritius (Reference No.: GB24203273) with registered address at 3rd Floor, Standard Chartered Tower, Cybercity, Ebene, 72201, Republic of Mauritius. Website for this entity is maintained separately.
+        <br />
+        EBC Financial Group (Comoros) Limited is authorised by The Autonomous Island of Anjouan, Union of Comoros Offshore Finance Authority with Reference No. L 15637/EFGC, with registered office address at Hamchako, Mutsamudu, Autonomous Island of Anjouan, Union of Comoros.
+        <br />
+        EBC Financial Group (Australia) Pty Ltd (ACN: 619 073 237) is authorised and regulated by the Australian Securities and Investments Commission (Reference No.: 500991). EBC Financial Group (Australia) Pty Ltd is a related entity of EBC Financial Group (SVG) LLC. The two entities are managed separately. The financial products and services offered on this website are NOT provided by the Australian entity and no recourse against the Australian entity is available.
+        <br />
+        EBC Group (Cyprus) Ltd facilitates payment services to the licensed and regulated entities within the EBC Financial Group structure, registered under the Companies Law of Republic of Cyprus with number HE 449205, registered office address at 101 Gladstonos, Agathangelou Business Centre, 3032 Limassol, Cyprus.
+      </p>
+      
+      <p>
+        <span class="page-footer-intro-blod">Regional Restrictions:</span>
+        EBC does not provide services to residents of the following regions: Afghanistan, Belarus, Myanmar, Canada, Central African Republic, Republic of the Congo, Cuba, Democratic Republic of the Congo, Eritrea, Haiti, Iran, Iraq, Lebanon, Libya, Malaysia, Mali, North Korea (Democratic People's Republic of Korea), Russia, Somalia, Sudan, South Sudan, Syria, Ukraine (including the Crimea, Donetsk and Luhansk regions), Spain, the United States and Yemen. To learn more, please refer to our FAQs.
+        <br />
+        Any Spanish or Portuguese content on this website is for general informational purposes only and is not directed at, or intended for distribution to, any country or region where such distribution or use would contravene local laws or regulatory requirements. For more information, please refer to our <a target="_blank" href="https://support.ebchelp.com/hc/en-001" rel="nofollow">FAQs</a>.
+      </p>
+      <p>
+        <span class="page-footer-intro-blod">EBC does not provide services to the residents of Spain. The content on this website does not constitute an offer or solicitation to any person residing in Spain.</span>
+      </p>
+      <p>
+        <span class="page-footer-intro-blod">Compliance Disclosure:</span> The
+        website can be accessed globally and is not specific to any entity. Your
+        actual rights and obligations will be determined based on the entity and
+        jurisdiction under which you choose to be regulated. There may be local laws and
+        regulations which prohibit or limit your rights to access, download,
+        distribute, disseminate, share or otherwise use any or all of the
+        documents and information published on this website.
+      </p>
+      <p>
+        <span class="page-footer-intro-blod">Risk Warning: </span>
+        Contracts for Difference (CFDs) are complex financial instruments and
+        come with a high risk of losing money rapidly due to leverage. Trade on
+        margin carries a high level of risk and may not be suitable for all
+        investors. Before deciding to trade Forex and CFDs, you should carefully
+        consider your trading objectives, level of experience and risk appetite.
+        The possibility exists that you could sustain a loss of some or all of
+        your initial trading capital. We recommend that you seek independent
+        advice and ensure you fully understand the risks involved before making
+        any investment decision. Please read the relevant risk disclosure
+        statements carefully before trading.
+      </p>
+    </div>
+  </div>
+  </div>
+  <div class="page-footer-bottom-box-bg">
+    <div class="page-footer-bottom-box">
+      <div class="page-footer-bottom">
+        <div>© 2026, <a href="/">EBC</a> Financial Group (SVG) LLC. All Rights Reserved.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script src="/ebc-static/js/whatsApp.js" defer></script>
+
+<style>
+    @media (max-width: 996px) {
+        .navigate-wrapper{
+            z-index: 999 !important;
+        }
+        #embeddedMessagingFrame{
+            font-size: 16px !important;
+        }
+    }
+</style>
+
+      
+    </div>
+    <script src="/ebc-static/js/ebc_public.js" defer data-nomerge></script>
+    <script src="/ebc-static/js/about-us-page.js" defer data-nomerge></script>
+
+
+
+    <script src="/static/dist/about-us_2e53baef.min.js" defer></script>
+
+</body>
+</html>

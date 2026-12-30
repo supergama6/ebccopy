@@ -1,0 +1,11 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M2.41406 27.7241H4.82786V37.4827H2.41406V27.7241Z" stroke="white" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="34" y="2.13794" width="2.41379" height="10.6897" stroke="white" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 16.8276H10.4138V25.7242H8V16.8276Z" stroke="white" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="14" y="11.0344" width="2.75862" height="6.89655" stroke="white" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="21" y="7.24133" width="2.41379" height="7.58621" stroke="white" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="28" y="11.0344" width="2.41379" height="7.58621" stroke="white" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M39 34C39 34 39 34.0248 39 34.0371C36.9325 34.297 35.2959 35.9332 35.0359 38C35.0235 38 35.0111 38 35.0012 38C34.9889 38 34.9765 38 34.9641 38C34.7041 35.9332 33.0675 34.297 31 34.0371C31 34.0248 31 34.0124 31 34C31 33.9876 31 33.9752 31 33.9629C33.065 33.703 34.7041 32.0668 34.9641 30C34.9765 30 34.9889 30 35.0012 30C35.0136 30 35.026 30 35.0359 30C35.2959 32.0668 36.9325 33.703 39 33.9629C39 33.9752 39 33.9876 39 34Z" stroke="#FF4B4E" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M35 28L35 15" stroke="white" stroke-dasharray="2 2"/>
+<path d="M28 34L7 34" stroke="white" stroke-dasharray="2 2"/>
+</svg>

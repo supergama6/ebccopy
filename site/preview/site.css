@@ -1,0 +1,40 @@
+.preview-form-message {
+  margin: .75em 0 0;
+  font: 14px/1.45 system-ui, sans-serif;
+  color: #096274;
+}
+.preview-interview, .preview-embed a {
+  display: inline-flex;
+  align-items: center;
+  padding: .65em 1em;
+  border-radius: 99px;
+  background: #fff;
+  color: #0e3847;
+  font: 14px/1.4 system-ui, sans-serif;
+  text-decoration: none;
+}
+.preview-interview {
+  position: absolute;
+  left: 50%;
+  bottom: 1em;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  z-index: 1;
+}
+.preview-embed {
+  min-height: 11rem;
+  display: grid;
+  place-items: center;
+  background: #132831;
+}
+
+
+/* Keep carousel controls clickable when the current slide spans the hero. */
+body.home-performance .section1 .bottomNavigator {
+  z-index: 12;
+}
+
+body.home-performance #section6VideoModal {
+  z-index: 2147483647;
+}
+

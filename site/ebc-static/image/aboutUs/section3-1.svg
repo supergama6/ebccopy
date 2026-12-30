@@ -1,0 +1,28 @@
+<svg width="120" height="60" viewBox="0 0 120 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_5495_18838)">
+<mask id="mask0_5495_18838" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="61">
+<path d="M0 0.410156V60.4102H120V0.410156H0Z" fill="white"/>
+</mask>
+<g mask="url(#mask0_5495_18838)">
+<path d="M0 0.410156V60.4102H120V0.410156H0Z" fill="#012169"/>
+<path d="M0 0.410156L120 60.4102ZM120 0.410156L0 60.4102Z" fill="black"/>
+<path d="M0 0.410156L120 60.4102M120 0.410156L0 60.4102" stroke-width="12" stroke="white"/>
+<mask id="mask1_5495_18838" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="61">
+<path d="M60 30.4102H120V60.4102L60 30.4102ZM60 30.4102V60.4102H0L60 30.4102ZM60 30.4102H0V0.410156L60 30.4102ZM60 30.4102V0.410156H120L60 30.4102Z" fill="white"/>
+</mask>
+<g mask="url(#mask1_5495_18838)">
+<path d="M0 0.410156L120 60.4102ZM120 0.410156L0 60.4102Z" fill="black"/>
+<path d="M0 0.410156L120 60.4102M120 0.410156L0 60.4102" stroke-width="8" stroke="#C8102E"/>
+</g>
+<path d="M60 0.410156V60.4102ZM0 30.4102H120Z" fill="black"/>
+<path d="M60 0.410156V60.4102M0 30.4102H120" stroke-width="20" stroke="white"/>
+<path d="M60 0.410156V60.4102ZM0 30.4102H120Z" fill="black"/>
+<path d="M60 0.410156V60.4102M0 30.4102H120" stroke-width="12" stroke="#C8102E"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_5495_18838">
+<rect width="120" height="60" fill="white"/>
+</clipPath>
+</defs>
+</svg>

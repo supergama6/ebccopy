@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en" data-fitter="true">
+  <head>
+<link rel="stylesheet" href="/preview/site.css">
+<script src="/preview/site.js"></script>
+
+    <title>Trading Tools and Indicators | EBC Financial Group</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta property="og:image" content="https://www.ebc.com/ebc-static/image/common/logo.jpg?t=20260626">
+    <link rel="alternate" hreflang="en" href="https://www.ebc.com/tools/" />
+    <link
+      rel="alternate"
+      hreflang="zh-Hans"
+      href="https://www.ebc.com/zh-cn/tools/"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh-Hant"
+      href="https://www.ebc.com/zh/tools/"
+    />
+    <link rel="alternate" hreflang="ja" href="https://www.ebc.com/jp/tools/" />
+    <link rel="alternate" hreflang="ko" href="https://www.ebc.com/kr/tools/" />
+    <link rel="alternate" hreflang="th" href="https://www.ebc.com/th/tools/" />
+    <link rel="alternate" hreflang="ug" href="https://www.ebc.com/ug/tools/" />
+    <link rel="alternate" hreflang="id" href="https://www.ebc.com/id/tools/" />
+    <link rel="alternate" hreflang="vi" href="https://www.ebc.com/vi/tools/" />
+    <link rel="alternate" hreflang="pt" href="https://www.ebc.com/pt/tools/" />
+    <link rel="alternate" hreflang="es" href="https://www.ebc.com/es/tools/" />
+    <link rel="alternate" hreflang="ru" href="https://www.ebc.com/ru/tools/" />
+    <link rel="alternate" hreflang="hi" href="https://www.ebc.com/hi/tools/" />
+    <link rel="alternate" hreflang="ar" href="https://www.ebc.com/ar/tools/" />
+    <link rel="alternate" hreflang="mn" href="https://www.ebc.com/mn/tools/" />
+    <link rel="alternate" hreflang="uz" href="https://www.ebc.com/uz/tools/" />
+    <link rel="alternate" hreflang="kk" href="https://www.ebc.com/kk/tools/" />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://www.ebc.com/tools/"
+    />
+    <meta name="description" content="EBC offers trading analysis tools and indicators that help enhance decision-making accuracy, refine your strategies, and strengthen your competitive advantage.">
+    <link rel="canonical" href="https://www.ebc.com/tools/" />
+    <meta name="format-detection" content="telephone=no" />
+        <link
+      href="/vendor-assets/google-fonts/e9b1df282f794.css"
+      rel="stylesheet"
+    />
+
+
+
+    <link rel="stylesheet" href="/static/dist/tools_55597dc4.min.css">
+
+<script data-ebc-attr>(function () {
+  'use strict';
+
+  var COOKIE = 'ebc_attr';
+  var TTL = 86400; // 秒
+  var BID_RE = /^[\w-]{1,64}$/;
+  var UTM_KEY_RE = /^utm_[a-z0-9_]{1,30}$/i;
+  var UTM_MAX_KEYS = 10;
+  var UTM_MAX_LEN = 200;
+  var HOST_HINT = 'client.'; // 快速过滤
+  var TARGET_HOST = /^client\.(?!.*ebccrm\.)[a-z0-9.-]+$/i; // CRM 域名（含镜像站），排除合作方 ebccrm
+  var TARGET_PATH = /^\/(signup|signin)\/?$/;
+  var LANDING_PATH = /^\/signup-c\/?$/;
+
+  function now() {
+    return Math.floor(Date.now() / 1000);
+  }
+
+  function hasKeys(o) {
+    for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) return true;
+    return false;
+  }
+
+  // 从查询串中取 utm_* 参数（带数量、长度限制）
+  function pickUtm(search) {
+    var out = {};
+    var n = 0;
+    try {
+      new URLSearchParams(search).forEach(function (v, k) {
+        if (n >= UTM_MAX_KEYS || !UTM_KEY_RE.test(k) || v === '' || v.length > UTM_MAX_LEN) return;
+        if (!Object.prototype.hasOwnProperty.call(out, k)) n++;
+        out[k] = v;
+      });
+    } catch (e) {}
+    return out;
+  }
+
+  function utmToQuery(utm) {
+    var p = new URLSearchParams();
+    for (var k in utm) if (Object.prototype.hasOwnProperty.call(utm, k)) p.set(k, utm[k]);
+    return p.toString();
+  }
+
+  function readRecord() {
+    var m = document.cookie.match(new RegExp('(?:^|;\\s*)' + COOKIE + '=([^;]*)'));
+    if (!m) return null;
+    // 格式：ad.<bid>.<ts>[.<utm 查询串>] 或 o..<ts>
+    var raw;
+    try {
+      raw = decodeURIComponent(m[1]);
+    } catch (e) {
+      return null;
+    }
+    var p = raw.match(/^(ad|o)\.([\w-]*)\.(\d+)(?:\.(.*))?$/);
+    if (!p) return null;
+    var ts = parseInt(p[3], 10);
+    if (!ts || now() - ts >= TTL || ts > now() + 60) return null;
+    if (p[1] === 'ad' && BID_RE.test(p[2])) return { type: 'ad', bid: p[2], ts: ts, utm: pickUtm(p[4] || '') };
+    if (p[1] === 'o') return { type: 'o', bid: '', ts: ts, utm: {} };
+    return null;
+  }
+
+  function writeRecord(rec) {
+    // 写到主域（www.ebc.com → .ebc.com，www.ebc.site → .ebc.site），本地/IP 不设 domain
+    var host = location.hostname;
+    var labels = host.split('.');
+    var isIp = /^[\d.]+$/.test(host) || host.indexOf(':') !== -1;
+    var domain = !isIp && labels.length >= 2 ? '; domain=.' + labels.slice(-2).join('.') : '';
+    var secure = location.protocol === 'https:' ? '; secure' : '';
+    var value = rec.type + '.' + rec.bid + '.' + rec.ts;
+    var q = utmToQuery(rec.utm);
+    if (q) value += '.' + q;
+    document.cookie =
+      COOKIE + '=' + encodeURIComponent(value) + '; max-age=' + TTL + '; path=/' + domain + '; samesite=lax' + secure;
+  }
+
+  function urlBid() {
+    var m = location.search.match(/[?&]bid=([^&#]*)/);
+    if (!m) return '';
+    var v;
+    try {
+      v = decodeURIComponent(m[1].replace(/\+/g, ' '));
+    } catch (e) {
+      return '';
+    }
+    return BID_RE.test(v) ? v : '';
+  }
+
+  var pageUtm = pickUtm(location.search);
+  var rec = readRecord();
+  if (!rec) {
+    var b = urlBid();
+    rec = b ? { type: 'ad', bid: b, ts: now(), utm: pageUtm } : { type: 'o', bid: '', ts: now(), utm: {} };
+    try {
+      writeRecord(rec);
+    } catch (e) {}
+  }
+
+  // /signup、/signin：投放用户用记录的 bid + utm
+  var adParams = null;
+  if (rec.type === 'ad') {
+    adParams = { bid: rec.bid };
+    for (var k in rec.utm) if (Object.prototype.hasOwnProperty.call(rec.utm, k)) adParams[k] = rec.utm[k];
+  }
+  // /signup-c（落地页自己的注册链接）：只补当前 URL 的 utm
+  var landingParams = hasKeys(pageUtm) ? pageUtm : null;
+
+  // 自然流量且当前 URL 无 utm：什么都不做
+  if (!adParams && !landingParams) return;
+
+  function rewrite(url) {
+    if (!url || typeof url !== 'string' || url.indexOf(HOST_HINT) === -1) return url;
+    var u;
+    try {
+      u = new URL(url, location.href);
+    } catch (e) {
+      return url;
+    }
+    if (!TARGET_HOST.test(u.hostname)) return url;
+    var params = TARGET_PATH.test(u.pathname) ? adParams : LANDING_PATH.test(u.pathname) ? landingParams : null;
+    if (!params) return url;
+    var changed = false;
+    for (var key in params) {
+      if (Object.prototype.hasOwnProperty.call(params, key) && u.searchParams.get(key) !== params[key]) {
+        u.searchParams.set(key, params[key]);
+        changed = true;
+      }
+    }
+    return changed ? u.toString() : url;
+  }
+
+  function fixAnchor(a) {
+    var href = a.getAttribute('href');
+    var next = rewrite(href);
+    if (next !== href) a.setAttribute('href', next);
+  }
+
+  function fixAll() {
+    var list = document.querySelectorAll('a[href*="' + HOST_HINT + '"]');
+    for (var i = 0; i < list.length; i++) fixAnchor(list[i]);
+  }
+
+  function onPointer(e) {
+    var el = e.target;
+    while (el && el.nodeType === 1 && el.tagName !== 'A') el = el.parentNode;
+    if (el && el.tagName === 'A' && el.hasAttribute('href')) fixAnchor(el);
+  }
+
+  // 动态渲染（Vue 等）的链接：点击/中键/右键复制前兜底改写
+  ['mousedown', 'touchstart', 'click', 'auxclick', 'contextmenu', 'keydown'].forEach(function (type) {
+    document.addEventListener(type, onPointer, { capture: true, passive: true });
+  });
+
+  // 通过 JS 打开注册页的情况（仅投放用户，避免无谓改动原生 window.open）
+  var rawOpen = window.open;
+  if (adParams && typeof rawOpen === 'function') {
+    window.open = function (url) {
+      var args = Array.prototype.slice.call(arguments);
+      args[0] = rewrite(url);
+      return rawOpen.apply(window, args);
+    };
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', fixAll);
+  } else {
+    fixAll();
+  }
+  window.addEventListener('load', fixAll);
+})();</script></head>
+
+  <body>
+    
+
+<link
+  rel="preload"
+  as="style"
+  href="/vendor-assets/google-fonts/0ab488107835e.css"
+  
+/>
+<link
+  href="/vendor-assets/google-fonts/0ab488107835e.css"
+  rel="stylesheet"
+  media="print"
+  onload="this.media='all'"
+/>
+<style>
+  body {
+    font-family: "Inter", "Noto Sans SC", "Noto Sans", sans-serif;
+  }
+</style>
+<link rel="stylesheet" href="/ebc-static/css/headerFooter.css" />
+<div id="navigateHoverBg" class="pc"></div>
+<div class="mobileLangList langList mobile">
+  
+  <a href="https://www.ebc.com/th/tools/" class="lang body-14_regular">ภาษาไทย</a>
+  <a href="https://www.ebc.com/es/tools/" class="lang body-14_regular">Español</a>
+  <a href="https://www.ebc.com/pt/tools/" class="lang body-14_regular">Português</a>
+  <a href="https://www.ebc.com/kr/tools/" class="lang body-14_regular">한국어</a>
+  <a href="https://www.ebc.com/zh-cn/tools/" class="lang body-14_regular">简体中文</a>
+  <a href="https://www.ebc.com/zh/tools/" class="lang body-14_regular">繁體中文</a>
+  <a href="https://www.ebc.com/jp/tools/" class="lang body-14_regular">日本語</a>
+  <a href="https://www.ebc.com/vi/tools/" class="lang body-14_regular">Tiếng Việt</a>
+  <a href="https://www.ebc.com/id/tools/" class="lang body-14_regular">Bahasa Indonesia</a>
+  <a href="https://www.ebc.com/mn/tools/" class="lang body-14_regular">Монгол</a>
+  <a href="https://www.ebc.com/ug/tools/" class="lang body-14_regular">ئۇيغۇر تىلى</a>
+  <a href="https://www.ebc.com/ar/tools/" class="lang body-14_regular">العربية</a>
+  <a href="https://www.ebc.com/ru/tools/" class="lang body-14_regular">Русский</a>
+  <a href="https://www.ebc.com/hi/tools/" class="lang body-14_regular">हिन्दी</a>
+    <a href="https://www.ebc.com/uz/tools/" class="lang body-14_regular">O‘zbekcha</a>
+  <a href="https://www.ebc.com/kk/tools/" class="lang body-14_regular">Қазақша</a>
+  </div>
+<div id="page-navigate" class="en navigate-wrapper cn-font-family">
+  <div class="navigate-box box-border flex justify-between items-center">
+    <div class="navigate-logo">
+      <a href="/">
+        <img
+          class="navigate-logo-img"
+          src="/ebc-static/image/navigate/ebcEn.svg"
+          alt=""
+        />
+        <img
+          class="navigate-logo-img navigate-logo-img-w"
+          src="/ebc-static/image/navigate/ebcEnW.svg"
+          alt=""
+        />
+      </a>
+      <div class="language showLanguage mobile" id="langSelectorM">
+        <div class="flex items-center langWord">
+          <span class="md-footnote-regular_12">English</span>
+        </div>
+      </div>
+      <a id="menu" href="javascript:;"
+        ><span class="iconfont icon-navigate-menu mobile"></span
+      ></a>
+    </div>
+    <div id="linkBox" class="navigate-links navigate-link-box-close">
+      <div id="linkList" class="navigate-menu-list">
+        <div class="navigate-menu-item">
+          <div class="navigate-menu-item-top">
+            <a
+              class="navigate-menu-item-top-link body-14_medium word1"
+              href="javascript:;"
+              >Trading<span class="iconfont icon-a-down"></span
+            ></a>
+          </div>
+          <div class="navigate-menu-item-content">
+            <div class="navigate-menu-item-content-box">
+              <div
+                class="navigate-menu-item-content-label cn-font-family-title word1"
+              >
+                Trading
+              </div>
+              <div class="navigate-menu-item-content-value">
+                <div
+                  class="navigate-menu-item-content-value-label body-14_regular md-footnote-regular_12 word2"
+                >
+                  Trading Products
+                </div>
+                <a
+                  class="body-16_regular word4"
+                  href="/trading-product/commodity/"
+                  >Commodities</a
+                >
+                <a class="body-16_regular word3" href="/trading-product/forex/"
+                  >Forex</a
+                >
+                <a
+                  class="body-16_regular word5"
+                  href="/trading-product/index-cfds/"
+                  >Indices</a
+                >
+                <a
+                  class="body-16_regular word6"
+                  href="/trading-product/share-cfds/"
+                  >Stocks  <svg style="display:inline-block; transform: translateY(1.3px);" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13.1047 9.45026C11.3673 5.64572 12.4881 4.42487 12.4994 4.41256C12.519 4.39286 12.5216 4.36162 12.5066 4.33687C12.4906 4.31354 12.4611 4.30489 12.4346 4.31576C12.4095 4.32524 9.99138 5.34385 10.2957 7.60173C9.63182 6.99964 6.53377 3.90628 8.42908 0.270506C8.44074 0.247225 8.43712 0.219564 8.4196 0.201384C8.40283 0.182501 8.37555 0.176713 8.35339 0.186163C8.31231 0.202871 7.34554 0.621084 6.57547 1.6768C5.86476 2.64829 5.2034 4.36733 6.09372 7.02783C6.41769 8.28011 5.80688 9.29439 5.47972 9.72491C5.56008 9.42823 5.66149 8.92509 5.64471 8.34765C5.61854 7.50264 5.31671 6.33494 4.02821 5.58015C4.00856 5.56858 3.9828 5.56917 3.96349 5.58305C3.94395 5.5991 3.93515 5.62228 3.94094 5.64635C3.94535 5.66888 4.42741 7.89185 3.58179 8.92003C2.85169 9.80783 2.13687 11.3522 2.52374 12.7826C2.84842 13.9788 3.8617 14.8927 5.53634 15.4963C5.96614 15.6294 6.37662 15.7313 6.831 15.817C6.86007 15.8236 6.88952 15.8055 6.89825 15.777C6.90698 15.7465 6.89316 15.7152 6.86589 15.7022C6.00565 15.3255 5.11854 14.5401 5.77773 12.9455C6.40561 11.5704 6.29325 10.8622 6.16708 10.5583C6.49174 10.7429 7.13633 11.2229 6.97525 12.0656C6.97124 12.0897 6.98176 12.1158 7.00355 12.1281C7.02538 12.142 7.05194 12.1405 7.07154 12.1237C7.09197 12.1078 9.02986 10.4966 8.1489 8.52222C8.58293 8.7753 9.73372 9.65952 9.05528 11.6911C8.82905 12.5637 9.44457 13.192 9.47034 13.2189C9.49078 13.2385 9.52167 13.2422 9.5453 13.2262C9.56817 13.2116 9.57763 13.1811 9.56786 13.1542C9.54791 13.0996 9.08865 11.8496 10.0849 11.1589C10.0318 11.4803 9.94853 12.2736 10.3052 12.7063C10.6247 13.0968 10.9346 13.7352 10.84 14.3592C10.7735 14.7976 10.5172 15.1685 10.0744 15.4579C10.0489 15.4761 10.0398 15.5074 10.0529 15.535C10.0653 15.5626 10.0969 15.575 10.1252 15.5662C11.2188 15.2004 12.6528 14.474 13.2774 13.0888C13.7395 12.0687 13.6814 10.8449 13.1047 9.45026Z" fill="#A52933"></path></svg></a
+                >
+                <a class="body-16_regular word7" href="/trading-product/etf/"
+                  >ETFs <svg style="display:inline-block; transform: translateY(1.3px);" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13.1047 9.45026C11.3673 5.64572 12.4881 4.42487 12.4994 4.41256C12.519 4.39286 12.5216 4.36162 12.5066 4.33687C12.4906 4.31354 12.4611 4.30489 12.4346 4.31576C12.4095 4.32524 9.99138 5.34385 10.2957 7.60173C9.63182 6.99964 6.53377 3.90628 8.42908 0.270506C8.44074 0.247225 8.43712 0.219564 8.4196 0.201384C8.40283 0.182501 8.37555 0.176713 8.35339 0.186163C8.31231 0.202871 7.34554 0.621084 6.57547 1.6768C5.86476 2.64829 5.2034 4.36733 6.09372 7.02783C6.41769 8.28011 5.80688 9.29439 5.47972 9.72491C5.56008 9.42823 5.66149 8.92509 5.64471 8.34765C5.61854 7.50264 5.31671 6.33494 4.02821 5.58015C4.00856 5.56858 3.9828 5.56917 3.96349 5.58305C3.94395 5.5991 3.93515 5.62228 3.94094 5.64635C3.94535 5.66888 4.42741 7.89185 3.58179 8.92003C2.85169 9.80783 2.13687 11.3522 2.52374 12.7826C2.84842 13.9788 3.8617 14.8927 5.53634 15.4963C5.96614 15.6294 6.37662 15.7313 6.831 15.817C6.86007 15.8236 6.88952 15.8055 6.89825 15.777C6.90698 15.7465 6.89316 15.7152 6.86589 15.7022C6.00565 15.3255 5.11854 14.5401 5.77773 12.9455C6.40561 11.5704 6.29325 10.8622 6.16708 10.5583C6.49174 10.7429 7.13633 11.2229 6.97525 12.0656C6.97124 12.0897 6.98176 12.1158 7.00355 12.1281C7.02538 12.142 7.05194 12.1405 7.07154 12.1237C7.09197 12.1078 9.02986 10.4966 8.1489 8.52222C8.58293 8.7753 9.73372 9.65952 9.05528 11.6911C8.82905 12.5637 9.44457 13.192 9.47034 13.2189C9.49078 13.2385 9.52167 13.2422 9.5453 13.2262C9.56817 13.2116 9.57763 13.1811 9.56786 13.1542C9.54791 13.0996 9.08865 11.8496 10.0849 11.1589C10.0318 11.4803 9.94853 12.2736 10.3052 12.7063C10.6247 13.0968 10.9346 13.7352 10.84 14.3592C10.7735 14.7976 10.5172 15.1685 10.0744 15.4579C10.0489 15.4761 10.0398 15.5074 10.0529 15.535C10.0653 15.5626 10.0969 15.575 10.1252 15.5662C11.2188 15.2004 12.6528 14.474 13.2774 13.0888C13.7395 12.0687 13.6814 10.8449 13.1047 9.45026Z" fill="#A52933"></path></svg></a
+                >
+                
+                
+              </div>
+              <div class="navigate-menu-item-content-value">
+                <div
+                  class="navigate-menu-item-content-value-label body-14_regular md-footnote-regular_12 word8"
+                >
+                  Accounts & Conditions
+                </div>
+                <a class="body-16_regular word9" href="/trading-account/"
+                  >Trading Accounts</a
+                >
+                <a class="body-16_regular word10" href="/leverage-margin/"
+                  >Leverage & Margin</a
+                >
+                <a class="body-16_regular word11" href="/funding/"
+                  >Deposits & Withdrawals</a
+                >
+                <a class="body-16_regular word12" href="/cfd-dividend/"
+                  >Dividends</a
+                >
+                <a class="body-16_regular word13" href="/service/"
+                  >Institutional Services</a
+                >
+                <a class="body-16_regular word14" href="/technology/"
+                  >Financial Technology
+                </a>
+              </div>
+
+              <div class="navigate-menu-item-content-value">
+                <div
+                  class="navigate-menu-item-content-value-label body-14_regular md-footnote-regular_12 word15"
+                >
+                  Trading Tools
+                </div>
+                <a class="body-16_regular word16" href="/mobile/">EBC App</a>
+
+                <a class="body-16_regular word16" href="/mt4-forex-trading-app/">MT4 Download</a>
+                <a class="body-16_regular word17" href="/MT5/">MT5 Download</a>
+                <a class="body-16_regular word19" href="/PAMM/">PAMM</a>
+                <a class="body-16_regular word18" href="/tools/"
+                  >Analytical Tools & Indicators
+                </a>
+                <a class="body-16_regular word18" href="/orderflow/"
+                  >Order Flow Tools</a
+                >
+                <a class="body-16_regular word20" href="/market-analysis"
+                  >Market Analysis</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="navigate-menu-item">
+          <div class="navigate-menu-item-top">
+            <a
+              class="navigate-menu-item-top-link body-14_medium word21"
+              href="/forex/"
+              >Academy</a
+            >
+          </div>
+        </div>
+        <div class="navigate-menu-item">
+          <div class="navigate-menu-item-top">
+            <a
+              class="navigate-menu-item-top-link body-14_medium word29"
+              href="javascript:;"
+              >About EBC<span class="iconfont icon-a-down"></span
+            ></a>
+          </div>
+          <div class="navigate-menu-item-content">
+            <div class="navigate-menu-item-content-box">
+              <div
+                class="navigate-menu-item-content-label cn-font-family-title word29"
+              >
+                About EBC
+              </div>
+              <div class="navigate-menu-item-content-value">
+                <div
+                  class="navigate-menu-item-content-value-label body-14_regular md-footnote-regular_12 word29"
+                >
+                  About EBC
+                </div>
+                <a class="body-16_regular word30" href="/about-us/">WHY EBC</a>
+                <a class="body-16_regular" href="/careers">Join Us</a>
+                <a class="body-16_regular word30" href="/about-us/awards/">Awards and Honours</a>
+                <a class="body-16_regular word31" href="/ESG"
+                  >Sustainability & Impact</a
+                >
+                <a class="body-16_regular word32" href="/forex/ebc-official/"
+                  >EBC News</a
+                >
+                <a
+                  class="body-16_regular word32 ebcNoticeA"
+                  href="/forex/ebc-notice/"
+                  >Announcements</a
+                >
+              </div>
+
+              <div class="navigate-menu-item-content-value">
+                <div
+                  class="navigate-menu-item-content-value-label body-14_regular md-footnote-regular_12 word35"
+                >
+                  Partners
+                </div>
+                <a class="body-16_regular word36" href="/FCB">FC Barcelona</a>
+                <a class="body-16_regular word37" href="/partners/oxford/"
+                  >University of Oxford</a
+                >
+                <a class="body-16_regular word38" href="/partners"
+                  >Partner Programme</a
+                >
+              </div>
+              <div class="navigate-menu-item-content-value pc">
+                <div
+                  class="navigate-menu-item-content-value-label body-14_regular md-footnote-regular_12 word35 ebchelpafter"
+                >
+                  Customer Service
+                </div>
+                
+                <a class="body-16_regular word34" href="/official-verification"
+                  >Official Channel Verification</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="navigate-menu-item">
+          <div class="navigate-menu-item-top">
+            <a
+              class="navigate-menu-item-top-link body-14_medium word22"
+              href="/activityList"
+              >Activities</a
+            >
+          </div>
+        </div>
+
+        <div class="navigate-menu-item">
+          <div class="navigate-menu-item-top">
+            <a
+              class="navigate-menu-item-top-link body-14_medium word39"
+              href="/copytrading/"
+              >Copy Trading</a
+            >
+          </div>
+        </div>
+        <div class="navigate-menu-item mobile">
+          <div class="navigate-menu-item-top ebchelpinner">
+            
+          </div>
+        </div>
+        <div class="navigate-menu-item mobile">
+          <div class="navigate-menu-item-top">
+            <a
+              class="navigate-menu-item-top-link body-14_medium word39"
+              href="/official-verification"
+              >Official Channel Verification</a
+            >
+          </div>
+        </div>
+      </div>
+      <div class="navigate-entry">
+        <div class="navigate-entry-link flex items-center">
+          <a href="/FCA/" class="secondary-default_medium word40">FCA Intro</a>
+          <a
+            href="https://client.ebc.com/signup?bid=4m3l31"
+            rel="nofollow"
+            target="_blank"
+            class="primary-default_medium box-border word41"
+          >
+            Register
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g clip-path="url(#clip0_27318_6070)">
+                <path
+                  d="M11.8333 9.66666C11.8333 9.94281 11.6094 10.1667 11.3333 10.1667C11.0571 10.1667 10.8333 9.94281 10.8333 9.66666V5.8737L3.68679 13.0202C3.49153 13.2154 3.17502 13.2154 2.97976 13.0202C2.7845 12.8249 2.7845 12.5084 2.97976 12.3131L10.1262 5.16666H6.33328C6.05713 5.16666 5.83328 4.94281 5.83328 4.66666C5.83328 4.39052 6.05713 4.16666 6.33328 4.16666H11.3333C11.6094 4.16666 11.8333 4.39052 11.8333 4.66666V9.66666Z"
+                  fill="#A52933"
+                />
+              </g>
+              <defs>
+                <clipPath id="clip0_27318_6070">
+                  <rect width="16" height="16" fill="white" />
+                </clipPath>
+              </defs>
+            </svg>
+          </a>
+          <a
+            href="https://client.ebc.com/signin?bid=4m3l31"
+            rel="nofollow"
+            target="_blank"
+            class="nav-link body-14_medium box-border word42"
+            >Login</a
+          >
+        </div>
+        <div
+          class="language cursor-pointer flex flex-col justify-start pc"
+          id="langSelector"
+        >
+          <div class="flex items-center">
+            <span class="body-14_regular">English</span>
+            <img src="/ebc-static/image/navigate/openListIcon.svg" alt="" />
+          </div>
+           <div class="langList">
+            
+            <a href="https://www.ebc.com/th/tools/" class="lang body-14_medium">ภาษาไทย</a>
+             <a href="https://www.ebc.com/es/tools/" class="lang body-14_medium">Español</a>
+            <a href="https://www.ebc.com/pt/tools/" class="lang body-14_medium">Português</a>
+            <a href="https://www.ebc.com/kr/tools/" class="lang body-14_medium">한국어</a>
+            <a href="https://www.ebc.com/zh-cn/tools/" class="lang body-14_regular">简体中文</a>
+            <a href="https://www.ebc.com/zh/tools/" class="lang body-14_medium">繁體中文</a>
+            <a href="https://www.ebc.com/jp/tools/" class="lang body-14_medium">日本語</a>
+            <a href="https://www.ebc.com/vi/tools/" class="lang body-14_medium">Tiếng Việt</a>
+            <a href="https://www.ebc.com/id/tools/" class="lang body-14_medium">Bahasa Indonesia</a>
+            <a href="https://www.ebc.com/mn/tools/" class="lang body-14_medium">Монгол</a>
+            <a href="https://www.ebc.com/ug/tools/" class="lang body-14_medium">ئۇيغۇر تىلى</a>
+            <a href="https://www.ebc.com/ar/tools/" class="lang body-14_medium">العربية</a>
+            <a href="https://www.ebc.com/ru/tools/" class="lang body-14_medium">Русский</a>
+            <a href="https://www.ebc.com/hi/tools/" class="lang body-14_medium">हिन्दी</a>
+                        <a href="https://www.ebc.com/uz/tools/" class="lang body-14_medium">O‘zbekcha</a>
+            <a href="https://www.ebc.com/kk/tools/" class="lang body-14_medium">Қазақша</a>
+                       </div>
+        </div>
+        <span class="iconfont sm-navigate-menu icon-navigate-menu"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/ebc-static/js/headerFooter.js" defer ></script>
+<script>
+  document.body.classList.add("en");
+</script>
+
+    <div class="EAHeader flex box-border">
+      <div class="EAHeaderMain">
+        <h1 class="EATitle super_large-72_bold md-title-32_bold word1">Analytical Tools & Indicators</h1>
+        <h2 class="EADesc subtitle-20_regular md-body-14_regular word2">Elevate your trading with EBC's exclusive suite of MT4/MT5 indicators and proprietary analysis tools—empowering precise decisions and superior account performance</h2>
+      <a href="https://client.ebc.com/signup?bid=4m3l31" target="_blank" class="toolsBtn primary-default_large cursor-pointer">
+            <span class="word4">Register Now</span>
+            <span class="iconfont icon-right"></span>
+        </a>
+</div>
+      <img
+        src="/ebc-static/image/tools/EAContainer1.png"
+        alt=""
+        class="EAHeaderModel"
+      />
+    </div>
+    <div class="EAAdChart">
+      <div class="contentBox">
+      <h2 class="scroll-fade-up  title-48_bold md-title-24_bold">TradingView Advanced Charts</h2>
+      <div class="scroll-fade-up subtitle-20_regular md-footnote-regular_12 EAAdChartDesc">Analyse market trends from every angle with multi-chart layouts, advanced technical indicators, and powerful drawing tools</div>
+      <img class="scroll-fade-up EAAdChartModel" src="/ebc-static/image/tools/section2NewModel.png" alt="" />
+      <div class="EAAdChartList flex items-start scroll-fade-up">
+        <div>
+          <img src="/ebc-static/image/tools/section2NewLogo1.webp" alt="">
+          <div class="subtitle-20_medium md-subtitle-18_medium EAAdChartListTitle">Multi-Chart Layouts</div>
+          <div class="body-14_regular md-footnote-regular_12">View multiple charts on one screen to improve analysis efficiency</div>
+        </div>
+        <div>
+          <img src="/ebc-static/image/tools/section2NewLogo2.webp" alt="">
+          <div class="subtitle-20_medium md-subtitle-18_medium EAAdChartListTitle">Advanced Technical Indicators</div>
+          <div class="body-14_regular md-footnote-regular_12">Access advanced and custom indicators for free</div>
+        </div>
+        <div>
+          <img src="/ebc-static/image/tools/section2NewLogo3.webp" alt="">
+          <div class="subtitle-20_medium md-subtitle-18_medium EAAdChartListTitle">Drawing Tools</div>
+          <div class="body-14_regular md-footnote-regular_12">Use 100+ tools across 14 categories to visualise trend patterns with ease</div>
+        </div>
+      </div>
+      <a href="https://client.ebc.com/signup?bid=4m3l31" target="_blank" class="EAAdChartBtn scroll-fade-up primary-default_large">Try Now</a>
+    </div>
+    </div>
+    <div class="EAAnalyze">
+      <div class="contentBox">
+        <div class="EAAnalyzeCardList flex scroll-fade-up">
+          <div class="EAAnalyzeCard">
+            <img src="/ebc-static/image/tools/EALogo1.svg" alt="" />
+            <div class="body-14_regular md-body-14_reguar word3">The EBC Account Analysis System provides an in-depth analysis of your trading performance to help optimise investment strategies.</div>
+            <div class="splitLine pc"></div>
+          </div>
+          <div class="EAAnalyzeCard">
+            <img src="/ebc-static/image/tools/EALogo2.svg" alt="" />
+            <div class="body-14_regular md-body-14_medium word4">Use practical indicators to track market trends and seize trading opportunities.</div>
+          </div>
+         
+        </div>
+        <h2
+          class="title-48_bold md-title-24_bold EAAnalyzeTitle text-center scroll-fade-up word5"
+        >Account Analysis System</h2>
+        <h3
+          class="subtitle-20_regular md-footnote-regular_12 EAAnalyzeDesc text-center scroll-fade-up word6"
+        >EBC's exclusive P&L and backtesting tool analyses every trade in depth, helping you refine your strategy with precision</h3>
+        <div class="EAAnalyzeToolsSwiper scroll-fade-up">
+        <div class="EAAnalyzeToolsCardList  swiper-wrapper flex">
+          <div class="EAAnalyzeToolsCard  swiper-slide">
+            <div class="EAAnalyzeToolsImg">
+              <div class="EAAnalyzeToolsImgWithWord">
+                <div class="footnote-regular_12 word7">Profit Rate</div>
+                <div class="EAAnalyzeToolsImgWithWordCenter">
+                  <div class="EAAnalyzeToolsImgCenterLeft">
+                    <div
+                      class="EAAnalyzeToolsImgCenterWordTop footnote-regular_12 word8"
+                    >Maximum Drawdown</div>
+                    <div
+                      class="EAAnalyzeToolsImgCenterWordBottom footnote-regular_12 word9"
+                    >Standard Deviation</div>
+                  </div>
+                  <img
+                    src="/ebc-static/image/tools/EAAnalyzeToolImg1.png"
+                    alt=""
+                  />
+                  <div class="EAAnalyzeToolsImgCenterRight">
+                    <div
+                      class="EAAnalyzeToolsImgCenterWordTop footnote-regular_12 word10"
+                    >Profit <br>Factor</div>
+                    <div
+                      class="EAAnalyzeToolsImgCenterWordBottom footnote-regular_12 word11"
+                    >Sharpe Ratio</div>
+                  </div>
+                </div>
+                <div class="footnote-regular_12 word12">Winning Trades (Win Rate)</div>
+              </div>
+            </div>
+            <div
+              class="subtitle-20_medium md-body-16_medium EAAnalyzeToolsName text-center word13"
+            >Six-Dimensional Rating Chart</div>
+          </div>
+          <div class="EAAnalyzeToolsCard swiper-slide">
+            <div class="EAAnalyzeToolsImg">
+              <img src="/ebc-static/image/tools/EAAnalyzeToolImg2.png" alt="" />
+            </div>
+            <div
+              class="subtitle-20_medium md-body-16_medium EAAnalyzeToolsName text-center word14"
+            >Daily/Monthly Statistics</div>
+          </div>
+          <div class="EAAnalyzeToolsCard swiper-slide">
+            <div class="EAAnalyzeToolsImg">
+              <img src="/ebc-static/image/tools/EAAnalyzeToolImg3.png" alt="" />
+            </div>
+            <div
+              class="subtitle-20_medium md-body-16_medium EAAnalyzeToolsName text-center word15"
+            >Equity Curve</div>
+          </div>
+        </div>
+        </div>
+         <div class="mobile scroll-fade-up">
+        <div class="EAAnalyzeToolsCardPagenavition flex items-center justify-center">
+          <div class="active"></div>
+          <div></div>
+          <div></div>
+        </div>
+      </div>
+        <a href="https://ebcturbo.com/" target="_blank" class="EAAnalyzeToolsBtn primary-default_large scroll-fade-up cursor-pointer word16"
+          >Start Now</a
+        >
+      </div>
+    </div>
+    <div class="EAOrderAnaly">
+      <h2 class="scroll-fade-up title-48_bold md-title-24_bold text-center">Order Flow Analysis</h2>
+      <h3 class="subtitle-20_regular md-footnote-regular_12 text-center scroll-fade-up">Uncover the Hidden Behaviours of Major Players via Market Depth Data</h3>
+      <div class="EAOrderAnalyCardList flex justify-center items-center scroll-fade-up">
+        <div class="EAOrderAnalyCard">
+          <img src="/ebc-static/image/tools/orderAnalyModel1.png" alt="">
+          <div class="EAOrderAnalyTitle title-24_bold subtitle-20_bold text-center">40,000+</div>
+          <div class="EAOrderAnalyDesc body-14_regular text-center word19">The Choice of Professionals Worldwide</div>
+        </div>
+        <div class="EAOrderAnalyCard">
+          <img src="/ebc-static/image/tools/orderAnalyModel2.png" alt="">
+          <div class="EAOrderAnalyTitle title-24_bold subtitle-20_bold text-center">No. 1</div>
+          <div class="EAOrderAnalyDesc body-14_regular text-center word20">The Go-To Analysis Tool in Hedge Funds</div>
+        </div>
+        <div class="EAOrderAnalyCard">
+          <img src="/ebc-static/image/tools/orderAnalyModel3.png" alt="">
+          <div class="EAOrderAnalyTitle title-24_bold subtitle-20_bold text-center">No. 1</div>
+          <div class="EAOrderAnalyDesc body-14_regular text-center word21">Top-Ranked Analysis Technique in Futures</div>
+        </div>
+      </div>
+      <a href="https://client.ebc.com/signup?bid=4m3l31" target="_blank" class="EAOrderAnalyBtn primary-default_large cursor-pointer scroll-fade-up word22"
+          >Get It Now</a
+        >
+    </div>
+    <div class="EATech">
+      <div class="EATechTitle title-48_bold md-title-24_bold  text-center scroll-fade-up word23">Practical Technical Indicator Set</div>
+      <div class="EATechDesc subtitle-20_regular md-footnote-regular_12 text-center scroll-fade-up word24">Multi-angle market analysis and custom settings to help you identify trends precisely</div>
+      <div class="EATechList flex items-center scroll-fade-up">
+        <div class="EATechWordContainer">
+          <div class="EATechWord cursor-pointer active">
+            <div class="EATechWordTitle subtitle-20_regular md-subtitle-20_medium word25">Chart Overlay Tool</div>
+            <div class="EATechWordDesc body-16_regular md-content-14_regular word26">Compare two instruments by overlaying their price charts to analyse relative strength and pattern differences, and identify key breakout points.</div>
+          </div>
+          <div class="EATechWord cursor-pointer">
+            <div class="EATechWordTitle subtitle-20_regular md-subtitle-20_medium word27">MACD Indicator (Dual-Line)</div>
+            <div class="EATechWordDesc body-16_regular md-content-14_regular word28">Offers a more precise dual-line indicator than standard MACD for pinpointing optimal entry and exit points.</div>
+          </div>
+          <div class="EATechWord cursor-pointer">
+            <div class="EATechWordTitle subtitle-20_regular md-subtitle-20_medium word29">MTDriver P&L Statistics</div>
+            <div class="EATechWordDesc body-16_regular md-content-14_regular word30">Track P&L in real time across all timeframes to support precise trading strategy formulation.</div>
+          </div>
+          <div class="EATechWord cursor-pointer">
+            <div class="EATechWordTitle subtitle-20_regular md-subtitle-20_medium word31">Real-Time Price Alerts</div>
+            <div class="EATechWordDesc body-16_regular md-content-14_regular word32">Monitor market price fluctuations in real time and receive alerts when necessary.</div>
+          </div>
+        </div>
+        <div class="swiper EATechImgSwiper">
+        <div class="EATechImg swiper-wrapper">
+          <img src="/ebc-static/image/tools/EATechWord1.png" alt="" class="swiper-slide active">
+          <img src="/ebc-static/image/tools/EATechWord2.png" alt="" class="swiper-slide">
+          <img src="/ebc-static/image/tools/EATechWord3.png" alt="" class="swiper-slide">
+          <img src="/ebc-static/image/tools/EATechWord4.png" alt="" class="swiper-slide">
+        </div>
+        </div>
+      </div>
+      <div class="mobile scroll-fade-up">
+        <div class="EATechListPagenavition flex items-center justify-center">
+          <div class="active"></div>
+          <div></div>
+          <div></div>
+          <div></div>
+        </div>
+      </div>
+      
+      <a href="https://client.ebc.com/signup?bid=4m3l31" target="_blank" class="EATechBtn primary-default_large cursor-pointer scroll-fade-up word33"
+          >Get It Now</a
+        >
+    </div>
+   <div class="EACalculate">
+    <h2 class="EACalculateTitle title-48_bold md-title-24_bold  text-center scroll-fade-up word34">Calculate Every Trade</h2>
+    <h3 class="EACalculateDesc subtitle-20_regular md-footnote-regular_12 text-center scroll-fade-up word35">Make informed decisions with calculators that quantify risk and opportunity upfront</h3>
+    <a href="https://www.ebc.com/forex-tools/" class="EACalculateBtn flex justify-between items-center cursor-pointer scroll-fade-up">
+      <span class="word36">More Calculators</span>
+      <span class="iconfont icon-right"></span>
+    </a>
+    <div class="EACalculateList flex justify-center scroll-fade-up">
+      <a href="https://www.ebc.com/forex-tools/pivot-points-calculator/" class="EACalculateItem">
+        <img src="/ebc-static/image/tools/EACalculateItem1.svg" alt="">
+        <div class="subtitle-18_medium EACalculateItemTitle md-body-16_medium word51">Pivot Points Calculator</div>
+        <div class="body-14_regular EACalculateItemDesc word52">This pivot point calculator generates pivot points using four different methods in seconds. Just fill in the form with the previous period's data and press "Calculate".</div>
+        <div  class="EACalculateItemBtn secondary-default_medium word37">View Details</div>
+        <span class="iconfont icon-right mobile"></span>
+      </a>
+      <a href="https://www.ebc.com/forex-tools/fibonacci-calculator/" class="EACalculateItem">
+        <img src="/ebc-static/image/tools/EACalculateItem2.svg" alt="">
+        <div class="subtitle-18_medium EACalculateItemTitle md-body-16_medium word53">Fibonacci Calculator</div>
+        <div class="body-14_regular EACalculateItemDesc word54">The presented Fibonacci calculator will help you to generate four basic Fibonacci retracement values — 23.6%, 38.2%, 50% and 61.8%. All you need to do is to fill the current trend's highest and lowest values into the form below and press the "Calculate" button</div>
+        <div  class="EACalculateItemBtn secondary-default_medium word37">View Details</div>
+        <span class="iconfont icon-right mobile"></span>
+
+      </a>
+      <a href="https://www.ebc.com/forex-tools/pip-value-calculator/" class="EACalculateItem">
+        <img src="/ebc-static/image/tools/EACalculateItem3.svg" alt="">
+        <div class="subtitle-18_medium EACalculateItemTitle md-body-16_medium word55">Pip Value Calculator</div>
+        <div class="body-14_regular EACalculateItemDesc word56">Use this pip value calculator if you want to know the value of a single pip for any currency pair. Use this free Forex tool to calculate and plan your orders when dealing with many or exotic currency pairs. All you need to do is to fill the form below and press the "Calculate" button:</div>
+        <div  class="EACalculateItemBtn secondary-default_medium word37">View Details</div>
+        <span class="iconfont icon-right mobile"></span>
+
+      </a>
+      <a href="https://www.ebc.com/forex-tools/position-size-calculator/" class="EACalculateItem">
+        <img src="/ebc-static/image/tools/EACalculateItem4.svg" alt="">
+        <div class="subtitle-18_medium EACalculateItemTitle md-body-16_medium word57">Position Size Calculator</div>
+        <div class="body-14_regular EACalculateItemDesc word58">A free Forex tool that lets you calculate the size of the position in units and lots to accurately manage your risks. It works with all major currency pairs and crosses. It requires only a few input values, but allows you to tune it finely to your specific needs. All you need to do is fill in the form and press "Calculate".</div>
+        <div  class="EACalculateItemBtn secondary-default_medium word37">View Details</div>
+        <span class="iconfont icon-right mobile"></span>
+
+      </a>
+      <a href="https://www.ebc.com/forex-tools/risk-reward-calculator/" class="EACalculateItem">
+        <img src="/ebc-static/image/tools/EACalculateItem5.svg" alt="">
+        <div class="subtitle-18_medium EACalculateItemTitle md-body-16_medium word59">Risk and Reward Forex Calculator</div>
+        <div class="body-14_regular EACalculateItemDesc word60">
+                  The risk and reward calculator will help you to calculate the position's best targets and their respective reward-to-risk ratios based on the Fibonacci retracements from the local peak and bottom. It's a powerful tool to determine the potential risks before entering any positions
+                </div>
+        <div  class="EACalculateItemBtn secondary-default_medium word37">View Details</div>
+        <span class="iconfont icon-right mobile"></span>
+
+      </a>
+      <a href="https://www.ebc.com/forex-tools/gain-loss-percentage-calculator/" class="EACalculateItem">
+        <img src="/ebc-static/image/tools/EACalculateItem6.svg" alt="">
+        <div class="subtitle-18_medium EACalculateItemTitle md-body-16_medium word61">Gain and Loss Percentage Calculator</div>
+        <div class="body-14_regular EACalculateItemDesc word62">This online gain and loss percentage calculator quickly tells you what percentage of the account balance you have gained or lost. It also estimates a percentage of current balance required to get to the breakeven point again. Alternatively, you can enter the percentages and see the size of your gain or loss in currency.</div>
+        <div  class="EACalculateItemBtn secondary-default_medium word37">View Details</div>
+        <span class="iconfont icon-right mobile"></span>
+      </a>
+    </div>
+   </div>
+      <section class="container4">
+        <div class="contentBox">
+        <h2 class="scroll-fade-up word38">FAQs</h2>
+        <div class="QA-list">
+          <div class="QA-item">
+            <div class="QA-title word39">1. What trading tools can traders use?</div>
+            <div class="QA-content">
+              <p class="QA-li word40">Trading tools can be divided into Technical Indicators and Account Analysis Tools. Technical Indicators predict price movements and market trends by studying charts of past market behaviour. Account Analysis Tools analyse account P&L performance through evaluation metrics, helping to optimise strategies and improve profitability. EBC traders have access to Account Analysis Tools including the proprietary EBC Turbo Account Analysis System and the MTDriver P&L Statistics Indicator. For Technical Indicators, EBC provides Trading Central signals and TC technical analysis indicators, as well as a practical set including the MACD Indicator (Dual-Line) and Chart Overlay Tool.</p>
+            </div>
+          </div>
+          <div class="QA-item">
+            <div class="QA-title word41">2. Which trading tools are the best?</div>
+            <div class="QA-content">
+              <p class="QA-li word42">Many traders use different types of trading tools simultaneously to discover market opportunities in real time. By combining these tools, they improve overall strategy performance. EBC has integrated the market’s most practical, top-tier trading tools into our library to help traders gain a leading edge. The trading tools provided by EBC include practical indicator sets, proprietary institutional indicators, and trading master indicators. All these tools are free to try and easy to access.</p>
+            </div>
+          </div>
+          <div class="QA-item">
+            <div class="QA-title word43">3. Where can I get these tools for free?</div>
+            <div class="QA-content">
+              <p class="QA-li word44">In the dedicated section of the EBC official website, you can directly use, download, and acquire indicators and plugins from the EBC Indicator Library to enhance your trading. You can also visit the MetaQuotes Community directly through EBC MT4/MT5 to access an extensive collection of indicator tools and obtain free tools.</p>
+            </div>
+          </div>
+          <div class="QA-item">
+            <div class="QA-title word45">4. How do I add custom indicators on the MT4/MT5 platform?</div>
+            <div class="QA-content">
+              <p class="QA-li word46">Open your MT4/MT5 platform, go to File > Open Data Folder, then navigate to MQL4/5 > Experts, and paste the MQL4/MQL5 file there. After restarting the platform, your custom indicator will appear in the Navigator panel — simply drag and drop it onto your desired chart.</p>
+            </div>
+          </div>
+          <div class="QA-item">
+            <div class="QA-title word47">5. How do I use the indicator after installation?</div>
+            <div class="QA-content">
+              <p class="QA-li word48">You can find them in the "Navigator" window on the left side of the MT4/MT5 platform. Simply expand the "Indicators" dropdown menu to select and apply the indicators you need.</p>
+            </div>
+          </div>
+           <div class="QA-item">
+            <div class="QA-title word49">6. How do I analyse my own trading?</div>
+            <div class="QA-content">
+              <p class="QA-li word50">The EBC Turbo Account Analysis System allows for easy upload of trading statements. With a single click, it generates a comprehensive analytical report that evaluates account performance across six key dimensions—such as Max Drawdown, Sharpe Ratio, and Profit Factor.</p>
+            </div>
+          </div>
+        </div>
+        </div>
+      </section>
+    
+
+<link rel="stylesheet" href="/ebc-static/css/whatsApp.css" media="print" onload="this.media='all'" />
+<div class="page-footer-wrapper ">
+  <div class="page-footer-navigate-box-bg">
+    <div class="page-footer-navigate-box">
+      <div class="page-footer-logo-box">
+        <div class="page-footer-logo">
+          <a href="/">
+              <img src="/ebc-static/image/navigate/ebcEn.svg" alt="" loading="lazy" decoding="async" width="435" height="72">
+          </a>
+        </div>
+        <div class="page-footer-entry">
+          <a
+            class="page-footer-entry-link"
+            href="https://www.instagram.com/ebcfinancialgroup/"
+            target="_blank"
+            rel="nofollow"
+          >
+            <img src="/ebc-static/image/navigate/ins.svg" alt="" loading="lazy" decoding="async" width="24" height="24">
+          </a>
+
+          <a
+            class="page-footer-entry-link"
+            href="https://www.linkedin.com/company/ebcgroup/"
+            target="_blank"
+            rel="nofollow"
+          >
+            <img src="/ebc-static/image/navigate/link.svg" alt="" loading="lazy" decoding="async" width="24" height="24">
+          </a>
+
+          <a
+            class="page-footer-entry-link"
+            href="https://www.facebook.com/ebc.group/"
+            target="_blank"
+            rel="nofollow"
+          >
+            <img src="/ebc-static/image/navigate/facebook.svg" alt="" loading="lazy" decoding="async" width="24" height="24">
+          </a>
+
+          <a
+            class="page-footer-entry-link"
+            href="https://x.com/EBCGROUP_Global"
+            target="_blank"
+            rel="nofollow"
+          >
+            <img src="/ebc-static/image/navigate/x.svg" alt="" loading="lazy" decoding="async" width="24" height="24">
+          </a>
+          <a
+            class="page-footer-entry-link"
+            href="https://www.youtube.com/channel/UCsW_7BTWzZxGvn99mlfAHXg"
+            target="_blank"
+            rel="nofollow"
+          >
+            <img src="/ebc-static/image/navigate/youtube.svg" alt="" loading="lazy" decoding="async" width="24" height="24">
+          </a>
+        </div>
+      </div>
+      <div class="page-footer-links pc">
+        <div class="page-footer-menu-list">
+          <div class="page-footer-menu-item-top-link">Trading Products</div>
+          <a href="/trading-product/commodity/"> Commodities </a>
+          <a href="/trading-product/forex/"> Forex </a>
+          <a href="/trading-product/index-cfds/"> Indices </a>
+          <a href="/trading-product/share-cfds/"> Stocks </a>
+          <a href="/trading-product/etf/"> ETFs </a>
+          
+
+          
+
+          <div class="page-footer-menu-item-top-link">Trading Tools</div>
+          <a href="/mobile/">EBC App</a>
+          <a href="/mt4-forex-trading-app/">MT4 Download</a>
+          <a href="/MT5/">MT5 Download</a>
+          <a href="/PAMM/">PAMM</a>
+          <a href="/tools/">Analytical Tools & Indicators </a>
+          <a href="/orderflow/">Order Flow Tools</a>
+
+          <a href="/market-analysis">Market Analysis</a>
+        </div>
+        <div class="page-footer-menu-list">
+          <div class="page-footer-menu-item-top-link">Accounts & Conditions</div>
+          <a href="/trading-account/">Trading Accounts</a>
+          <a href="/leverage-margin/">Leverage & Margin</a>
+          <a href="/funding/">Deposits & Withdrawals</a>
+          <a href="/cfd-dividend/">Dividends</a>
+          <a href="/service/">Institutional Services</a>
+          <a href="/technology/">Financial Technology </a>
+        </div>
+        <div class="page-footer-menu-list">
+          <div class="page-footer-menu-item-top-link">EBC Institute</div>
+          
+          <a href="/forex/dictionary/">Trading Dictionary</a>
+          <a href="/forex/forex-trading-learning/">Learning Centre</a>
+          <a href="/forex/expert/">Market Legends</a>
+          <div class="page-footer-menu-item-top-link">Market Research</div>
+          <a href="/forex/forex-news-today/">Global Focus</a>
+          <a href="/forex/forex-research-reports/">Research Reports</a>
+          <a href="/forex/forex-market-bulletin/">Market Journal</a>
+        </div>
+        <div class="page-footer-menu-list">
+          <div class="page-footer-menu-item-top-link">About EBC</div>
+          <a href="/about-us/">WHY EBC</a>
+          <a href="/about-us/awards/">Awards and Honours</a>
+          <a href="/LegalDocumen/">Legal Documents</a>
+          <a href="/ESG">Sustainability & Impact</a>
+          <a href="/forex/ebc-official/">EBC News</a>
+          <a class="footerEbcNoticeA" href="/forex/ebc-notice/">Announcements</a>
+          
+          <a href="/official-verification">Official Channel Verification</a>
+          
+          <div class="page-footer-menu-item-top-link">Partners</div>
+          <a href="/FCB">FC Barcelona </a>
+          <a href="/partners/oxford/">University of Oxford</a>
+          <a href="/partners">Partner Programme</a>
+        </div>
+        <div class="page-footer-menu-list">
+          <div class="page-footer-menu-item-top-link">EBC Activities</div>
+          
+          <a href="/activityList/creator-incentives">Creator Incentive Programme</a>
+          <a href="https://www.ebc.com/pay">Enjoy Monthly Payouts</a>
+          <a href="/no1">Best Trading</a>
+          
+          <a href="/activityList">More Activities</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer-intro-bg">
+    <div class="page-footer-intro-bg">
+    <div class="page-footer-intro">
+      <p>
+        <span class="page-footer-intro-blod">
+          EBC Financial Group is a co-brand shared by a group of entities
+          including:<br />
+        </span>
+
+        EBC Financial Group (SVG) LLC is authorised by the St. Vincent and the
+        Grenadines Financial Services Authority (SVGFSA), and the company
+        registration number is 353 LLC 2020, with registered address at Euro
+        House, Richmond Hill Road, Kingstown, VC0100, St. Vincent and the
+        Grenadines.
+      </p>
+      <p>
+        <span class="page-footer-intro-blod"
+          >Other Relevant Entities<br
+        /></span>
+        EBC Financial Group (UK) Limited is authorised and regulated by the Financial Conduct Authority. Reference No.: 927552. Website: <a
+          target="_blank"
+          href="https://www.ebcfin.co.uk/"
+          rel="nofollow"
+          >www.ebcfin.co.uk</a
+        >
+        <br />
+        <p style="margin-top: 0;margin-bottom: 11px;">
+          <span> Business Address: </span>
+          The Leadenhall Building, 122 Leadenhall Street, London, United Kingdom, EC3V 4AB. Email Address: <a href="https://www.ebc.com/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="cfacbc8faaadace1aca0a2">[email&#160;protected]</a>. Telephone: +44 207 786 3550
+        </p>
+        EBC Financial Group (Cayman) Limited is licensed and regulated by the Cayman Islands Monetary Authority (Reference No.: 2038223). Website: 
+        <a target="_blank" href="https://www.ebcgroup.ky/" rel="nofollow">
+          www.ebcgroup.ky</a
+        >
+        <br>
+        EBC Financial Group SA (Pty) Ltd is authorised by the Financial Sector Conduct Authority (FSCA) in South Africa as a Financial Service Provider (FSP) with authorisation number 51541. EBC Financial Group SA (Pty) Ltd, Company Reg. No. 2020/665886/07 with registered address EBC FINANCIAL GROUP SA Pty LTD 18 CAVENDISH ROAD, CLAREMONT CAPE TOWN Western Cape 7708.
+        <br />
+        EBC Financial (MU) Limited is licensed and regulated by the Financial Services Commission, Mauritius (Reference No.: GB24203273) with registered address at 3rd Floor, Standard Chartered Tower, Cybercity, Ebene, 72201, Republic of Mauritius. Website for this entity is maintained separately.
+        <br />
+        EBC Financial Group (Comoros) Limited is authorised by The Autonomous Island of Anjouan, Union of Comoros Offshore Finance Authority with Reference No. L 15637/EFGC, with registered office address at Hamchako, Mutsamudu, Autonomous Island of Anjouan, Union of Comoros.
+        <br />
+        EBC Financial Group (Australia) Pty Ltd (ACN: 619 073 237) is authorised and regulated by the Australian Securities and Investments Commission (Reference No.: 500991). EBC Financial Group (Australia) Pty Ltd is a related entity of EBC Financial Group (SVG) LLC. The two entities are managed separately. The financial products and services offered on this website are NOT provided by the Australian entity and no recourse against the Australian entity is available.
+        <br />
+        EBC Group (Cyprus) Ltd facilitates payment services to the licensed and regulated entities within the EBC Financial Group structure, registered under the Companies Law of Republic of Cyprus with number HE 449205, registered office address at 101 Gladstonos, Agathangelou Business Centre, 3032 Limassol, Cyprus.
+      </p>
+      
+      <p>
+        <span class="page-footer-intro-blod">Regional Restrictions:</span>
+        EBC does not provide services to residents of the following regions: Afghanistan, Belarus, Myanmar, Canada, Central African Republic, Republic of the Congo, Cuba, Democratic Republic of the Congo, Eritrea, Haiti, Iran, Iraq, Lebanon, Libya, Malaysia, Mali, North Korea (Democratic People's Republic of Korea), Russia, Somalia, Sudan, South Sudan, Syria, Ukraine (including the Crimea, Donetsk and Luhansk regions), Spain, the United States and Yemen. To learn more, please refer to our FAQs.
+        <br />
+        Any Spanish or Portuguese content on this website is for general informational purposes only and is not directed at, or intended for distribution to, any country or region where such distribution or use would contravene local laws or regulatory requirements. For more information, please refer to our <a target="_blank" href="https://support.ebchelp.com/hc/en-001" rel="nofollow">FAQs</a>.
+      </p>
+      <p>
+        <span class="page-footer-intro-blod">EBC does not provide services to the residents of Spain. The content on this website does not constitute an offer or solicitation to any person residing in Spain.</span>
+      </p>
+      <p>
+        <span class="page-footer-intro-blod">Compliance Disclosure:</span> The
+        website can be accessed globally and is not specific to any entity. Your
+        actual rights and obligations will be determined based on the entity and
+        jurisdiction under which you choose to be regulated. There may be local laws and
+        regulations which prohibit or limit your rights to access, download,
+        distribute, disseminate, share or otherwise use any or all of the
+        documents and information published on this website.
+      </p>
+      <p>
+        <span class="page-footer-intro-blod">Risk Warning: </span>
+        Contracts for Difference (CFDs) are complex financial instruments and
+        come with a high risk of losing money rapidly due to leverage. Trade on
+        margin carries a high level of risk and may not be suitable for all
+        investors. Before deciding to trade Forex and CFDs, you should carefully
+        consider your trading objectives, level of experience and risk appetite.
+        The possibility exists that you could sustain a loss of some or all of
+        your initial trading capital. We recommend that you seek independent
+        advice and ensure you fully understand the risks involved before making
+        any investment decision. Please read the relevant risk disclosure
+        statements carefully before trading.
+      </p>
+    </div>
+  </div>
+  </div>
+  <div class="page-footer-bottom-box-bg">
+    <div class="page-footer-bottom-box">
+      <div class="page-footer-bottom">
+        <div>© 2026, <a href="/">EBC</a> Financial Group (SVG) LLC. All Rights Reserved.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script src="/ebc-static/js/whatsApp.js" defer></script>
+
+<style>
+    @media (max-width: 996px) {
+        .navigate-wrapper{
+            z-index: 999 !important;
+        }
+        #embeddedMessagingFrame{
+            font-size: 16px !important;
+        }
+    }
+</style>
+
+        <script src="/static/dist/tools_f15ff94f.min.js" defer></script>
+
+</body>
+</html>

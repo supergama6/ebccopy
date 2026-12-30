@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="552" height="600" viewBox="0 0 552 600" fill="none">
+  <rect opacity="0.65" y="-394.487" width="1277.86" height="1388.97" fill="url(#story-hover-pattern)"/>
+  <defs>
+    <pattern id="story-hover-pattern" patternUnits="userSpaceOnUse" patternTransform="matrix(18.5197 0 0 18.5197 0 -394.487)" preserveAspectRatio="none" viewBox="0 0 8 8" width="1" height="1">
+      <circle cx="3.6" cy="3.6" r="0.6" fill="black" fill-opacity="0.12"/>
+    </pattern>
+  </defs>
+</svg>

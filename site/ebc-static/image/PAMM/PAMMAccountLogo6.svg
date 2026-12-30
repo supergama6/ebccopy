@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <path d="M25.8337 10.8333C25.8337 14.0547 23.2217 16.6667 20.0003 16.6667C16.779 16.6667 14.167 14.0547 14.167 10.8333C14.167 7.612 16.779 5 20.0003 5C23.2217 5 25.8337 7.612 25.8337 10.8333Z" stroke="black" stroke-opacity="0.64" stroke-width="0.833333" stroke-linecap="round"/>
+  <path d="M21.6642 9.35504C21.1181 7.87066 18.6518 8.04968 18.6335 9.59374C18.6262 10.2837 19.4214 10.6007 20.0884 10.7089C22.5144 11.0968 21.8437 13.4203 20.0884 13.3308C18.7581 13.2637 18.3733 12.3462 18.333 12.1299M19.9997 7.5V8.33333M19.9997 13.3333V14.1667" stroke="black" stroke-opacity="0.64" stroke-width="0.833333" stroke-linecap="round"/>
+  <path d="M13.333 13.3334H3.33301V33.3334H36.6663V13.3334H26.6663" stroke="black" stroke-opacity="0.64" stroke-width="0.833333" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14.167 26.6666L14.167 33.3333" stroke="black" stroke-opacity="0.64" stroke-width="0.833333" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M8.33301 23.3334L8.33301 33.3334" stroke="black" stroke-opacity="0.64" stroke-width="0.833333" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M20 25L20 33.3333" stroke="black" stroke-opacity="0.64" stroke-width="0.833333" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M25.833 26.6666L25.833 33.3333" stroke="black" stroke-opacity="0.64" stroke-width="0.833333" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M31.667 20L31.667 33.3333" stroke="black" stroke-opacity="0.64" stroke-width="0.833333" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="8.33366" cy="20" r="1.66667" fill="white"/>
+  <circle cx="8.33366" cy="20" r="1.25" stroke="black" stroke-opacity="0.64" stroke-width="0.833333"/>
+  <path d="M9.58301 20.8334L12.9163 22.9167" stroke="black" stroke-opacity="0.64" stroke-width="0.833333" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15 23.3334L19.1667 21.6667" stroke="black" stroke-opacity="0.64" stroke-width="0.833333" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M20.833 21.6666L24.9997 23.3333" stroke="black" stroke-opacity="0.64" stroke-width="0.833333" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M26.667 22.5L30.8337 17.5" stroke="black" stroke-opacity="0.64" stroke-width="0.833333" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="14.1667" cy="23.3333" r="1.66667" fill="white"/>
+  <circle cx="14.1667" cy="23.3333" r="1.25" stroke="black" stroke-opacity="0.64" stroke-width="0.833333"/>
+  <circle cx="19.9997" cy="21.6667" r="1.66667" fill="white"/>
+  <circle cx="19.9997" cy="21.6667" r="1.25" stroke="black" stroke-opacity="0.64" stroke-width="0.833333"/>
+  <circle cx="25.8337" cy="23.3333" r="1.66667" fill="white"/>
+  <circle cx="25.8337" cy="23.3333" r="1.25" stroke="black" stroke-opacity="0.64" stroke-width="0.833333"/>
+  <circle cx="31.6667" cy="16.6667" r="1.66667" fill="white"/>
+  <circle cx="31.6667" cy="16.6667" r="1.25" stroke="black" stroke-opacity="0.64" stroke-width="0.833333"/>
+</svg>

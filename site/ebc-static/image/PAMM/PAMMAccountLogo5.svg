@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <path d="M36.3018 31.6666H3.69759C3.49624 31.6666 3.33301 31.8299 3.33301 32.0312V34.6354C3.33301 34.8367 3.49624 35 3.69759 35H36.3018C36.5031 35 36.6663 34.8367 36.6663 34.6354V32.0312C36.6663 31.8299 36.5031 31.6666 36.3018 31.6666Z" stroke="black" stroke-opacity="0.64" stroke-width="0.833333" stroke-linecap="round"/>
+  <path d="M13.333 31.6666V32.552C13.333 32.7534 13.4962 32.9166 13.6976 32.9166H26.3018C26.5031 32.9166 26.6663 32.7534 26.6663 32.552V31.6666" stroke="black" stroke-opacity="0.64" stroke-width="0.833333" stroke-linecap="round"/>
+  <rect x="11" y="21" width="3.33333" height="6.66667" rx="0.364583" fill="white" stroke="black" stroke-opacity="0.64" stroke-width="0.833333" stroke-linecap="round"/>
+  <rect x="18" y="17.6666" width="3.33333" height="10" rx="0.364583" fill="white" stroke="black" stroke-opacity="0.64" stroke-width="0.833333" stroke-linecap="round"/>
+  <rect x="25" y="14.3334" width="3.33333" height="13.3333" rx="0.364583" fill="white" stroke="black" stroke-opacity="0.64" stroke-width="0.833333" stroke-linecap="round"/>
+  <path d="M5 31.6667V10.3646C5 10.1632 5.16323 10 5.36458 10H34.6354C34.8368 10 35 10.1632 35 10.3646V31.6667" stroke="black" stroke-opacity="0.64" stroke-width="0.833333" stroke-linecap="round"/>
+</svg>
